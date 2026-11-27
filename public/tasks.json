@@ -1,36 +1,449 @@
 {
   "note": "Sample content — verify steps against current app versions",
   "categories": [
-    { "id": "baatcheet", "name": "Baat-cheet", "icon": "👨‍👩‍👧", "keywords": [], "taskIds": [] },
-    { "id": "paise", "name": "Paise", "icon": "💰", "keywords": [], "taskIds": [] },
-    { "id": "sehat", "name": "Sehat", "icon": "🩺", "keywords": [], "taskIds": [] },
-    { "id": "sarkari", "name": "Sarkari kaam", "icon": "🏛️", "keywords": [], "taskIds": [] },
-    { "id": "safar", "name": "Safar", "icon": "🚆", "keywords": [], "taskIds": [] },
-    { "id": "seekhna", "name": "Seekhna", "icon": "📚", "keywords": [], "taskIds": ["zoom"] },
-    { "id": "phone", "name": "Phone ki madad", "icon": "📱", "keywords": [], "taskIds": ["bigger_text"] },
-    { "id": "suraksha", "name": "Suraksha", "icon": "🛡️", "keywords": [], "taskIds": [] }
+    {
+      "id": "baatcheet", "name": "Baat-cheet", "icon": "👨‍👩‍👧",
+      "keywords": ["baat cheet", "baatcheet", "baat chit", "baatchit", "family", "parivaar", "parivar", "ghar walon se baat", "बातचीत", "बात चीत", "परिवार"],
+      "taskIds": ["whatsapp_video", "voice_note", "send_photo"]
+    },
+    {
+      "id": "paise", "name": "Paise", "icon": "💰",
+      "keywords": ["paise wala kaam", "paise ka kaam", "paise", "paisa", "money", "bank ka kaam", "पैसे", "पैसा", "पैसे वाला काम"],
+      "taskIds": ["upi_scan_pay", "bill_recharge", "gpay_setup"]
+    },
+    {
+      "id": "sehat", "name": "Sehat", "icon": "🩺",
+      "keywords": ["sehat", "sehat ka kaam", "health", "swasthya", "सेहत", "स्वास्थ्य"],
+      "taskIds": ["medicine_alarm", "doctor_online"]
+    },
+    {
+      "id": "sarkari", "name": "Sarkari kaam", "icon": "🏛️",
+      "keywords": ["sarkari kaam", "sarkari", "sarkar", "government", "सरकारी", "सरकारी काम"],
+      "taskIds": ["life_certificate"]
+    },
+    {
+      "id": "safar", "name": "Safar", "icon": "🚆",
+      "keywords": ["safar", "yatra", "travel", "सफर", "यात्रा"],
+      "taskIds": ["train_ticket"]
+    },
+    {
+      "id": "seekhna", "name": "Seekhna", "icon": "📚",
+      "keywords": ["seekhna", "sikhna", "padhai", "learning", "सीखना", "पढ़ाई"],
+      "taskIds": ["zoom", "meet", "classroom", "youtube"]
+    },
+    {
+      "id": "phone", "name": "Phone ki madad", "icon": "📱",
+      "keywords": ["phone ki madad", "phone help", "phone ka kaam", "mobile ki madad", "फोन की मदद", "मोबाइल की मदद"],
+      "taskIds": ["bigger_text", "download_file"]
+    },
+    {
+      "id": "suraksha", "name": "Suraksha", "icon": "🛡️",
+      "keywords": ["suraksha", "safety", "security", "bachav", "bachaav", "सुरक्षा"],
+      "taskIds": ["fraud_call"]
+    }
   ],
   "tasks": [
     {
-      "id": "zoom", "category": "seekhna", "name": "Zoom class join karna", "label": "Zoom class", "icon": "🎥",
-      "isMoney": false, "keywords": [], "generic": [],
+      "id": "whatsapp_video",
+      "category": "baatcheet",
+      "name": "WhatsApp pe video call karna",
+      "label": "WhatsApp video call",
+      "icon": "📹",
+      "isMoney": false,
+      "keywords": ["video call", "videocall", "video kol", "video kaal", "video col", "whatsapp call", "whatsapp video", "whatsapp video call", "chehra dekh ke baat", "face dekh ke baat", "वीडियो कॉल", "वीडियो कोल", "विडियो कॉल", "व्हाट्सएप कॉल", "व्हाट्सएप वीडियो"],
+      "generic": ["video", "call", "whatsapp", "baat", "वीडियो", "कॉल", "व्हाट्सएप", "बात"],
       "steps": {
         "phone": [
-          { "normal": "Placeholder step 1 (phone).", "simple": "Placeholder simple 1.", "short": "Step 1" },
-          { "normal": "Placeholder step 2 (phone).", "simple": "Placeholder simple 2.", "short": "Step 2" }
+          { "normal": "Phone pe WhatsApp kholiye.", "simple": "Screen pe ek hara gol nishaan dhoondhiye, jiske andar safed phone bana hai. Us par ek baar ungli se dabaiye.", "short": "WhatsApp kholiye" },
+          { "normal": "Jinse baat karni hai, unka naam list mein dhoondhiye aur us par dabaiye.", "simple": "Screen pe naamon ki list hai. Ungli upar neeche khiskaakar beti ya bete ka naam dhoondhiye. Naam pe ek baar dabaiye.", "short": "Naam pe dabaiye" },
+          { "normal": "Ab upar daayein taraf video camera ka nishaan dabaiye.", "simple": "Screen ke sabse upar, daayein haath ki taraf, ek chhota camera jaisa nishaan hai. Us par dabaiye.", "short": "Camera nishaan dabaiye" },
+          { "normal": "Agar poochhe ki call karni hai, to Call wala button dabaiye. Phir ghanti jaane dijiye.", "simple": "Ek chhota dabba aa sakta hai jo poochhe ki call karni hai. Usmein Call likha button dabaiye. Phir aaram se intezaar kijiye.", "short": "Call dabaiye, intezaar kijiye" },
+          { "normal": "Jab woh utha lein, phone ko chehre ke saamne rakhiye aur baat kijiye. Baat khatam ho to laal gol button dabaiye.", "simple": "Phone ko aankhon ke saamne seedha pakdiye taaki aapka chehra dikhe. Baat poori hone par neeche ka laal gol button dabaiye, call band ho jaayegi.", "short": "Baat kijiye, phir laal button" }
         ],
         "laptop": [
-          { "normal": "Placeholder step 1 (laptop).", "simple": "Placeholder simple 1.", "short": "Step 1" }
+          { "normal": "Laptop pe WhatsApp app kholiye.", "simple": "Screen ke neeche ki patti mein ya Start menu mein hara WhatsApp ka nishaan dhoondhiye aur us par click kijiye.", "short": "WhatsApp kholiye" },
+          { "normal": "Agar screen pe chaukor QR code dikhe, to laptop abhi phone se juda nahi hai. Ghar walon se ek baar jodne mein madad lijiye. Chats dikh rahi hain to aage badhiye.", "simple": "Agar beech mein kaale safed chaukor dabbe jaisa code dikhe, to yeh pehli baar jodne ka kaam hai. Ise ghar walon ke saath kijiye. Agar naamon ki list dikh rahi hai, to sab theek hai.", "short": "Chats dikh rahi hain na?" },
+          { "normal": "Baayein taraf ki list mein jinse baat karni hai, unke naam pe click kijiye.", "simple": "Screen ke baayein hisse mein naamon ki list hai. Mouse se beti ya bete ka naam dhoondh kar us par ek baar click kijiye.", "short": "Naam pe click kijiye" },
+          { "normal": "Upar daayein taraf video camera ke nishaan pe click kijiye.", "simple": "Chat ke sabse upar, daayein taraf, ek chhota camera jaisa nishaan hai. Us par click kijiye. Call shuru ho jaayegi.", "short": "Camera nishaan pe click" },
+          { "normal": "Jab woh utha lein, laptop ke camera ki taraf dekh kar baat kijiye. Khatam hone par laal button pe click kijiye.", "simple": "Laptop ki screen ke upar beech mein chhota sa camera hota hai. Uski taraf dekh kar baat kijiye. Baat poori ho to laal button pe click kijiye.", "short": "Baat kijiye, phir laal button" }
         ]
       }
     },
     {
-      "id": "bigger_text", "category": "phone", "name": "Phone pe akshar bade karna", "label": "Akshar bade karna", "icon": "🔠",
-      "isMoney": false, "keywords": [], "generic": [],
+      "id": "voice_note",
+      "category": "baatcheet",
+      "name": "WhatsApp pe voice note bhejna",
+      "label": "Voice note bhejna",
+      "icon": "🎙️",
+      "isMoney": false,
+      "keywords": ["voice note", "voice message", "voice msg", "voicenote", "awaaz bhejni", "awaz bhejni", "awaaz bhejna", "awaz bhejna", "awaaz wala message", "bolke message", "bol ke message", "bolkar message", "recording bhejni", "recording bhejna", "recording", "audio message", "audio bhejna", "वॉइस नोट", "वॉयस नोट", "वॉइस मैसेज", "वॉयस मैसेज", "आवाज भेजनी", "आवाज भेजना", "रिकॉर्डिंग", "बोलकर मैसेज", "बोल के मैसेज"],
+      "generic": ["whatsapp", "message", "msg", "bhejna", "bhejni", "व्हाट्सएप", "मैसेज"],
       "steps": {
         "phone": [
-          { "normal": "Placeholder step 1.", "simple": "Placeholder simple 1.", "short": "Step 1" },
-          { "normal": "Placeholder step 2.", "simple": "Placeholder simple 2.", "short": "Step 2" }
+          { "normal": "Phone pe WhatsApp kholiye.", "simple": "Screen pe ek hara gol nishaan dhoondhiye, jiske andar safed phone bana hai. Us par ek baar dabaiye.", "short": "WhatsApp kholiye" },
+          { "normal": "Jinko awaaz bhejni hai, unka naam dhoondh kar us par dabaiye.", "simple": "Naamon ki list mein ungli upar neeche khiskaaiye. Jinko bhejna hai, unke naam pe ek baar dabaiye.", "short": "Naam pe dabaiye" },
+          { "normal": "Neeche daayein taraf mic ka nishaan hai. Us par ungli dabaakar rakhiye, chhodiye mat.", "simple": "Sabse neeche, jahan likhte hain uske daayein taraf, ek gol button pe chhota mic bana hai. Us par ungli rakh kar dabaaye rakhiye.", "short": "Mic dabaaye rakhiye" },
+          { "normal": "Ungli dabaaye rakhte hue aaram se apni baat boliye.", "simple": "Ungli button pe hi rahe. Phone ko muh ke paas laaiye aur dheere dheere apni baat boliye, jaise phone pe bolte hain.", "short": "Ungli rakhe rakhe boliye" },
+          { "normal": "Baat poori ho jaaye to ungli chhod dijiye. Voice note apne aap chala jaayega.", "simple": "Jab bolna khatam ho, ungli screen se utha lijiye. Aapki awaaz ka sandesh chat mein dikhne lagega, matlab chala gaya.", "short": "Ungli chhodiye, chala gaya" }
+        ]
+      }
+    },
+    {
+      "id": "send_photo",
+      "category": "baatcheet",
+      "name": "WhatsApp pe photo bhejna",
+      "label": "WhatsApp pe photo",
+      "icon": "🖼️",
+      "isMoney": false,
+      "keywords": ["photo bhejni", "photo bhejna", "photo bhejo", "photo", "photos", "foto", "tasveer", "tasvir", "picture", "pic bhejni", "image bhejni", "फोटो", "तस्वीर", "पिक्चर", "फोटो भेजनी"],
+      "generic": ["whatsapp", "bhejni", "bhejna", "व्हाट्सएप", "भेजनी"],
+      "steps": {
+        "phone": [
+          { "normal": "Phone pe WhatsApp kholiye.", "simple": "Screen pe hara gol nishaan dhoondhiye, jiske andar safed phone bana hai. Us par ek baar dabaiye.", "short": "WhatsApp kholiye" },
+          { "normal": "Jinko photo bhejni hai, unka naam dhoondh kar us par dabaiye.", "simple": "Naamon ki list mein ungli upar neeche khiskaaiye. Jinko bhejni hai, unke naam pe ek baar dabaiye.", "short": "Naam pe dabaiye" },
+          { "normal": "Neeche likhne ki jagah ke paas pin ya plus ka nishaan dabaiye.", "simple": "Sabse neeche jahan likhte hain, wahan ek chhota paperclip jaisa ya plus (+) jaisa nishaan hai. Us par dabaiye.", "short": "Pin ya plus dabaiye" },
+          { "normal": "Gallery ya Photos chuniye, phir jo photo bhejni hai us par dabaiye.", "simple": "Kuch rang birange nishaan aayenge. Gallery ya Photos wala chuniye. Phir apni photo dhoondh kar us par ek baar dabaiye.", "short": "Photo chuniye" },
+          { "normal": "Neeche daayein taraf hara bhejne wala teer dabaiye.", "simple": "Photo bada dikhega. Neeche daayein kone mein ek hara gol button hai jismein teer bana hai. Use dabaiye, photo chali jaayegi.", "short": "Hara teer dabaiye" }
+        ],
+        "laptop": [
+          { "normal": "Laptop pe WhatsApp app kholiye.", "simple": "Neeche ki patti ya Start menu mein hara WhatsApp ka nishaan dhoondhiye aur us par click kijiye.", "short": "WhatsApp kholiye" },
+          { "normal": "Baayein taraf ki list mein jinko photo bhejni hai, unke naam pe click kijiye.", "simple": "Screen ke baayein hisse mein naamon ki list hai. Jinko bhejni hai unke naam pe ek baar click kijiye.", "short": "Naam pe click kijiye" },
+          { "normal": "Likhne ki jagah ke baayein taraf plus ya pin ke nishaan pe click kijiye, phir Photos wala option chuniye.", "simple": "Neeche jahan likhte hain, uske baayein taraf ek plus (+) ya paperclip jaisa nishaan hai. Us par click kijiye. Ek chhoti list khulegi, usmein photo wala option chuniye.", "short": "Plus, phir Photos" },
+          { "normal": "Jo photo bhejni hai, use dhoondh kar click kijiye aur Open dabaiye.", "simple": "Ek khidki khulegi jismein laptop ki files hain. Apni photo pe ek baar click kijiye, phir neeche Open button pe click kijiye.", "short": "Photo chuniye, Open" },
+          { "normal": "Ab hara bhejne wala teer dabaiye.", "simple": "Photo dikhegi. Neeche daayein taraf hara gol button hai jismein teer bana hai. Us par click kijiye.", "short": "Hara teer dabaiye" }
+        ]
+      }
+    },
+    {
+      "id": "upi_scan_pay",
+      "category": "paise",
+      "name": "QR code scan karke UPI se pay karna",
+      "label": "QR scan karke pay",
+      "icon": "📷",
+      "isMoney": true,
+      "keywords": ["scan", "scan karke", "scan karna", "scanner", "qr", "qr code", "kyu aar", "kyuaar", "q r", "dukaan", "dukan", "dukaan pe paise", "sabzi wale ko", "paise dene", "paise dena", "paisa dena", "payment karna", "upi", "phonepe", "paytm", "स्कैन", "क्यूआर", "क्यूआर कोड", "यूपीआई", "दुकान", "पैसे देने", "पेटीएम", "फोनपे"],
+      "generic": ["paise", "paisa", "pay", "payment", "पैसे", "पेमेंट"],
+      "steps": {
+        "phone": [
+          { "normal": "Apni UPI app kholiye, jaise Google Pay, PhonePe ya Paytm. Jo aapke phone mein hai.", "simple": "Jis app se aap paise bhejte hain, uska nishaan dhoondhiye aur us par dabaiye. Agar pata na ho kaunsi app hai, ghar walon se ek baar poochh lijiye.", "short": "UPI app kholiye" },
+          { "normal": "App mein Scan ya QR wala button dabaiye.", "simple": "App ke upar ya beech mein ek chaukor dabbe jaisa nishaan hota hai, jiske paas Scan likha hota hai. Us par dabaiye. Camera khul jaayega.", "short": "Scan dabaiye" },
+          { "normal": "Phone ka camera dukaan ke QR code ki taraf kijiye. App apne aap code padh legi.", "simple": "Dukaan pe kaale safed chaukor dabbe wala kaagaz hota hai. Phone ko uske saamne seedha pakdiye, thoda door. Code screen ke dabbe mein aa jaaye, bas.", "short": "Camera code pe rakhiye" },
+          { "normal": "Ab amount likhiye, jitne rupaye dene hain. Phir aage wala button dabaiye.", "simple": "Screen pe rupaye likhne ki jagah aayegi. Wahan dabaiye aur ank likhiye, jaise 50. Phir neeche ka bada button dabaiye.", "short": "Amount likhiye" },
+          { "normal": "Dukaan ka naam aur amount dekhiye. Sahi ho, tabhi Pay dabaiye aur apna UPI PIN khud daaliye.", "simple": "Screen pe jo naam aur rupaye likhe hain, unhe dhyaan se padhiye. Sab theek ho tabhi Pay dabaiye. PIN sirf aap khud daaliye, dukaan wale ko bhi mat bataiye.", "short": "Naam, amount padhiye, phir Pay", "paymentStep": true },
+          { "normal": "Hara tick aur safal hone ka sandesh aayega. Dukaan wale ko screen dikha dijiye.", "simple": "Thodi der mein hara tick dikhega. Iska matlab paise chale gaye. Dukaan wale ko phone ki screen dikha dijiye.", "short": "Hara tick dekhiye" }
+        ]
+      }
+    },
+    {
+      "id": "bill_recharge",
+      "category": "paise",
+      "name": "Bill bharna ya phone recharge karna",
+      "label": "Bill ya recharge",
+      "icon": "🧾",
+      "isMoney": true,
+      "keywords": ["bill", "bill bharna", "bill bharni", "bijli", "bijli ka bill", "light bill", "light ka bill", "electricity", "electricity bill", "recharge", "richarge", "rechaarge", "mobile recharge", "phone recharge", "pani ka bill", "gas bill", "dth", "बिल", "बिजली", "बिजली का बिल", "रिचार्ज", "लाइट बिल", "लाइट का बिल"],
+      "generic": ["bharna", "pay", "paise", "पैसे", "भरना"],
+      "steps": {
+        "phone": [
+          { "normal": "Apni UPI app kholiye, jaise Google Pay, PhonePe ya Paytm.", "simple": "Jis app se aap paise bhejte hain, uska nishaan dhoondh kar us par dabaiye.", "short": "UPI app kholiye" },
+          { "normal": "Bills ya Recharge wala hissa dhoondhiye aur sahi cheez chuniye, jaise Bijli ya Mobile recharge.", "simple": "Ungli se screen ko upar khiskaaiye. Chhote chhote nishaan milenge, jaise bulb (bijli) ya mobile. Jo bharna hai us par dabaiye.", "short": "Bijli ya Recharge chuniye" },
+          { "normal": "Bijli ke liye apni company chuniye aur bill pe likha consumer number daaliye. Recharge ke liye mobile number daaliye.", "simple": "Bijli ke kaagazi bill pe ek lamba number likha hota hai, jise consumer number kehte hain. Wahi yahan likhiye. Recharge ke liye jis phone ka recharge karna hai, uska number likhiye.", "short": "Number daaliye" },
+          { "normal": "Amount ya plan dekhiye. Samajh na aaye to ghar walon se poochh lijiye.", "simple": "Bijli ke liye app khud bill ka amount dikha degi. Recharge ke liye kai plan dikhenge. Jo aap hamesha lete hain, wahi chuniye.", "short": "Amount ya plan dekhiye" },
+          { "normal": "Naam, number aur amount zor se padhiye. Sahi ho tabhi Pay dabaiye aur UPI PIN khud daaliye.", "simple": "Screen pe likha naam, number aur rupaye ek baar zor se padhiye. Sab theek ho tabhi Pay dabaiye. PIN sirf khud daaliye.", "short": "Padhiye, phir Pay", "paymentStep": true },
+          { "normal": "Hara tick aa jaaye to kaam ho gaya. Screen ki photo yaani screenshot rakh lijiye.", "simple": "Hara tick ka matlab bill bhar gaya. Phone ke side ka power aur awaaz kam wala button saath dabaane se screen ki photo ban jaati hai. Ghar wale bhi bata denge.", "short": "Hara tick, screenshot" }
+        ]
+      }
+    },
+    {
+      "id": "gpay_setup",
+      "category": "paise",
+      "name": "GPay pehli baar chalu karna",
+      "label": "GPay chalu karna",
+      "icon": "💳",
+      "isMoney": true,
+      "keywords": ["gpay", "g pay", "google pay", "googlepay", "jeepay", "jipay", "gee pay", "gpay chalu", "gpay setup", "gpay shuru", "gpay banana", "upi chalu", "upi setup", "गूगल पे", "जीपे", "जी पे", "गूगल पे चालू"],
+      "generic": ["chalu", "setup", "shuru", "naya", "चालू", "शुरू"],
+      "steps": {
+        "phone": [
+          { "normal": "Play Store kholiye aur Google Pay search kijiye. Google ki asli app install kijiye.", "simple": "Play Store ka nishaan rang birange tikone jaisa hota hai. Use kholiye, upar search mein Google Pay likhiye. Jiske neeche Google LLC likha ho, wahi Install kijiye.", "short": "Google Pay install kijiye" },
+          { "normal": "App kholiye aur woh mobile number chuniye jo aapke bank khaate se juda hai.", "simple": "App khulne par woh number chuniye jo aapne bank mein diya hai. Agar pata na ho, bank ki passbook ya ghar walon se poochh lijiye.", "short": "Bank wala number chuniye" },
+          { "normal": "Ek OTP SMS se aayega. Aksar app use khud padh leti hai. Haath se daalna pade, to sirf isi app mein daaliye.", "simple": "OTP ek chhota number hota hai jo SMS mein aata hai. Ise kabhi kisi insaan ko mat bataiye, sirf isi app mein likhiye.", "short": "OTP sirf app mein" },
+          { "normal": "Ab bank khaata jodne wala option dabaiye aur apna bank chuniye.", "simple": "Screen pe bank jodne ki baat likhi hogi. Us par dabaiye. Bankon ki list mein apne bank ka naam dhoondh kar dabaiye.", "short": "Apna bank chuniye" },
+          { "normal": "Agar UPI PIN banana ho, to app ATM card ke aakhri 6 ank aur expiry maangegi. Yeh sirf app mein khud daaliye.", "simple": "Apna ATM card haath mein rakhiye. App jo poochhe, card dekh kar sirf app mein likhiye. Naya PIN chuniye aur yaad rakhiye. Kisi ko mat bataiye.", "short": "Card dekh kar PIN banaiye" },
+          { "normal": "Ghar ke kisi sadasya ko 1 rupaya bhej kar dekhiye. Naam aur amount padh kar Pay dabaiye.", "simple": "Apne bete ya beti ka number chuniye, 1 likhiye. Screen pe unka naam aur 1 rupaya dekh kar hi Pay dabaiye. Phir unse poochhiye ki paise aaye ya nahi.", "short": "1 rupaya bhej kar dekhiye", "paymentStep": true }
+        ]
+      }
+    },
+    {
+      "id": "medicine_alarm",
+      "category": "sehat",
+      "name": "dawai ka alarm lagana",
+      "label": "Dawai ka alarm",
+      "icon": "⏰",
+      "isMoney": false,
+      "keywords": ["alarm", "alaram", "alarm lagana", "dawai", "dawaai", "dawa", "davai", "dava", "medicine", "goli", "goliyan", "tablet", "yaad dilana", "yaad", "reminder", "remind", "अलार्म", "दवाई", "दवा", "गोली", "याद", "रिमाइंडर"],
+      "generic": ["subah", "shaam", "raat", "time", "samay", "सुबह", "समय"],
+      "steps": {
+        "phone": [
+          { "normal": "Phone mein Clock ya Ghadi wali app kholiye.", "simple": "Screen pe ghadi jaisa gol nishaan dhoondhiye, jiske neeche Clock likha ho. Us par dabaiye.", "short": "Clock kholiye" },
+          { "normal": "Alarm wala hissa dabaiye.", "simple": "App ke upar ya neeche kuch naam likhe honge. Jahan Alarm likha hai ya chhoti ghanti bani hai, wahan dabaiye.", "short": "Alarm dabaiye" },
+          { "normal": "Naya alarm banane ke liye plus ka bada button dabaiye.", "simple": "Screen pe ek gol button hai jismein plus (+) ka nishaan bana hai, aksar neeche beech mein. Us par dabaiye.", "short": "Plus dabaiye" },
+          { "normal": "Dawai ka samay set kijiye. Subah hai ya shaam, yaani AM ya PM, dhyaan se dekhiye.", "simple": "Ghante aur minute ke ank ungli se upar neeche khiskaakar badliye. Subah ke liye AM, shaam aur raat ke liye PM chuniye.", "short": "Samay set kijiye" },
+          { "normal": "Agar naam likhne ki jagah ho, to dawai ka naam likhiye. Har roz bajne ke liye saare din chuniye.", "simple": "Label ya naam wali jagah pe likhiye jaise BP ki dawai. Hafte ke saaton din ke akshar dabaakar chuniye, taaki roz baje.", "short": "Naam, aur roz chuniye" },
+          { "normal": "Save ya Done dabaiye. Alarm chalu ho gaya.", "simple": "Upar ya neeche Save likha button dabaiye. Alarm list mein aapka samay dikhega, aur uske aage ka button rangeen hoga.", "short": "Save dabaiye" }
+        ]
+      }
+    },
+    {
+      "id": "doctor_online",
+      "category": "sehat",
+      "name": "eSanjeevani pe doctor se online baat karna",
+      "label": "Online doctor (eSanjeevani)",
+      "icon": "👩‍⚕️",
+      "isMoney": false,
+      "keywords": ["doctor", "docter", "daktar", "doktar", "dactor", "daktor", "esanjeevani", "e sanjeevani", "sanjeevani", "sanjivani", "doctor se baat", "online doctor", "doctor ko dikhana", "tabiyat", "bimar", "डॉक्टर", "डाक्टर", "संजीवनी", "ई संजीवनी", "तबीयत"],
+      "generic": ["online", "sehat", "health", "सेहत"],
+      "steps": {
+        "phone": [
+          { "normal": "Play Store mein eSanjeevani search kijiye. Yeh Bharat sarkar ki online doctor seva hai. Sarkari app install kijiye.", "simple": "Play Store kholiye, upar search mein eSanjeevani likhiye. Jis app ke neeche sarkari vibhag ka naam ho, wahi Install kijiye.", "short": "eSanjeevani install kijiye" },
+          { "normal": "App kholiye aur apna mobile number daal kar register kijiye. OTP aaye to sirf isi app mein khud daaliye.", "simple": "App mein apna phone number likhiye. Ek chhota number SMS mein aayega. Use sirf app mein likhiye, kisi insaan ko mat bataiye.", "short": "Number se register" },
+          { "normal": "Apna naam, umar aur baaki jaankari bhariye.", "simple": "App jo poochhe, dheere dheere bhariye. Jo na pata ho, ghar walon se poochh lijiye. Koi jaldi nahi hai.", "short": "Jaankari bhariye" },
+          { "normal": "Doctor se baat karne wala option chuniye aur apni takleef saral shabdon mein likhiye.", "simple": "Consultation ya doctor se milne jaisa button dabaiye. Phir likhiye jaise do din se bukhaar hai.", "short": "Takleef likhiye" },
+          { "normal": "Apni baari ka intezaar kijiye. Doctor judein to video pe aaram se baat kijiye.", "simple": "Screen pe likha hoga ki aapka number kab aayega. Phone paas rakhiye. Doctor dikhein to camera ki taraf dekh kar baat kijiye.", "short": "Baari ka intezaar" },
+          { "normal": "Baat ke baad doctor ki parchi app mein aa jaati hai. Use kholkar dekh lijiye.", "simple": "Parchi yaani prescription app mein hi milegi. Use kholiye, ya ghar walon ko dikha kar dawai mangwaiye.", "short": "Parchi dekhiye" }
+        ],
+        "laptop": [
+          { "normal": "Laptop pe Chrome kholiye aur Google pe eSanjeevani search kijiye. Sarkari website kholiye, jiske pate mein gov.in ho.", "simple": "Chrome ka gol rangeen nishaan dabaiye. Upar likhne ki jagah eSanjeevani likh kar Enter dabaiye. Jis link mein gov.in likha ho, us par click kijiye.", "short": "eSanjeevani website kholiye" },
+          { "normal": "Mobile number daal kar register kijiye. OTP sirf isi website mein khud daaliye.", "simple": "Website pe apna phone number likhiye. SMS mein jo chhota number aaye, use sirf yahan likhiye, kisi ko mat bataiye.", "short": "Number se register" },
+          { "normal": "Apna naam, umar aur baaki jaankari bhariye.", "simple": "Jo jo poochha jaaye, aaram se bhariye. Jo na pata ho, ghar walon se poochh lijiye.", "short": "Jaankari bhariye" },
+          { "normal": "Doctor se baat karne wala option chuniye. Browser camera aur mic ki ijaazat maange, to Allow dabaiye.", "simple": "Upar ek chhota dabba aa sakta hai jo camera aur mic poochhe. Usmein Allow pe click kijiye, taaki doctor aapko dekh aur sun sakein.", "short": "Allow dabaiye" },
+          { "normal": "Apni baari ka intezaar kijiye. Doctor judein to camera ki taraf dekh kar baat kijiye.", "simple": "Laptop ki screen ke upar beech mein camera hota hai. Doctor dikhein to us taraf dekh kar baat kijiye.", "short": "Baari ka intezaar" },
+          { "normal": "Baat ke baad parchi website pe milegi. Use download kar lijiye.", "simple": "Prescription ya parchi likhe button pe click kijiye. File laptop mein aa jaayegi. Ghar walon ko dikha dijiye.", "short": "Parchi download" }
+        ]
+      }
+    },
+    {
+      "id": "life_certificate",
+      "category": "sarkari",
+      "name": "Jeevan Pramaan life certificate banana",
+      "label": "Jeevan Pramaan",
+      "icon": "📜",
+      "isMoney": false,
+      "keywords": ["jeevan pramaan", "jeevan praman", "jivan praman", "jeevan pramana", "jeewan praman", "life certificate", "life certificat", "pension", "pension certificate", "pension wala", "pensioner", "zinda hone ka", "जीवन प्रमाण", "जीवन प्रमाण पत्र", "पेंशन", "लाइफ सर्टिफिकेट"],
+      "generic": ["certificate", "sarkari", "सर्टिफिकेट", "सरकारी"],
+      "steps": {
+        "phone": [
+          { "normal": "Phone se Jeevan Pramaan chehre se pehchaan karke banta hai. Play Store se Jeevan Pramaan aur Aadhaar Face RD, dono sarkari apps install kijiye.", "simple": "Play Store kholiye. Pehle Jeevan Pramaan likh kar search kijiye aur install kijiye. Phir Aadhaar Face RD likh kar woh bhi install kijiye. Dono sarkari apps hain.", "short": "Dono apps install kijiye" },
+          { "normal": "Jeevan Pramaan app kholiye. Aadhaar number aur mobile number bhar kar pehli baar verify kijiye. OTP sirf app mein khud daaliye.", "simple": "App jo poochhe, apne Aadhaar card se dekh kar likhiye. SMS mein jo chhota number aaye, use sirf app mein likhiye.", "short": "Aadhaar se verify" },
+          { "normal": "Pension ki jaankari bhariye, jaise PPO number aur bank. Yeh aapke pension ke kaagaz pe likha hota hai.", "simple": "Apni pension ki file ya bank passbook paas rakhiye. Usmein PPO number likha hota hai. Dekh kar dheere dheere bhariye. Mushkil lage to ghar walon ki madad lijiye.", "short": "Pension jaankari bhariye" },
+          { "normal": "Ab chehre ki photo leni hai. Achhi roshni mein baithiye aur camera mein seedha dekhiye. Aankh jhapakne ko kahe to jhapakiye.", "simple": "Khidki ya bulb ke saamne baithiye taaki chehra saaf dikhe. Phone ko aankhon ke saamne seedha pakdiye. App jaisa kahe, waisa kijiye.", "short": "Chehra camera mein" },
+          { "normal": "Kaam poora hone par screen pe aur SMS mein Pramaan ID aayegi. Use likh kar rakh lijiye.", "simple": "Ek number aayega jise Pramaan ID kehte hain. Use diary mein likh lijiye, ya ghar walon ko bhej dijiye.", "short": "Pramaan ID likh lijiye" }
+        ],
+        "laptop": [
+          { "normal": "Laptop se Jeevan Pramaan ke liye ungli ya aankh scan karne wali machine chahiye. Woh na ho, to phone wala tarika ya bank ya Jan Seva Kendra behtar hai.", "simple": "Laptop ke saath ek chhoti machine lagti hai jis par ungli rakhte hain. Agar ghar mein nahi hai, to phone se kijiye ya apne bank mein jaakar banwaiye.", "short": "Machine hai na?" },
+          { "normal": "Machine ho to Chrome mein Google pe Jeevan Pramaan search kijiye aur sarkari website kholiye, jiske pate mein gov.in ho.", "simple": "Chrome kholiye, Jeevan Pramaan likh kar Enter dabaiye. Jis link mein gov.in likha ho, wahi kholiye.", "short": "Sarkari website kholiye" },
+          { "normal": "Website pe batayi gayi laptop wali app download karke kholiye.", "simple": "Website pe download ka tarika likha hota hai. Mushkil lage to yeh hissa ghar walon ke saath kijiye.", "short": "Laptop app kholiye" },
+          { "normal": "Aadhaar number, mobile number aur pension ki jaankari bhariye. OTP sirf app mein khud daaliye.", "simple": "Aadhaar card aur pension ke kaagaz paas rakhiye. Dekh kar dheere dheere bhariye.", "short": "Jaankari bhariye" },
+          { "normal": "Machine pe ungli rakhiye ya aankh scan karaiye. Phir jo Pramaan ID aaye, use likh lijiye.", "simple": "App jab kahe, machine pe ungli halke se rakhiye aur hilaiye mat. Kaam hone par ek number aayega, use diary mein likh lijiye.", "short": "Scan, phir ID likhiye" }
+        ]
+      }
+    },
+    {
+      "id": "train_ticket",
+      "category": "safar",
+      "name": "Train ka ticket book karna",
+      "label": "Train ticket",
+      "icon": "🎫",
+      "isMoney": true,
+      "keywords": ["train", "tren", "trane", "ticket", "tikat", "tiket", "tikit", "irctc", "i r c t c", "railway", "rail", "rail ticket", "train ticket", "train ka ticket", "reservation", "ट्रेन", "टिकट", "रेल", "रेलवे", "आईआरसीटीसी", "ट्रेन टिकट"],
+      "generic": ["book", "booking", "safar", "yatra", "बुक", "बुकिंग"],
+      "steps": {
+        "phone": [
+          { "normal": "IRCTC Rail Connect app kholiye. Yeh railway ki asli app hai. Na ho to Play Store se hi daaliye.", "simple": "Phone mein IRCTC likha nishaan dhoondhiye. Na mile to Play Store mein IRCTC Rail Connect search karke install kijiye.", "short": "IRCTC app kholiye" },
+          { "normal": "Apne IRCTC user naam aur password se login kijiye. Password khud daaliye, kisi ko mat bataiye. Account na ho to pehle ghar walon ke saath banaiye.", "simple": "Login dabaiye. Apna user naam aur password likhiye. Yeh sirf aapko pata hona chahiye.", "short": "Login kijiye" },
+          { "normal": "Kahan se aur kahan tak jaana hai, dono station likhiye, aur safar ki taarikh chuniye. Phir search dabaiye.", "simple": "From mein apna shahar, To mein jahan jaana hai, likhiye. Calendar mein din pe dabaiye. Phir neeche ka bada search button dabaiye.", "short": "Station, taarikh, search" },
+          { "normal": "Trainon ki list aayegi. Apni train aur class chuniye, jaise Sleeper ya AC. Seat khaali hai ya nahi, dekhiye.", "simple": "Har train ke neeche class ke naam likhe hain. Jahan Available ya hara likha ho, wahan seat hai. Us par dabaiye.", "short": "Train aur class chuniye" },
+          { "normal": "Yaatri ka naam aur umar likhiye, jaisa ID card pe likha hai.", "simple": "Har yaatri ka poora naam aur sahi umar likhiye. Safar mein ID card saath le jaana hota hai, isliye naam waisa hi likhiye.", "short": "Yaatri ka naam, umar" },
+          { "normal": "Ab paise dene ka page aayega. Amount, train aur taarikh zor se padhiye. Sab sahi ho tabhi Pay dabaiye.", "simple": "Screen pe kitne rupaye, kaunsi train aur kaunsa din likha hai, zor se padhiye. Sab theek ho tabhi paise dijiye. PIN ya OTP sirf khud daaliye.", "short": "Padhiye, phir Pay", "paymentStep": true },
+          { "normal": "Ticket book hone par PNR number SMS mein aayega. Use sambhaal kar rakhiye.", "simple": "PNR ek 10 ank ka number hota hai. Yeh aapke ticket ki pehchaan hai. SMS sambhaal kar rakhiye.", "short": "PNR sambhaaliye" }
+        ],
+        "laptop": [
+          { "normal": "Chrome kholiye aur Google pe IRCTC search karke railway ki asli website kholiye.", "simple": "Chrome ka gol rangeen nishaan dabaiye. IRCTC likh kar Enter dabaiye. Jis link mein irctc.co.in likha ho, wahi kholiye.", "short": "IRCTC website kholiye" },
+          { "normal": "Login pe click kijiye aur apne user naam aur password se login kijiye. Password kisi ko mat bataiye.", "simple": "Upar Login likha hoga. Us par click karke apna user naam aur password likhiye. Screen pe jo chhota code ya picture ho, use bhi dekh kar likhiye.", "short": "Login kijiye" },
+          { "normal": "From aur To mein station likhiye, taarikh chuniye aur Search pe click kijiye.", "simple": "From mein apna shahar, To mein jahan jaana hai. Calendar mein din chuniye. Phir Search button pe click kijiye.", "short": "Station, taarikh, search" },
+          { "normal": "Apni train aur class chuniye aur seat khaali hai ya nahi dekhiye. Phir Book wala button dabaiye.", "simple": "Har train ke saath class ke dabbe hain. Hara Available likha ho to seat hai. Us par click karke Book jaisa button dabaiye.", "short": "Train, class, Book" },
+          { "normal": "Yaatri ka naam aur umar likhiye, jaisa ID card pe likha hai.", "simple": "Har yaatri ka poora naam aur sahi umar likhiye. ID card saath le jaana hota hai.", "short": "Yaatri ka naam, umar" },
+          { "normal": "Ab paise dene ka page aayega. Amount, train aur taarikh zor se padhiye. Sab sahi ho tabhi Pay dabaiye.", "simple": "Screen pe kitne rupaye, kaunsi train aur kaunsa din likha hai, zor se padhiye. Sab theek ho tabhi paise dijiye.", "short": "Padhiye, phir Pay", "paymentStep": true },
+          { "normal": "Ticket book hone par PNR number aayega. Use likh lijiye ya ticket download kar lijiye.", "simple": "PNR ek 10 ank ka number hota hai. Diary mein likhiye. Ticket email aur SMS mein bhi aata hai.", "short": "PNR likh lijiye" }
+        ]
+      }
+    },
+    {
+      "id": "zoom",
+      "category": "seekhna",
+      "name": "Zoom class join karna",
+      "label": "Zoom class",
+      "icon": "🎥",
+      "isMoney": false,
+      "keywords": ["zoom", "zum", "joom", "jhoom", "zoom class", "zoom meeting", "zoom call", "zoom link", "ज़ूम", "जूम", "ज़ूम क्लास"],
+      "generic": ["class", "online class", "join", "meeting", "link", "video", "क्लास", "मीटिंग", "जॉइन", "लिंक", "वीडियो"],
+      "steps": {
+        "phone": [
+          { "normal": "Jo Zoom link aapko WhatsApp ya message mein mila hai, us neele link pe dabaiye.", "simple": "WhatsApp mein woh sandesh dhoondhiye jismein neele rang ka lamba link hai, jismein zoom likha hai. Us neele hisse pe ek baar dabaiye.", "short": "Neele link pe dabaiye" },
+          { "normal": "Agar Zoom app nahi hai, to Play Store khulega. Install dabaiye, phir wapas link pe dabaiye.", "simple": "Agar ek nayi screen pe Install likha hara button dikhe, to use dabaiye. Install hone ke baad WhatsApp mein wapas aakar wahi link phir dabaiye.", "short": "Zoom install, link phir se" },
+          { "normal": "Naam poochhe to apna naam likhiye. Passcode maange to jo link ke saath likha tha, woh daaliye. Phir Join dabaiye.", "simple": "Ek dabba naam poochhega. Apna naam likhiye taaki teacher pehchaan sakein. Agar passcode poochhe, to woh WhatsApp sandesh mein link ke neeche likha hota hai.", "short": "Naam likhiye, Join" },
+          { "normal": "Awaaz ke liye internet wala audio option chuniye. Camera aur mic ki ijaazat maange to Allow dabaiye.", "simple": "Ek dabba poochh sakta hai ki awaaz kaise sunni hai. Usmein Wifi ya internet wala option dabaiye. Allow ya Ijaazat wale button bhi dabaiye.", "short": "Audio chuniye, Allow" },
+          { "normal": "Ab aap class mein hain. Neeche ke mic button se apni awaaz chalu ya band kar sakte hain.", "simple": "Screen pe teacher dikhenge. Neeche baayein taraf mic ka nishaan hai. Us par kaat ka nishaan ho to aapki awaaz band hai. Bolna ho to use dabaiye.", "short": "Class mein hain" }
+        ],
+        "laptop": [
+          { "normal": "Email ya WhatsApp mein Zoom ke neele link pe click kijiye.", "simple": "Laptop pe woh sandesh kholiye jismein Zoom ka neela link hai. Us link pe mouse se ek baar click kijiye.", "short": "Link pe click" },
+          { "normal": "Browser poochhe ki Zoom kholna hai, to Open dabaiye. App na ho to browser se join wala chhota link bhi hota hai.", "simple": "Upar ek chhota dabba aayega. Usmein Open Zoom jaisa button dabaiye. Agar Zoom nahi hai, to page ke neeche browser se join karne wala link dhoondhiye.", "short": "Open dabaiye" },
+          { "normal": "Naam poochhe to apna naam likhiye, passcode maange to daaliye, aur Join pe click kijiye.", "simple": "Apna naam likhiye taaki teacher pehchaan sakein. Passcode link ke saath wale sandesh mein likha hota hai.", "short": "Naam likhiye, Join" },
+          { "normal": "Computer audio se judne wala button dabaiye, taaki awaaz sunai de.", "simple": "Ek dabba aayega jismein computer audio jaisa bada button hoga. Us par click kijiye. Bina iske awaaz nahi aayegi.", "short": "Computer audio dabaiye" },
+          { "normal": "Ab aap class mein hain. Neeche baayein taraf mic aur camera ke button hain.", "simple": "Screen ke neeche baayein kone mein mic aur camera ke nishaan hain. Un par click karke awaaz aur video chalu ya band kijiye.", "short": "Class mein hain" }
+        ]
+      }
+    },
+    {
+      "id": "meet",
+      "category": "seekhna",
+      "name": "Google Meet class join karna",
+      "label": "Google Meet class",
+      "icon": "👥",
+      "isMoney": false,
+      "keywords": ["meet", "google meet", "gmeet", "g meet", "gogle meet", "meet class", "meet link", "meet wali class", "मीट", "गूगल मीट"],
+      "generic": ["class", "online class", "join", "meeting", "link", "video", "क्लास", "मीटिंग", "जॉइन", "लिंक", "वीडियो"],
+      "steps": {
+        "phone": [
+          { "normal": "Jo Google Meet link mila hai, us neele link pe dabaiye.", "simple": "WhatsApp ya email mein woh sandesh dhoondhiye jismein meet.google likha neela link hai. Us par ek baar dabaiye.", "short": "Neele link pe dabaiye" },
+          { "normal": "Google Meet app khulegi. Na ho to Play Store se Google Meet install kijiye, phir link dobara dabaiye.", "simple": "Agar Install likha hara button dikhe, to use dabaiye. Install hone ke baad wahi link phir se dabaiye.", "short": "Meet app kholiye" },
+          { "normal": "Agar Google account chunne ko kahe, to apna account chuniye.", "simple": "Ek list mein aapka naam ya email dikhega. Us par dabaiye. Agar kuch na poochhe, to aage badhiye.", "short": "Account chuniye" },
+          { "normal": "Join ya Ask to join jaisa bada button dabaiye. Teacher andar lein, tab tak intezaar kijiye.", "simple": "Neeche ek bada button hai jismein Join likha hai. Use dabaiye. Thoda samay lag sakta hai, aaram se intezaar kijiye.", "short": "Join dabaiye" },
+          { "normal": "Ab aap class mein hain. Neeche ke mic button se awaaz chalu ya band kijiye.", "simple": "Screen ke neeche mic ka gol nishaan hai. Us par kaat ho to aapki awaaz band hai. Bolna ho to dabaiye.", "short": "Class mein hain" }
+        ],
+        "laptop": [
+          { "normal": "Email ya WhatsApp mein Google Meet ke neele link pe click kijiye. Yeh Chrome mein khulega.", "simple": "Laptop pe woh sandesh kholiye jismein meet.google likha neela link hai. Us par ek baar click kijiye.", "short": "Link pe click" },
+          { "normal": "Browser camera aur mic ki ijaazat maange, to Allow dabaiye.", "simple": "Upar ek chhota dabba aayega jo camera aur mic poochhega. Allow pe click kijiye, taaki teacher aapko sun sakein.", "short": "Allow dabaiye" },
+          { "normal": "Join now ya Ask to join jaisa bada button dabaiye.", "simple": "Daayein taraf ek bada neela button hai jismein Join likha hai. Us par click kijiye aur aaram se intezaar kijiye.", "short": "Join dabaiye" },
+          { "normal": "Ab aap class mein hain. Neeche beech mein mic aur camera ke button hain.", "simple": "Screen ke neeche beech mein gol button hain. Mic wale se awaaz, camera wale se video chalu ya band hota hai.", "short": "Class mein hain" }
+        ]
+      }
+    },
+    {
+      "id": "classroom",
+      "category": "seekhna",
+      "name": "Google Classroom pe homework upload karna",
+      "label": "Classroom homework",
+      "icon": "📝",
+      "isMoney": false,
+      "keywords": ["classroom", "class room", "google classroom", "homework", "home work", "assignment", "assignement", "upload", "upload karna", "kaam jama", "homework bhejna", "क्लासरूम", "क्लास रूम", "होमवर्क", "असाइनमेंट", "अपलोड"],
+      "generic": ["file", "photo", "submit", "फाइल"],
+      "steps": {
+        "phone": [
+          { "normal": "Phone pe Google Classroom app kholiye.", "simple": "Hare aur peele rang ka chaukor nishaan dhoondhiye, jiske neeche Classroom likha ho. Us par dabaiye.", "short": "Classroom kholiye" },
+          { "normal": "Apni class ke naam wale dabbe pe dabaiye.", "simple": "Screen pe rangeen dabbe dikhenge, har dabbe pe class ka naam hai. Apni class wale dabbe pe dabaiye.", "short": "Class chuniye" },
+          { "normal": "Classwork mein woh homework dhoondhiye aur us par dabaiye.", "simple": "Neeche Classwork ya kaam likha hissa dabaiye. Wahan teacher ka diya kaam dikhega. Jis kaam ko bhejna hai, uske naam pe dabaiye.", "short": "Homework kholiye" },
+          { "normal": "Apna kaam wala hissa kholiye aur attachment jodne ke liye plus dabaiye. Photo ya file chuniye.", "simple": "Neeche Your work jaisi patti ko upar khiskaaiye. Add attachment ya plus (+) dabaiye. Phir file ya camera chuniye aur apne homework ki photo chuniye.", "short": "Plus, file chuniye" },
+          { "normal": "File lag jaaye to Turn in jaisa button dabaiye, aur pakka kijiye.", "simple": "Neeche ek button hai jismein Turn in ya Submit likha hoga. Use dabaiye. Ek dabba phir poochhega, wahan bhi Turn in dabaiye.", "short": "Turn in dabaiye" }
+        ],
+        "laptop": [
+          { "normal": "Chrome kholiye aur Google pe Google Classroom search karke kholiye.", "simple": "Chrome ka gol rangeen nishaan dabaiye. Google Classroom likh kar Enter dabaiye aur pehle link pe click kijiye.", "short": "Classroom kholiye" },
+          { "normal": "Apni class ke naam wale dabbe pe click kijiye.", "simple": "Rangeen dabbe dikhenge. Jis dabbe pe aapki class ka naam hai, us par click kijiye.", "short": "Class chuniye" },
+          { "normal": "Upar Classwork pe click kijiye aur homework kholiye.", "simple": "Page ke upar Classwork likha hai. Us par click kijiye. Phir jo kaam bhejna hai uske naam pe click kijiye, phir View jaisa link dabaiye.", "short": "Homework kholiye" },
+          { "normal": "Daayein taraf Add ya Create jaisa button dabaiye aur File chuniye. Laptop se apni file chuniye.", "simple": "Daayein taraf ek dabba hai jismein Your work likha hai. Wahan Add ya plus dabaiye, phir File. Apni file pe click karke Upload ya Open dabaiye.", "short": "Add, File chuniye" },
+          { "normal": "Turn in pe click kijiye aur pakka kijiye.", "simple": "File lag jaane ke baad Turn in jaisa neela button dabaiye. Ek dabba phir poochhega, wahan bhi Turn in dabaiye.", "short": "Turn in dabaiye" }
+        ]
+      }
+    },
+    {
+      "id": "youtube",
+      "category": "seekhna",
+      "name": "YouTube pe bhajan ya video dhoondh kar dekhna",
+      "label": "YouTube",
+      "icon": "▶️",
+      "isMoney": false,
+      "keywords": ["youtube", "you tube", "yutub", "yootube", "utube", "yu tube", "bhajan", "bhajan sunna", "recipe", "rasoi", "khana banana", "gaana", "gana", "gaane", "gane", "kirtan", "katha", "pravachan", "video dekhna", "video dekhni", "यूट्यूब", "भजन", "गाना", "गाने", "रेसिपी", "कीर्तन", "कथा"],
+      "generic": ["video", "dekhna", "dekhni", "sunna", "वीडियो", "देखना"],
+      "steps": {
+        "phone": [
+          { "normal": "Phone pe YouTube kholiye.", "simple": "Laal chaukor dabbe jaisa nishaan dhoondhiye jismein safed teer bana hai, jiske neeche YouTube likha ho. Us par dabaiye.", "short": "YouTube kholiye" },
+          { "normal": "Upar daayein taraf search ka nishaan dabaiye.", "simple": "Screen ke sabse upar daayein taraf ek chhota gol sheesha jaisa nishaan hai, jaise magnifying glass. Us par dabaiye.", "short": "Search dabaiye" },
+          { "normal": "Jo dekhna hai likhiye, jaise Hanuman Chalisa. Keyboard ke mic se bol bhi sakte hain.", "simple": "Neeche keyboard aayega. Akshar dabaakar likhiye. Ya keyboard ya search patti pe chhota mic ho to use dabaakar bol dijiye.", "short": "Naam likhiye ya boliye" },
+          { "normal": "List mein jo video pasand ho, uski tasveer pe dabaiye.", "simple": "Bahut saare video ki tasveerein aayengi. Jo aapko chahiye, us tasveer pe ek baar dabaiye.", "short": "Video chuniye" },
+          { "normal": "Video chalega. Awaaz ke liye phone ke side ke button dabaiye.", "simple": "Phone ke kinaare pe lambe button hain. Upar wala dabaane se awaaz badhti hai, neeche wala se kam. Video rokna ho to video pe ek baar dabaiye.", "short": "Awaaz side button se" }
+        ],
+        "laptop": [
+          { "normal": "Chrome kholiye aur Google pe YouTube likh kar kholiye.", "simple": "Chrome ka gol rangeen nishaan dabaiye. Upar YouTube likh kar Enter dabaiye, phir pehle link pe click kijiye.", "short": "YouTube kholiye" },
+          { "normal": "Upar beech mein search patti pe click kijiye.", "simple": "Page ke upar beech mein ek lambi safed patti hai jismein Search likha hai. Us par ek baar click kijiye.", "short": "Search patti pe click" },
+          { "normal": "Jo dekhna hai likhiye, jaise Hanuman Chalisa, aur Enter dabaiye.", "simple": "Keyboard se naam likhiye. Phir keyboard ka bada Enter button dabaiye.", "short": "Likhiye, Enter" },
+          { "normal": "Jo video pasand ho, uski tasveer pe click kijiye.", "simple": "Video ki tasveerein list mein aayengi. Jo chahiye us par ek baar click kijiye.", "short": "Video chuniye" },
+          { "normal": "Video chalega. Space dabaane se rukta aur chalta hai. F dabaane se poori screen pe bada hota hai.", "simple": "Keyboard ka sabse lamba button Space hai, us se video rukta aur chalta hai. F button se video poori screen pe bada hota hai, Esc se wapas chhota.", "short": "Space se rokiye" }
+        ]
+      }
+    },
+    {
+      "id": "bigger_text",
+      "category": "phone",
+      "name": "phone pe akshar bade karna",
+      "label": "Akshar bade karna",
+      "icon": "🔠",
+      "isMoney": false,
+      "keywords": ["akshar bade", "akshar bada", "akshar", "text bada", "text bade", "text size", "font", "font size", "fonts", "bada likha", "bade akshar", "chhota likha", "chota likha", "chhote akshar", "dikhta nahi", "dikhai nahi", "padh nahi", "padhne mein dikkat", "अक्षर बड़े", "अक्षर", "बड़े अक्षर", "छोटा लिखा", "दिखता नहीं", "फॉन्ट"],
+      "generic": ["bada", "bade", "chhota", "बड़ा", "बड़े", "छोटा"],
+      "steps": {
+        "phone": [
+          { "normal": "Phone mein Settings kholiye.", "simple": "Screen pe daanton wale pahiye jaisa nishaan dhoondhiye, jiske neeche Settings likha ho. Us par dabaiye.", "short": "Settings kholiye" },
+          { "normal": "Display wala hissa dhoondh kar dabaiye.", "simple": "Ungli se screen ko upar khiskaaiye. Jahan Display likha ho, ya suraj jaisa nishaan ho, us par dabaiye.", "short": "Display dabaiye" },
+          { "normal": "Font size ya Text size jaisa option dabaiye.", "simple": "Display ke andar dekhiye. Jahan Font ya Text ke saath size likha ho, us par dabaiye.", "short": "Font size dabaiye" },
+          { "normal": "Ek patti dikhegi. Uske gol nishaan ko daayein taraf khiskaaiye. Akshar bade hote jaayenge.", "simple": "Ek lambi patti pe gol button hai. Ungli se us gol ko pakad kar daayein haath ki taraf le jaaiye. Upar likha namoona bada hota dikhega.", "short": "Gol ko daayein khiskaaiye" },
+          { "normal": "Jab aaram se padh sakein, wahin chhod dijiye. Badlaav apne aap save ho jaata hai.", "simple": "Jab akshar aaram se dikhne lagein, ungli hata lijiye. Kuch aur dabaane ki zaroorat nahi. Peeche jaane wala teer dabaakar bahar aa jaaiye.", "short": "Chhod dijiye, ho gaya" }
+        ]
+      }
+    },
+    {
+      "id": "download_file",
+      "category": "phone",
+      "name": "file download karke kholna",
+      "label": "File download karna",
+      "icon": "📥",
+      "isMoney": false,
+      "keywords": ["download", "daunlod", "downlod", "download karna", "pdf", "p d f", "file kholni", "file kholna", "file khol", "file open", "attachment", "document", "dastavez", "डाउनलोड", "फाइल", "पीडीएफ", "डॉक्यूमेंट"],
+      "generic": ["file", "khol", "kholna", "kholni", "open", "खोलनी"],
+      "steps": {
+        "phone": [
+          { "normal": "Jahan file aayi hai, jaise WhatsApp ya email, wahan us file pe dabaiye.", "simple": "Jis sandesh mein file aayi hai, use kholiye. File ka naam ya PDF likha dabba dikhega. Us par ek baar dabaiye.", "short": "File pe dabaiye" },
+          { "normal": "Agar neeche ki taraf teer wala download nishaan dikhe, to use dabaiye aur poora hone dijiye.", "simple": "File ke paas ek gol nishaan ho sakta hai jismein neeche ki taraf teer bana hai. Use dabaiye. Gol ghoomega, poora hone tak intezaar kijiye.", "short": "Teer dabaiye, intezaar" },
+          { "normal": "File kholne ke liye phir se us par dabaiye. Phone poochhe kis app se kholna hai, to koi PDF ya Drive app chuniye.", "simple": "Download ke baad file pe dobara dabaiye. Agar apps ki list aaye, to Drive ya PDF likhi app chuniye.", "short": "File pe phir dabaiye" },
+          { "normal": "Baad mein dhoondhni ho, to Files ya Downloads app kholiye. Wahan saari download ki hui files milti hain.", "simple": "Phone mein peele folder jaisa Files nishaan hota hai. Use kholiye aur Downloads mein dekhiye.", "short": "Files app mein milegi" },
+          { "normal": "Dhyaan rakhiye: anjaan logon ki bheji file ya APK file kabhi mat kholiye.", "simple": "Agar file kisi anjaan number se aayi hai, ya uske naam ke aakhir mein apk likha hai, to use mat kholiye. Pehle ghar walon se poochhiye.", "short": "Anjaan file mat kholiye" }
+        ],
+        "laptop": [
+          { "normal": "Email ya website pe file ke link ya naam pe click kijiye.", "simple": "Jahan file hai, wahan file ka naam ya Download likha button hota hai. Us par mouse se ek baar click kijiye.", "short": "File pe click" },
+          { "normal": "Chrome mein upar daayein taraf download ka teer dikhega. File poori aane dijiye.", "simple": "Screen ke upar daayein kone mein neeche ki taraf teer jaisa nishaan aayega. Uske paas ka gol bhar jaane tak intezaar kijiye.", "short": "Download poora hone dijiye" },
+          { "normal": "Us teer pe click kijiye aur file ke naam pe click kijiye. File khul jaayegi.", "simple": "Teer pe click karne se ek chhoti list khulegi. Usmein sabse upar aapki file ka naam hai. Us par click kijiye.", "short": "Teer, phir file naam" },
+          { "normal": "Baad mein dhoondhni ho, to File Explorer kholiye aur Downloads mein dekhiye.", "simple": "Neeche ki patti mein peele folder ka nishaan hai. Use kholiye, baayein taraf Downloads pe click kijiye.", "short": "Downloads folder dekhiye" },
+          { "normal": "Dhyaan rakhiye: anjaan logon ki bheji file ya exe file kabhi mat kholiye.", "simple": "Agar file anjaan jagah se aayi hai, ya naam ke aakhir mein exe likha hai, to mat kholiye. Pehle ghar walon se poochhiye.", "short": "Anjaan file mat kholiye" }
+        ]
+      }
+    },
+    {
+      "id": "fraud_call",
+      "category": "suraksha",
+      "name": "shak wali call ke baad surakshit rehna",
+      "label": "Shak wali call",
+      "icon": "🛡️",
+      "isMoney": false,
+      "intro": "Ghabraiye mat, aap sahi jagah aaye hain. Hum saath mein aaram se karenge.",
+      "keywords": ["fraud", "frod", "froud", "fraud call", "farzi call", "otp maanga", "otp manga", "otp mang raha", "otp", "bank wala call", "bank se call", "bank ka call", "kyc", "k y c", "police wala call", "police ka call", "dhokha", "dhoka", "thagi", "scam", "jhootha call", "dhamki", "account band", "suspicious", "anjaan call", "फ्रॉड", "धोखा", "ओटीपी", "केवाईसी", "ठगी", "स्कैम", "फर्जी कॉल"],
+      "generic": ["call", "bank", "police", "shak", "कॉल", "बैंक", "पुलिस"],
+      "steps": {
+        "phone": [
+          { "normal": "Sabse pehle: OTP, PIN, password ya card number kisi ko mat bataiye, chahe woh bank, police ya sarkari daftar ka naam le. Asli bank kabhi OTP nahi maangta.", "simple": "Phone pe koi bhi number maange, jo SMS mein aaya ho ya card pe likha ho, to mat bataiye. Bank, police, koi bhi ho. Yeh aapke paise ki chaabi hai.", "short": "Kuch mat bataiye" },
+          { "normal": "Agar call abhi chal rahi hai, to bina dare call kaat dijiye. Aapko unki koi baat maanne ki zaroorat nahi.", "simple": "Laal button dabaakar call band kar dijiye. Woh daraayein ya jaldi machaayein, tab bhi. Call kaatna bilkul theek hai.", "short": "Call kaat dijiye" },
+          { "normal": "Us number ko block kijiye. Phone app mein haal ki calls mein us number pe dabaiye aur Block chuniye.", "simple": "Hare phone wali app kholiye. Recent ya haal ki calls mein woh number dhoondhiye. Us par dabaakar rakhiye ya dabaiye, phir Block likha option chuniye.", "short": "Number block kijiye" },
+          { "normal": "Ab apne ghar walon ko phone karke bataiye kya hua. Akele faisla mat lijiye.", "simple": "Bete, beti ya kisi bharose wale ko abhi phone kijiye aur poori baat bataiye. Sharmaane ki koi baat nahi, yeh kisi ke saath bhi ho sakta hai.", "short": "Ghar walon ko bataiye" },
+          { "normal": "Agar paise kat gaye hon ya kuch bata diya ho, to turant 1930 pe call kijiye. Yeh sarkari cybercrime helpline hai. cybercrime.gov.in pe bhi shikayat kar sakte hain. Apne bank ko bhi turant bataiye.", "simple": "Phone mein 1 9 3 0 milaaiye. Yeh sarkar ki madad line hai. Unhe bataiye kya hua. Phir apne bank ki shakha ya helpline ko bhi bataiye taaki woh khaata surakshit karein.", "short": "1930 pe call kijiye" },
+          { "normal": "Aapne bilkul sahi kiya. Aage se anjaan link pe mat dabaiye aur kisi ke kehne pe screen share wali app mat daaliye.", "simple": "Anjaan number se aaya link mat kholiye. Koi kahe ki yeh app daal lo, to mat daaliye. Shak ho to call kaat kar ghar walon se poochhiye.", "short": "Anjaan link se bachiye" }
         ]
       }
     }
