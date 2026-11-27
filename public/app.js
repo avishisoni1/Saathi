@@ -40,6 +40,9 @@
     confused: {},            // step index -> how many times "samajh nahi aaya"
     choices: [],             // task ids offered on the choose / category screen
     tapOnly: false,          // true when the mic cannot be used
+    // For requests not in the list: what the user asked, used inside the
+    // general guides ("Settings mein likhiye: dark mode", "Google se poochhiye: ...")
+    topics: { setting: '', question: '' },
   };
 
   let sayGen = 0;            // increases with every new line, so old "listen after" calls are dropped
@@ -68,7 +71,16 @@
     const tr = TRANSLATIONS[state.lang];
     const steps = tr && tr.tasks[task.id] && tr.tasks[task.id].steps && tr.tasks[task.id].steps[device];
     const step = (steps && steps[index]) || task.steps[device][index];
-    return step[variant] || step.normal;
+    return fillTopic(task, step[variant] || step.normal);
+  }
+
+  // General guides contain {topic}: put in what the user asked for, or a
+  // gentle default ("jo setting chahiye uska naam").
+  function fillTopic(task, text) {
+    if (!task.fallback || text.indexOf('{topic}') === -1) return text;
+    const own = task.fallback === 'setting' ? state.topics.setting : state.topics.question;
+    const fallback = task.fallback === 'setting' ? T().topicSetting : T().topicQuestion;
+    return text.split('{topic}').join(own ? `"${own}"` : fallback);
   }
 
   function categoryName(cat) {
@@ -88,6 +100,7 @@
       el.placeholder = t[el.dataset.tPh] || '';
     });
     $('mic').setAttribute('aria-label', t.micAria);
+    $('text-size').setAttribute('aria-label', t.textSize);
     document.querySelectorAll('.lang-switch [data-lang]').forEach((b) => {
       const on = !!settings.language && b.dataset.lang === state.lang;
       b.classList.toggle('active', on);
@@ -125,6 +138,8 @@
     state.rerender = rerender || null;
 
     if (hasVoice()) Voice.stopListening();
+    // The floating window belongs to a task in progress; close it elsewhere.
+    if (name !== 'step' && name !== 'done' && window.FloatGuide && FloatGuide.isOpen()) FloatGuide.close();
 
     document.querySelectorAll('.screen').forEach((s) => { s.hidden = s.id !== 'screen-' + name; });
     document.querySelectorAll('.nav-link').forEach((b) => b.classList.toggle('active', b.dataset.nav === name));
@@ -154,6 +169,7 @@
   function setSay(text) {
     $('say-text').textContent = text || '';
     $('say').hidden = !text || $('say').dataset.parked === '1';
+    pushFloat();
   }
 
   // Say something: show it on screen and speak it.
@@ -175,6 +191,9 @@
     const myGen = sayGen + 1;
     return say(text, display).then((res) => {
       if (myGen !== sayGen || (res && res.interrupted)) return;
+      // With the floating window open the user is busy in another app:
+      // don't open the mic by itself - they tap 🎤 in the window when ready.
+      if (window.FloatGuide && FloatGuide.isOpen()) return;
       startListening();
     });
   }
@@ -188,12 +207,14 @@
     else if (micState === 'thinking') text = t.micThinking;
     else if (state.screen === 'step') text = t.micStepIdle;
     $('mic-status').textContent = text;
+    pushFloat();
   }
 
   // "Aapne kaha: ..." - always show what Saathi heard.
   function showHeard(text) {
     $('heard').hidden = !text;
     $('heard-text').textContent = text || '';
+    pushFloat();
   }
 
   // Build a category tile: soft coloured icon, name, number of tasks.
@@ -247,6 +268,7 @@
   // `listenAfter` = start listening right away (after "Nahi" or "Kuch aur seekhna hai? Haan").
   function goHome(listenAfter, line) {
     resetTask();
+    state.topics = { setting: '', question: '' };
     showScreen('home', () => goHome());
     state.expect = 'request';
     const text = line || T().greet;
@@ -295,13 +317,20 @@
     return ask(orList(taskIds.map((id) => taskText(TASKS[id], 'label'))) + '?');
   }
 
-  // Nothing matched: show all categories
+  // Not in the list: offer the two general guides that work for anything
+  // (search the phone's Settings / ask Google), plus all categories.
+  const FALLBACK_TASKS = ['settings_search', 'ask_google'];
+
   function showNoMatch() {
     showScreen('choose', showNoMatch);
-    $('choose-options').innerHTML = '';
+    const list = $('choose-options');
+    list.innerHTML = '';
+    FALLBACK_TASKS.forEach((id) => {
+      if (TASKS[id]) list.appendChild(taskButton(TASKS[id], () => startTask(id)));
+    });
     fillCategories($('choose-categories'), openCategory);
-    state.choices = [];
-    state.expect = 'request';
+    state.choices = FALLBACK_TASKS.slice();
+    state.expect = 'choice';
     return ask(T().noMatch);
   }
 
@@ -382,6 +411,7 @@
     const stuck = (state.confused[state.stepIndex] || 0) >= 3;
     $('help-box').hidden = !stuck;
     $('help-note').textContent = '';
+    updateFloatButton();
 
     const before = [];
     if (prefix) before.push(prefix);
@@ -427,7 +457,70 @@
   // Step 7 - done
   function finishTask() {
     markLearned(state.task, state.device);
+    if (window.FloatGuide && FloatGuide.isOpen()) {
+      // Celebrate in the floating window too, then close it gently.
+      FloatGuide.update({
+        title: `${state.task.icon} ${taskText(state.task, 'label')}`,
+        progress: '', pct: 100, text: T().floatDone, say: '', banner: '',
+        hint: '', labels: {}, finished: true, lang: state.lang,
+      });
+      setTimeout(() => { if (FloatGuide.isOpen()) FloatGuide.close(); }, 6000);
+    }
     return showDone();
+  }
+
+  // =====================================================================
+  //  Floating window ("Chhoti khidki mein upar rakhein")
+  // =====================================================================
+
+  function updateFloatButton() {
+    const supported = window.FloatGuide && FloatGuide.supported();
+    $('float-box').hidden = !supported || FloatGuide.isOpen();
+  }
+
+  // Open the always-on-top mini window (needs a tap, browsers require it).
+  async function openFloat() {
+    const kind = await FloatGuide.open({
+      next: nextStep,
+      back: prevStep,
+      repeat: repeatStep,
+      simple: simplerStep,
+      mic: micTapped,
+    }, onFloatClosed);
+    if (!kind) return say(T().floatUnsupported);
+    if (kind === 'doc' && hasVoice()) Voice.setHost(FloatGuide.window());
+    updateFloatButton();
+    pushFloat();
+    return say(kind === 'doc' ? T().floatOnDoc : T().floatOnVideo);
+  }
+
+  function onFloatClosed() {
+    if (hasVoice()) Voice.setHost(null);
+    if (state.screen === 'step') updateFloatButton();
+  }
+
+  // Send what is on the step screen to the floating window.
+  function pushFloat() {
+    if (!window.FloatGuide || !FloatGuide.isOpen() || state.screen !== 'step' || !state.task) return;
+    const t = T();
+    const steps = currentSteps();
+    const step = steps[state.stepIndex];
+    const heard = $('heard').hidden ? '' : `${t.heard} ${$('heard-text').textContent}`;
+    FloatGuide.update({
+      lang: state.lang,
+      title: `${state.task.icon} ${taskText(state.task, 'label')}`,
+      progress: t.stepOf(state.stepIndex + 1, steps.length),
+      pct: ((state.stepIndex + 1) / steps.length) * 100,
+      say: $('say-text').textContent,
+      text: $('step-text').textContent,
+      banner: state.task.isMoney ? (step.paymentStep ? t.bannerPay : t.bannerNormal) : '',
+      heard,
+      hint: t.floatHint,
+      labels: { done: t.stepDone, repeat: t.stepRepeat, simple: t.stepSimple, back: t.stepBack },
+      canListen: !state.tapOnly && hasVoice() && Voice.canListen && FloatGuide.mode() === 'doc',
+      micState: $('mic').dataset.state,
+      finished: false,
+    });
   }
 
   function showDone() {
@@ -468,6 +561,10 @@
 
   async function startListening() {
     if (state.tapOnly || !hasVoice() || !Voice.canListen || !state.expect) return;
+    // A hidden tab cannot use the mic - unless the floating mini window is
+    // open on a laptop, which listens for us.
+    const floatingMic = window.FloatGuide && FloatGuide.mode() === 'doc';
+    if (document.hidden && !floatingMic) return;
     const expect = state.expect;
     setMicState('listening');
 
@@ -489,6 +586,8 @@
   // Nothing heard, mic blocked, browser without speech, ...
   function handleListenError(reason, expect) {
     if (reason === 'denied' || reason === 'no-mic' || reason === 'unsupported') {
+      // From the floating window the mic may be blocked; the buttons still work.
+      if (window.FloatGuide && FloatGuide.isOpen()) return;
       enterTapOnly(true);
       return;
     }
@@ -567,12 +666,23 @@
     }
   }
 
-  // Understand a request: one task, a choice, a category, or nothing.
+  // Understand a request: one task, a choice, a category, or something not
+  // in the list (then a general guide that works for anything).
   function handleRequest(texts) {
+    // Remember what was asked, for the general guides.
+    const best = texts[0] || '';
+    state.topics = {
+      setting: Matcher.extractTopic(best, 4),
+      question: best.split(/\s+/).slice(0, 12).join(' '),
+    };
+
     const r = Matcher.matchRequest(texts);
     if (r.type === 'task') return askConfirm(r.taskId);
     if (r.type === 'ambiguous') return showChoices(r.taskIds);
     if (r.type === 'category') return openCategory(r.categoryId);
+    // "Dark mode chalu karna hai" - not in the list, but clearly a phone
+    // setting: guide through the phone's own Settings search.
+    if (Matcher.isSettingsIntent(texts) && TASKS.settings_search) return askConfirm('settings_search');
     return showNoMatch();
   }
 
@@ -608,7 +718,20 @@
     try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) { /* not saved, app still works */ }
   }
 
-  let settings = Object.assign({ language: '', speed: 'slow', familyNumber: '' }, load(KEY_SETTINGS, {}));
+  let settings = Object.assign({ language: '', speed: 'slow', familyNumber: '', textSize: 1 }, load(KEY_SETTINGS, {}));
+
+  // Text size: A / A+ / A++ (like on government websites). Scales the page.
+  const TEXT_SIZES = [1, 1.15, 1.3];
+  function applyTextSize(size) {
+    if (!TEXT_SIZES.includes(size)) size = 1;
+    settings.textSize = size;
+    document.documentElement.style.setProperty('--zoom', String(size));
+    document.querySelectorAll('#text-size [data-size]').forEach((b) => {
+      const on = Number(b.dataset.size) === size;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
 
   function applyVoiceSettings() {
     if (!hasVoice()) return;
@@ -767,6 +890,14 @@
 
     $('family-btn').addEventListener('click', callFamily);
     $('settings-save').addEventListener('click', saveSettings);
+    $('float-btn').addEventListener('click', openFloat);
+
+    document.querySelectorAll('#text-size [data-size]').forEach((b) => {
+      b.addEventListener('click', () => {
+        applyTextSize(Number(b.dataset.size));
+        save(KEY_SETTINGS, settings);
+      });
+    });
   }
 
   // Laptop shortcuts: Space = mic, Enter = Ho gaya, R = Phir se
@@ -799,6 +930,7 @@
     wireButtons();
     wireKeys();
     applyVoiceSettings();
+    applyTextSize(Number(settings.textSize) || 1);
     if (!hasVoice() || !Voice.canListen) enterTapOnly(false);
 
     try {

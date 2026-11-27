@@ -32,10 +32,18 @@
         </button>
       </nav>
 
-      <div class="lang-switch" role="group" aria-label="भाषा / Language">
-        <button type="button" data-lang="hi" lang="hi">हिन्दी</button>
-        <button type="button" data-lang="en" lang="en">English</button>
-        <button type="button" data-lang="hinglish" lang="en">Hinglish</button>
+      <div class="header-tools">
+        <div class="lang-switch" role="group" aria-label="भाषा / Language">
+          <button type="button" data-lang="hi" lang="hi">हिन्दी</button>
+          <button type="button" data-lang="en" lang="en">English</button>
+          <button type="button" data-lang="hinglish" lang="en">Hinglish</button>
+        </div>
+        <!-- Text size, like the A / A+ / A++ on government websites -->
+        <div class="size-switch" id="text-size" role="group">
+          <button type="button" data-size="1" class="sz-1">A</button>
+          <button type="button" data-size="1.15" class="sz-2">A+</button>
+          <button type="button" data-size="1.3" class="sz-3">A++</button>
+        </div>
       </div>
     </div>
   </header>
@@ -178,6 +186,12 @@
         <div class="progress" aria-hidden="true"><div class="progress-bar" id="progress-bar"></div></div>
       </div>
 
+      <!-- Keep the steps floating on top of other apps / tabs -->
+      <div class="float-box" id="float-box" hidden>
+        <button class="btn btn-float" id="float-btn" type="button"><span aria-hidden="true">🪟</span> <span data-t="floatBtn"></span></button>
+        <p class="note" data-t="floatNote"></p>
+      </div>
+
       <div class="banner" id="money-banner" hidden>
         <span aria-hidden="true">🔒</span> <span id="money-banner-text"></span>
       </div>
@@ -268,6 +282,7 @@
   <script src="i18n.js"></script>
   <script src="voice.js"></script>
   <script src="matcher.js"></script>
+  <script src="float.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

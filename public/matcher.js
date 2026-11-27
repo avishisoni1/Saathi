@@ -155,6 +155,8 @@
     if (!top || top.score === 0) return { type: 'none' };
 
     const tied = scores.filter((s) => s.score === top.score);
+    // One weak generic word alone ("chalu", "app") is not enough to pick a task.
+    if (tied.length === 1 && !anySpecific && top.score < 2) return { type: 'none' };
     if (tied.length === 1) return { type: 'task', taskId: top.id };
     return { type: 'ambiguous', taskIds: tied.slice(0, 3).map((s) => s.id) };
   }
@@ -253,8 +255,42 @@
     return null;
   }
 
+  // ---------------------------------------------------------------
+  //  Requests that are not in the task list
+  // ---------------------------------------------------------------
+
+  // Words that mean "I want to change something on my phone". When nothing in
+  // the list matches but these appear, Saathi guides through the phone's own
+  // Settings search, which works for ANY setting.
+  const SETTING_WORDS = f(['setting', 'settings', 'badalna', 'badalni', 'badalne', 'badlo', 'change', 'chalu karna', 'chalu karni',
+    'band karna', 'band karni', 'on karna', 'on karni', 'off karna', 'off karni', 'turn on', 'turn off', 'enable', 'disable',
+    'सेटिंग', 'सेटिंग्स', 'बदलना', 'बदलनी', 'बदलने', 'चालू करना', 'चालू करनी', 'बंद करना', 'बंद करनी']);
+
+  function isSettingsIntent(input) {
+    return hasAny(toTexts(input), SETTING_WORDS);
+  }
+
+  // Filler words we drop to find the topic: "mujhe phone mein dark mode
+  // chalu karna hai" -> "dark mode".
+  const FILLER = new Set(f(['mujhe', 'mujhko', 'muje', 'mera', 'meri', 'mere', 'apna', 'apni', 'phone', 'mobile', 'fon', 'mein', 'me',
+    'pe', 'par', 'ka', 'ki', 'ke', 'ko', 'se', 'kaise', 'kese', 'kya', 'karna', 'karni', 'karne', 'karo', 'kar', 'hai', 'hain', 'ho',
+    'chahiye', 'chahta', 'chahti', 'hoon', 'hu', 'setting', 'settings', 'badalna', 'badalni', 'badalne', 'badlo', 'change', 'chalu',
+    'band', 'on', 'off', 'turn', 'enable', 'disable', 'batao', 'bataiye', 'please', 'plz', 'ji', 'wala', 'wali', 'wale', 'i', 'want',
+    'to', 'how', 'do', 'my', 'the', 'a', 'an', 'in', 'of', 'on', 'can', 'you', 'me', 'help', 'with', 'is', 'it', 'and',
+    'मुझे', 'मेरा', 'मेरी', 'मेरे', 'फोन', 'मोबाइल', 'में', 'पे', 'पर', 'का', 'की', 'के', 'को', 'से', 'कैसे', 'क्या', 'करना', 'करनी',
+    'करने', 'करो', 'है', 'हैं', 'चाहिए', 'सेटिंग', 'सेटिंग्स', 'बदलना', 'बदलनी', 'चालू', 'बंद', 'बताओ', 'बताइए', 'जी', 'वाला', 'वाली']));
+
+  // Pull the meaningful words out of a sentence (keeps the user's own spelling).
+  function extractTopic(text, maxWords) {
+    const words = normalize(text).split(' ').filter(Boolean);
+    const kept = words.filter((w) => !FILLER.has(fold(w)));
+    return kept.slice(0, maxWords || 4).join(' ');
+  }
+
   return {
     init,
+    isSettingsIntent,
+    extractTopic,
     normalize,
     fold,
     scoreTasks,

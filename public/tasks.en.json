@@ -7,6 +7,7 @@
     "sarkari": "Government work",
     "safar": "Travel",
     "seekhna": "Learning",
+    "phone_settings": "Phone settings",
     "phone": "Phone help",
     "suraksha": "Safety"
   },
@@ -310,6 +311,230 @@
           { "normal": "Now call your family and tell them what happened. Don't decide alone.", "simple": "Call your son, daughter or someone you trust right now and tell them everything. There is nothing to be ashamed of; this can happen to anyone.", "short": "Tell your family" },
           { "normal": "If money was taken or you shared something, call 1930 right away. It is the government cybercrime helpline. You can also complain at cybercrime.gov.in. Tell your bank immediately too.", "simple": "Dial 1 9 3 0 on your phone. It is the government's help line. Tell them what happened. Then also tell your bank's branch or helpline so they can protect your account.", "short": "Call 1930" },
           { "normal": "You did exactly the right thing. From now on, don't tap unknown links and don't install screen-sharing apps when someone asks.", "simple": "Don't open links from unknown numbers. If someone says install this app, don't. If in doubt, cut the call and ask your family.", "short": "Stay away from unknown links" }
+        ]
+      }
+    },
+    "wifi_connect": {
+      "name": "connect to Wi-Fi",
+      "label": "Connect to Wi-Fi",
+      "steps": {
+        "phone": [
+          { "normal": "Slide your finger down from the very top of the screen.", "simple": "Put your finger on the very top edge of the screen and pull down slowly. A panel with small round buttons will open.", "short": "Swipe down from the top" },
+          { "normal": "Find the Wi-Fi icon and press and hold it.", "simple": "The Wi-Fi icon looks like a fan, with three curved lines. Keep your finger on it for a second or two. The Wi-Fi list will open.", "short": "Hold the Wi-Fi icon" },
+          { "normal": "If Wi-Fi is off, turn on the switch at the top. Then tap your home Wi-Fi name in the list.", "simple": "At the top there is a switch that becomes coloured when on. Tap it. Then find your home Wi-Fi name in the list — it is written on the router, or ask your family.", "short": "Choose home Wi-Fi" },
+          { "normal": "If it asks for a password, type the Wi-Fi password carefully and tap Connect.", "simple": "The password is usually on a sticker under the router, or ask your family. Type capital and small letters carefully. Then tap Connect.", "short": "Password, then Connect" },
+          { "normal": "When it says Connected under the name, Wi-Fi is on.", "simple": "Under the Wi-Fi name you will see Connected, and the Wi-Fi icon will appear at the top. Now the internet will work.", "short": "Look for Connected" }
+        ]
+      }
+    },
+    "mobile_data": {
+      "name": "turn mobile data on or off",
+      "label": "Mobile data",
+      "steps": {
+        "phone": [
+          { "normal": "Slide your finger down from the very top of the screen.", "simple": "Put your finger on the very top edge of the screen and pull down slowly. A panel with small round buttons will open.", "short": "Swipe down from the top" },
+          { "normal": "Find the Mobile data icon. It often has Mobile data written next to it.", "simple": "Look for a round button with two arrows, or with small standing bars like steps. If you can't see it, pull down once more to see more buttons.", "short": "Find Mobile data" },
+          { "normal": "Tap it once. Coloured means data is on; pale means it is off.", "simple": "When you tap it, its colour changes. A strong colour means the internet is on. Light or white means it is off.", "short": "Tap once" },
+          { "normal": "Now look at the top of the screen. If you see letters like 4G or 5G, the internet is working.", "simple": "At the very top, near the clock, you will see small letters like 4G or 5G and two arrows. That means the internet is on. If your data has run out, you will need a recharge.", "short": "Look for 4G at the top" }
+        ]
+      }
+    },
+    "brightness": {
+      "name": "change the screen brightness",
+      "label": "Screen brightness",
+      "steps": {
+        "phone": [
+          { "normal": "Slide your finger down from the very top of the screen.", "simple": "Put your finger on the very top edge of the screen and pull down slowly. A panel with small round buttons will open.", "short": "Swipe down from the top" },
+          { "normal": "Find the long bar with a sun icon.", "simple": "In the open panel there is a long bar with a small sun at one end. If you can't see it, pull down once more.", "short": "Find the sun bar" },
+          { "normal": "Slide the bar to the right for more light, to the left for less.", "simple": "Put your finger on the bar and move it towards your right hand — the screen gets brighter. If it hurts your eyes, move it a little to the left.", "short": "Right = brighter" },
+          { "normal": "When it looks comfortable, lift your finger. Swipe up to close the panel.", "simple": "When the screen is neither too bright nor too dark, lift your finger. Then slide the panel up to close it.", "short": "Lift finger, done" }
+        ]
+      }
+    },
+    "volume": {
+      "name": "change the phone volume",
+      "label": "Phone volume",
+      "steps": {
+        "phone": [
+          { "normal": "Find the long button on the edge of the phone.", "simple": "Hold the phone in your hand. On the right or left edge there is a long button; both its top and bottom parts can be pressed.", "short": "Side buttons" },
+          { "normal": "Press the top part to make it louder, the bottom part to make it softer.", "simple": "Press the top part once at a time — you will see a bar grow on the screen. Pressing the bottom part makes the bar smaller.", "short": "Top = louder" },
+          { "normal": "For ringtone and message sounds, tap the three dots or settings icon next to the bar on screen.", "simple": "Below or next to the bar there are three small dots or a wheel-like icon. Tap it, and you will see separate bars for different sounds.", "short": "Tap the three dots" },
+          { "normal": "Slide the ringtone and notification bar to the right so you can hear calls ringing.", "simple": "Put your finger on the bar that says Ring or Ringtone and move it right. If the phone was on silent, the sound will come back.", "short": "Turn up the ring bar" }
+        ]
+      }
+    },
+    "ringtone": {
+      "name": "change the ringtone",
+      "label": "Change ringtone",
+      "steps": {
+        "phone": [
+          { "normal": "Open Settings on your phone.", "simple": "Look for an icon like a gear wheel with Settings written under it. Tap it.", "short": "Open Settings" },
+          { "normal": "Tap the Sound section.", "simple": "Slide the screen up. Tap where it says Sound or Sounds and vibration, or where there is a speaker icon.", "short": "Tap Sound" },
+          { "normal": "Tap the Ringtone or Phone ringtone option.", "simple": "Look for the word Ringtone in this section. If you can't find it, type Ringtone in the search at the top.", "short": "Tap Ringtone" },
+          { "normal": "Tap each name in the list to listen. Choose the one you like.", "simple": "Each name plays its ring when tapped. Listen calmly. Keep the round mark on the one that sounds nice and loud.", "short": "Listen and choose" },
+          { "normal": "Tap Save, OK or the back arrow. The new ringtone is set.", "simple": "If you see a Save or OK button, tap it. If not, tap the back arrow — the ringtone is set by itself.", "short": "Save or back" }
+        ]
+      }
+    },
+    "flashlight": {
+      "name": "turn the torch on or off",
+      "label": "Torch",
+      "steps": {
+        "phone": [
+          { "normal": "Slide your finger down from the very top of the screen.", "simple": "Put your finger on the very top edge of the screen and pull down slowly. A panel with small round buttons will open.", "short": "Swipe down from the top" },
+          { "normal": "Find the Torch or Flashlight icon.", "simple": "Among the round buttons, one has a torch-like icon with Torch or Flashlight written under it. If you can't see it, pull down once more.", "short": "Find the torch icon" },
+          { "normal": "Tap it once. The light on the back of the phone will turn on.", "simple": "As soon as you tap, a white light turns on at the back of the phone, near the camera. Turn the phone around and point the light where you need it.", "short": "Tap once" },
+          { "normal": "To turn it off, tap the same button again.", "simple": "When you are done, pull down from the top again and tap the same torch button. The light will go off.", "short": "Same button to turn off" }
+        ]
+      }
+    },
+    "settings_search": {
+      "name": "find any setting on your phone",
+      "label": "Find any setting",
+      "steps": {
+        "phone": [
+          { "normal": "Open Settings on your phone.", "simple": "Look for an icon like a gear wheel with Settings written under it. Tap it.", "short": "Open Settings" },
+          { "normal": "At the very top, tap the search icon or the bar that says Search.", "simple": "At the top of Settings there is a long bar or a small round glass icon. Tap it, and the keyboard will appear.", "short": "Tap search" },
+          { "normal": "Now type: {topic}", "simple": "Type slowly with the keyboard: {topic}. A short word is enough. If the keyboard has a mic, you can press it and speak.", "short": "Type: {topic}" },
+          { "normal": "From the results below, tap the name that matches best.", "simple": "As you type, some names will appear below. Tap the one that matches what you want. If it doesn't look right, tap the back arrow and choose another.", "short": "Tap the best match" },
+          { "normal": "Read the switch or option you see there carefully, then change it. If unsure, call your family.", "simple": "Tapping a switch turns it on or off; coloured means on. If anything is unclear, stop there and ask your family.", "short": "Read, then change" }
+        ]
+      }
+    },
+    "save_contact": {
+      "name": "save a new phone number",
+      "label": "Save a number",
+      "steps": {
+        "phone": [
+          { "normal": "Open the Contacts or Phone app.", "simple": "Look for the green phone icon or the book-like Contacts icon. Tap it.", "short": "Open Contacts" },
+          { "normal": "Tap the plus icon or the button to create a new contact.", "simple": "There is a plus (+) icon, or a small person with a plus, often in a bottom or top corner. Tap it.", "short": "Tap plus" },
+          { "normal": "Type the name in the name box, for example Sharma ji Doctor.", "simple": "Tap the box that says Name and type the name. You can add who they are too, like Milkman Ramesh.", "short": "Type the name" },
+          { "normal": "Type the full mobile number carefully in the phone box.", "simple": "Tap the box that says Phone or Number and type the digits one by one. Check it once after typing.", "short": "Type the number" },
+          { "normal": "Tap Save. The number is saved.", "simple": "Tap the Save button or the tick mark at the top or bottom. Now you can find the name and call.", "short": "Tap Save" }
+        ]
+      }
+    },
+    "screenshot": {
+      "name": "take a screenshot",
+      "label": "Take a screenshot",
+      "steps": {
+        "phone": [
+          { "normal": "Open what you want to capture so it shows on the screen.", "simple": "For example a ticket or a message — keep it on the screen so all of it is visible.", "short": "Get the screen ready" },
+          { "normal": "Press the power button and the volume-down button on the edge of the phone together.", "simple": "Put one finger on the power button and another on the lower part of the volume button. Press both at the same time and let go quickly.", "short": "Power + volume down" },
+          { "normal": "The screen will flash once and a small picture will show in the corner. The screenshot is taken.", "simple": "You will see a quick flash or hear a click, and a small picture appears in the corner. If nothing happens, press both buttons together again.", "short": "Look for the flash" },
+          { "normal": "You will find it in Gallery or Photos, in the Screenshots section.", "simple": "Open Gallery. There is a folder called Screenshots; the first picture in it is yours. You can also send it on WhatsApp.", "short": "It's in the Gallery" }
+        ]
+      }
+    },
+    "free_space": {
+      "name": "free up space on your phone",
+      "label": "Free up space",
+      "steps": {
+        "phone": [
+          { "normal": "Open the Files or Files by Google app.", "simple": "Look for a yellow or blue folder-like Files icon. If you can't find it, you can install Files by Google from the Play Store.", "short": "Open Files" },
+          { "normal": "Tap the Clean section.", "simple": "Tap where it says Clean, or a broom-like icon, at the bottom or top. The app will show what can be removed.", "short": "Tap Clean" },
+          { "normal": "Look at and choose unwanted files, like old WhatsApp videos or duplicate photos.", "simple": "The app shows suggestions. Open each one and look. Choose only what you surely don't need. Don't remove precious photos.", "short": "Look, then choose" },
+          { "normal": "Tap Delete, then tap again to confirm.", "simple": "Tap the Delete button to remove what you chose. A box will ask again; tap Delete there too. If you are worried, show your family first.", "short": "Tap Delete" },
+          { "normal": "Now there is space on the phone. You can do this once a month.", "simple": "The top shows how much space was freed. The phone will run a little faster now.", "short": "Space is freed" }
+        ]
+      }
+    },
+    "install_app": {
+      "name": "install a new app from the Play Store",
+      "label": "Install an app",
+      "steps": {
+        "phone": [
+          { "normal": "Open the Play Store.", "simple": "Look for a colourful triangle icon with Play Store written under it. Tap it.", "short": "Open Play Store" },
+          { "normal": "Type the app's name in the search bar at the top.", "simple": "Tap the long bar at the top and type the app name, for example WhatsApp. Or use the mic in the bar to say it.", "short": "Type the name" },
+          { "normal": "Find the right app in the list. Check the company name under the app name.", "simple": "There are fake apps with similar names. Choose the one with the real company name under it and many users. If in doubt, ask your family.", "short": "Spot the real app" },
+          { "normal": "Tap the green Install button and let it finish.", "simple": "Next to the app name is a green Install button. Tap it. A circle will spin; wait until it finishes.", "short": "Tap Install" },
+          { "normal": "Tap Open. The app is also on your phone screen now.", "simple": "After installing, an Open button appears; tap it. Later you can find the app's icon on your phone screen.", "short": "Tap Open" }
+        ]
+      }
+    },
+    "update_apps": {
+      "name": "update your apps",
+      "label": "Update apps",
+      "steps": {
+        "phone": [
+          { "normal": "Open the Play Store.", "simple": "Look for a colourful triangle icon with Play Store written under it. Tap it.", "short": "Open Play Store" },
+          { "normal": "Tap the round icon with your photo or initial in the top right corner.", "simple": "At the very top right there is a small circle with your photo or the first letter of your name. Tap it.", "short": "Tap the round icon" },
+          { "normal": "Tap the option like Manage apps and device.", "simple": "A list will open. Tap the option for managing apps and device.", "short": "Tap Manage apps" },
+          { "normal": "Tap Update all.", "simple": "If there are updates, you will see a button like Update all. Tap it. Doing this on Wi-Fi saves data.", "short": "Tap Update all" },
+          { "normal": "Let it finish. You can use the phone meanwhile.", "simple": "Apps will update one by one. It takes a little time. When done, the list becomes empty.", "short": "Let it finish" }
+        ]
+      }
+    },
+    "ask_google": {
+      "name": "ask Google anything",
+      "label": "Ask Google",
+      "steps": {
+        "phone": [
+          { "normal": "Open the Google app on your phone.", "simple": "Look for a round icon with a colourful G and Google written under it. Tap it.", "short": "Open Google" },
+          { "normal": "Tap the mic icon on the right of the search bar.", "simple": "In the corner of the long bar at the top there is a colourful mic. Tap it.", "short": "Tap the mic" },
+          { "normal": "Now say your question clearly: {topic}", "simple": "Bring the phone near your mouth and say calmly: {topic}. Google will write it as you speak.", "short": "Say: {topic}" },
+          { "normal": "Read the results below. If there is a video, tap it to watch.", "simple": "The top results are usually the most useful. If an answer shows in big letters, read it. You can tap a video picture to watch it.", "short": "Read the results" },
+          { "normal": "Be careful: never enter your OTP, PIN or bank details on any website.", "simple": "Don't give your money details to any website or number you found on Google. If in doubt, ask your family.", "short": "No bank details" }
+        ],
+        "laptop": [
+          { "normal": "Open Chrome on your laptop.", "simple": "Find the round colourful Chrome icon and click it.", "short": "Open Chrome" },
+          { "normal": "Click the long bar at the top.", "simple": "At the very top is a long white bar where website addresses are written. Click it once.", "short": "Click the top bar" },
+          { "normal": "Type your question and press Enter: {topic}", "simple": "Type with the keyboard: {topic}. Then press the big Enter key.", "short": "Type: {topic}" },
+          { "normal": "Read the results below. If there is a video, click it to watch.", "simple": "The top results are usually the most useful. If an answer shows in big letters, read it.", "short": "Read the results" },
+          { "normal": "Be careful: never enter your OTP, PIN or bank details on any website.", "simple": "Don't give your money details to any website or number you found on Google. If in doubt, ask your family.", "short": "No bank details" }
+        ]
+      }
+    },
+    "share_location": {
+      "name": "send your location on WhatsApp",
+      "label": "Send your location",
+      "steps": {
+        "phone": [
+          { "normal": "Open WhatsApp and tap the name of the person to send your location to.", "simple": "Open the green WhatsApp, find your son's or daughter's name in the list and tap it.", "short": "Tap the name" },
+          { "normal": "Tap the pin or plus icon at the bottom.", "simple": "Next to where you type, tap the paperclip or plus (+) icon.", "short": "Pin or plus" },
+          { "normal": "Tap the Location option.", "simple": "Among the colourful icons, tap the green round one with a pin and Location under it. If it asks for permission, tap Allow.", "short": "Tap Location" },
+          { "normal": "Tap the option to send your current location.", "simple": "A map opens. Tap the option at the bottom like Send your current location. This sends the place where you are right now.", "short": "Send current location" },
+          { "normal": "When a map shows in the chat, your location has been sent.", "simple": "A small map will appear in the chat. Your family can tap it to reach you.", "short": "A map appears" }
+        ]
+      }
+    },
+    "check_balance": {
+      "name": "check your bank balance",
+      "label": "Check balance",
+      "steps": {
+        "phone": [
+          { "normal": "Open your UPI app, such as Google Pay, PhonePe or Paytm.", "simple": "Tap the icon of the app you use to send money.", "short": "Open your UPI app" },
+          { "normal": "Find the option like Check balance or Bank balance.", "simple": "Slide the screen up. Near the bottom there is a section saying Check balance or showing your bank name. Tap it.", "short": "Tap Check balance" },
+          { "normal": "Choose your bank account.", "simple": "If more than one bank is linked, tap the name of the bank whose balance you want.", "short": "Choose the bank" },
+          { "normal": "If it asks for your UPI PIN, type it yourself only — never say it aloud near anyone.", "simple": "Cover the screen with your hand while typing the PIN. It has 4 or 6 digits. Tell no one.", "short": "Type PIN yourself" },
+          { "normal": "The screen will show how much money is in your account.", "simple": "The amount will show in big numbers. After seeing it, tap the back arrow.", "short": "See the balance" }
+        ]
+      }
+    },
+    "emergency_112": {
+      "name": "call 112 in an emergency",
+      "label": "Emergency 112",
+      "intro": "Don't panic. Take a slow breath; we will do this together.",
+      "steps": {
+        "phone": [
+          { "normal": "Open the Phone app.", "simple": "Tap the green phone icon. If the phone is locked, the lock screen also has a button saying Emergency or SOS.", "short": "Open Phone app" },
+          { "normal": "Open the number keypad.", "simple": "At the bottom there is a round button with small dots like a grid. Tap it and the number pad opens.", "short": "Open the keypad" },
+          { "normal": "Press 1 1 2 and then the green call button.", "simple": "Press 1, then 1, then 2. Then press the green round call button at the bottom.", "short": "112, then call" },
+          { "normal": "Calmly tell them: what happened, where you are, and how many people are there.", "simple": "Say clearly: your name, your home address, and what help you need — police, ambulance or fire. Answer what they ask.", "short": "What happened, where" },
+          { "normal": "After the call, phone your family too.", "simple": "Keep the phone near you until help comes. Call your son, daughter or a neighbour and tell them.", "short": "Tell your family" }
+        ]
+      }
+    },
+    "maps_directions": {
+      "name": "find directions on Google Maps",
+      "label": "Get directions",
+      "steps": {
+        "phone": [
+          { "normal": "Open Google Maps on your phone.", "simple": "Look for a colourful pin-like icon with Maps written under it. Tap it.", "short": "Open Maps" },
+          { "normal": "Type where you want to go in the search bar at the top.", "simple": "Tap the long bar at the very top. Type the place name, for example City Hospital. You can also use the mic in the bar.", "short": "Type the place" },
+          { "normal": "Tap the right place in the list, then tap Directions.", "simple": "The address is written with the name; check it. Then tap the Directions button with an arrow at the bottom.", "short": "Tap Directions" },
+          { "normal": "At the top, choose car, bus or walking.", "simple": "At the top are small icons: a car, a bus, and a walking person. Tap how you will travel. It also shows how long it will take.", "short": "Choose how to go" },
+          { "normal": "Tap Start. The phone will speak the way.", "simple": "Tap the Start button at the bottom. The phone will speak at each turn. Hold the phone safely while walking.", "short": "Tap Start" }
         ]
       }
     }

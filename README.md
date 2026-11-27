@@ -25,7 +25,7 @@ Without Docker (Node.js 20+):
 ```bash
 npm install
 npm start          # http://localhost:3000
-npm test           # matcher self-test (75 checks)
+npm test           # matcher self-test (95 checks)
 ```
 
 ## How to use
@@ -34,6 +34,25 @@ npm test           # matcher self-test (75 checks)
 2. Saathi checks: *"Aap Zoom class join karna chahte hain, sahi?"*. Say **haan** or **nahi**.
 3. Choose **phone** or **laptop** (phone-only tasks skip this).
 4. Follow one step at a time.
+
+### Ask for anything
+
+The 34 tasks in 9 categories are only a shortcut. You can **say anything**:
+- If it matches a task ("phone ki ghanti badalni hai"), Saathi guides you step by step.
+- If it is a phone setting that is not in the list ("dark mode chalu karna hai"), Saathi guides you through your phone's own **Settings search** and tells you exactly what to type ("dark mode").
+- For anything else ("aaj mausam kaisa rahega"), Saathi offers two general guides: **search in Settings**, or **ask Google by voice** with your own question.
+
+No AI and no keys are used. Every step was written by people.
+
+### Floating step window (stays on top of other apps)
+
+On the step screen, press **"Chhoti khidki mein upar rakhein"** (Keep on top in a small window):
+- **Laptop (Chrome / Edge):** a small always-on-top window shows the current step with big **Ho gaya / Phir se / Samajh nahi aaya / Peeche / 🎤** buttons. Open IRCTC or any website next to it. You never have to switch tabs.
+- **Phone (Android Chrome):** a website cannot draw over other apps. Saathi uses the browser's floating video window instead, the same kind a video uses when you leave YouTube. It shows the step in big letters, and its ⏭ / ⏮ / ⏯ buttons mean Ho gaya / Peeche / Phir se. How many of those buttons appear depends on the phone's browser. A real Android app with a floating bubble is the next step.
+
+### Text size
+
+**A / A+ / A++** in the top bar makes everything bigger, like on government websites.
 
 ### Voice commands during a step
 
@@ -57,9 +76,10 @@ Space = mic on a laptop. After the 3rd *"samajh nahi aaya"* on the same step, a 
 | `public/app.js` | Screens, guide state machine, voice + button flow, language switching, error handling, localStorage |
 | `public/voice.js` | Wrapper for browser `speechSynthesis` and `SpeechRecognition` (hi-IN / en-IN, 3 alternatives, 8 s timeout) |
 | `public/matcher.js` | Keyword matching for Hinglish, English and Devanagari; ambiguity; commands |
-| `public/tasks.json` | 17 tasks in 8 categories: keywords + Hinglish steps (normal / simple / short wording) |
+| `public/float.js` | The floating always-on-top step window (Document Picture-in-Picture on laptop, video Picture-in-Picture on phone) |
+| `public/tasks.json` | 34 tasks in 9 categories: keywords + Hinglish steps (normal / simple / short wording), incl. two general guides for anything not listed |
 | `public/tasks.hi.json`, `tasks.en.json` | The same steps in हिन्दी and English |
-| `matcher.test.js` | 75 checks across all categories, Hinglish, English, Devanagari and ambiguous phrases |
+| `matcher.test.js` | 95 checks across all categories, Hinglish, English, Devanagari, ambiguous and not-in-the-list phrases |
 
 ## Tech (all free, all in the browser)
 

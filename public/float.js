@@ -1,0 +1,345 @@
+// Saathi - float.js
+// =================
+// A small floating window that stays ON TOP of other tabs and apps and shows
+// the current step, so the user does not have to keep switching back.
+//
+// Two ways, depending on what the browser can do:
+//
+//  1. Laptop (Chrome / Edge 116+): Document Picture-in-Picture.
+//     A real always-on-top mini window with big text and big buttons
+//     (Ho gaya, Phir se, Samajh nahi aaya, Peeche, Mic).
+//
+//  2. Phone (Android Chrome, iPhone Safari) and other browsers:
+//     Video Picture-in-Picture. A website cannot draw over other apps, but it
+//     CAN put a video in a floating window. We draw the step onto a canvas and
+//     show it as that "video". The window's ⏭ / ⏮ buttons move to the next /
+//     previous step (via the Media Session API) and ⏯ repeats the step.
+//     How many buttons appear depends on the phone's browser.
+//
+// No servers, no keys - all in the browser.
+
+(function (root) {
+  'use strict';
+
+  const hasDocPip = 'documentPictureInPicture' in root;
+  const canCapture = typeof HTMLCanvasElement !== 'undefined' && !!HTMLCanvasElement.prototype.captureStream;
+  const hasVideoPip = !!document.pictureInPictureEnabled && canCapture;
+
+  let mode = null;            // 'doc' | 'video' | null
+  let pipWin = null;          // Document PiP window
+  let video = null;           // <video> used for video PiP
+  let canvas = null;
+  let ctx = null;
+  let handlers = {};          // { next, back, repeat, simple, mic }
+  let onClosed = null;
+  let last = null;            // last data shown, so a new window starts filled in
+  let redrawTimer = null;     // keeps the video PiP picture fresh
+
+  const COLORS = {
+    bg: '#f6f2e9', ink: '#1d2a39', ink2: '#344456', primary: '#2c6862',
+    soft: '#e1eeeb', go: '#2b7a4b', warn: '#fff4cc', warnLine: '#e3c160', line: '#e2dccf',
+  };
+  const FONT = '"Segoe UI", "Nirmala UI", "Noto Sans", "Noto Sans Devanagari", system-ui, sans-serif';
+
+  // ---------------------------------------------------------------
+  //  1. Laptop: Document Picture-in-Picture
+  // ---------------------------------------------------------------
+
+  const DOC_CSS = `
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: ${FONT}; background: ${COLORS.bg}; color: ${COLORS.ink};
+           display: flex; flex-direction: column; min-height: 100vh; }
+    .top { background: ${COLORS.primary}; color: #fff; padding: 12px 16px; }
+    .title { font-size: 20px; font-weight: 800; }
+    .progress { font-size: 18px; margin-top: 2px; }
+    .bar { height: 8px; background: rgba(255,255,255,.3); border-radius: 99px; margin-top: 8px; overflow: hidden; }
+    .bar > div { height: 100%; background: #fff; border-radius: 99px; width: 0; transition: width .3s; }
+    .body { flex: 1; padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; }
+    .banner { background: ${COLORS.warn}; border: 2px solid ${COLORS.warnLine}; border-radius: 12px;
+              padding: 8px 12px; font-size: 16px; font-weight: 700; }
+    .say { margin: 0; color: ${COLORS.primary}; font-size: 18px; font-weight: 700; }
+    .text { margin: 0; font-size: 26px; font-weight: 700; line-height: 1.4; }
+    .heard { font-size: 16px; color: ${COLORS.ink2}; }
+    .actions { padding: 0 16px 16px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    button { font: inherit; font-size: 20px; font-weight: 700; min-height: 56px; border-radius: 14px;
+             border: 2px solid ${COLORS.line}; background: #fff; color: ${COLORS.ink}; cursor: pointer; }
+    button:focus-visible { outline: 4px solid #e0a63a; outline-offset: 2px; }
+    .go { grid-column: 1 / -1; background: ${COLORS.go}; border-color: ${COLORS.go}; color: #fff; min-height: 68px; font-size: 24px; }
+    .mic[data-state="listening"] { background: #dcefe3; border-color: ${COLORS.go}; }
+    [hidden] { display: none !important; }
+  `;
+
+  const DOC_HTML = `
+    <div class="top">
+      <div class="title" id="f-title"></div>
+      <div class="progress" id="f-progress"></div>
+      <div class="bar"><div id="f-bar"></div></div>
+    </div>
+    <div class="body">
+      <div class="banner" id="f-banner" hidden></div>
+      <p class="say" id="f-say" hidden></p>
+      <p class="text" id="f-text"></p>
+      <div class="heard" id="f-heard" hidden></div>
+    </div>
+    <div class="actions" id="f-actions">
+      <button class="go" id="f-done" type="button"></button>
+      <button id="f-repeat" type="button"></button>
+      <button id="f-simple" type="button"></button>
+      <button id="f-back" type="button"></button>
+      <button class="mic" id="f-mic" type="button" data-state="idle">🎤</button>
+    </div>
+  `;
+
+  async function openDoc() {
+    pipWin = await root.documentPictureInPicture.requestWindow({ width: 440, height: 620 });
+    const d = pipWin.document;
+    d.title = 'Saathi';
+    const style = d.createElement('style');
+    style.textContent = DOC_CSS;
+    d.head.appendChild(style);
+    d.body.innerHTML = DOC_HTML;
+    const on = (id, fn) => d.getElementById(id).addEventListener('click', () => fn && fn());
+    on('f-done', () => handlers.next());
+    on('f-repeat', () => handlers.repeat());
+    on('f-simple', () => handlers.simple());
+    on('f-back', () => handlers.back());
+    on('f-mic', () => handlers.mic && handlers.mic());
+    // Keyboard inside the mini window: Enter = Ho gaya, R = Phir se
+    d.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') { e.preventDefault(); handlers.next(); }
+      else if (e.key === 'r' || e.key === 'R') handlers.repeat();
+    });
+    pipWin.addEventListener('pagehide', closed);
+    mode = 'doc';
+  }
+
+  function renderDoc(data) {
+    const d = pipWin && pipWin.document;
+    if (!d || !d.getElementById('f-text')) return;
+    const set = (id, text) => { const el = d.getElementById(id); el.textContent = text || ''; el.hidden = !text; };
+    d.documentElement.lang = data.lang || 'hi';
+    set('f-title', data.title);
+    set('f-progress', data.progress);
+    d.getElementById('f-bar').style.width = (data.pct || 0) + '%';
+    set('f-banner', data.banner);
+    set('f-say', data.say);
+    set('f-text', data.text);
+    set('f-heard', data.heard);
+    const labels = data.labels || {};
+    d.getElementById('f-done').textContent = '✅ ' + (labels.done || '');
+    d.getElementById('f-repeat').textContent = '🔁 ' + (labels.repeat || '');
+    d.getElementById('f-simple').textContent = '🤔 ' + (labels.simple || '');
+    d.getElementById('f-back').textContent = '← ' + (labels.back || '');
+    d.getElementById('f-mic').hidden = !data.canListen;
+    d.getElementById('f-mic').dataset.state = data.micState || 'idle';
+    d.getElementById('f-actions').hidden = !!data.finished;
+  }
+
+  // ---------------------------------------------------------------
+  //  2. Phone / other browsers: Video Picture-in-Picture
+  // ---------------------------------------------------------------
+
+  const W = 600;
+  const H = 800;
+
+  async function openVideo() {
+    canvas = document.createElement('canvas');
+    canvas.width = W;
+    canvas.height = H;
+    ctx = canvas.getContext('2d');
+    drawCanvas(last || { text: 'Saathi' });
+
+    video = document.createElement('video');
+    video.muted = true;
+    video.playsInline = true;
+    video.setAttribute('playsinline', '');
+    video.style.cssText = 'position:fixed;left:0;bottom:0;width:2px;height:2px;opacity:0;pointer-events:none;';
+    document.body.appendChild(video);
+    video.srcObject = canvas.captureStream(4);
+    drawCanvas(last || { text: 'Saathi' });     // make sure a first frame exists
+    await video.play();
+    if (video.readyState < 1) {
+      await new Promise((resolve) => video.addEventListener('loadedmetadata', resolve, { once: true }));
+    }
+    await video.requestPictureInPicture();
+    video.addEventListener('leavepictureinpicture', closed, { once: true });
+    setupMediaSession();
+    mode = 'video';
+    // Redraw regularly: some browsers only send a new frame of the "video"
+    // when the canvas is painted again, so the window never gets stuck.
+    redrawTimer = setInterval(() => { if (last) drawCanvas(last); }, 1000);
+  }
+
+  // ⏭ = next step, ⏮ = previous step, ⏯ = say the step again.
+  function setupMediaSession() {
+    const ms = navigator.mediaSession;
+    if (!ms) return;
+    const safe = (action, fn) => { try { ms.setActionHandler(action, fn); } catch (e) { /* not supported here */ } };
+    safe('nexttrack', () => handlers.next());
+    safe('previoustrack', () => handlers.back());
+    const replay = () => { if (video) video.play().catch(() => {}); handlers.repeat(); };
+    safe('play', replay);
+    safe('pause', replay);
+    try { ms.playbackState = 'playing'; } catch (e) { /* ignore */ }
+  }
+
+  function clearMediaSession() {
+    const ms = navigator.mediaSession;
+    if (!ms) return;
+    ['nexttrack', 'previoustrack', 'play', 'pause'].forEach((a) => {
+      try { ms.setActionHandler(a, null); } catch (e) { /* ignore */ }
+    });
+  }
+
+  // Break text into lines that fit `maxWidth` at the current font.
+  function wrap(text, maxWidth) {
+    const words = String(text || '').split(/\s+/).filter(Boolean);
+    const lines = [];
+    let line = '';
+    words.forEach((w) => {
+      const test = line ? line + ' ' + w : w;
+      if (ctx.measureText(test).width > maxWidth && line) {
+        lines.push(line);
+        line = w;
+      } else {
+        line = test;
+      }
+    });
+    if (line) lines.push(line);
+    return lines;
+  }
+
+  function drawCanvas(data) {
+    if (!ctx) return;
+    const pad = 32;
+    ctx.fillStyle = COLORS.bg;
+    ctx.fillRect(0, 0, W, H);
+
+    // Header band: task name, step number, progress bar
+    ctx.fillStyle = COLORS.primary;
+    ctx.fillRect(0, 0, W, 150);
+    ctx.fillStyle = '#fff';
+    ctx.textBaseline = 'top';
+    ctx.font = `800 34px ${FONT}`;
+    ctx.fillText(wrap(data.title || 'Saathi', W - pad * 2)[0] || '', pad, 24);
+    ctx.font = `600 30px ${FONT}`;
+    ctx.fillText(data.progress || '', pad, 72);
+    ctx.fillStyle = 'rgba(255,255,255,0.3)';
+    ctx.fillRect(pad, 118, W - pad * 2, 12);
+    ctx.fillStyle = '#fff';
+    ctx.fillRect(pad, 118, ((W - pad * 2) * (data.pct || 0)) / 100, 12);
+
+    let y = 176;
+
+    // Yellow safety line for money tasks
+    if (data.banner) {
+      ctx.font = `700 24px ${FONT}`;
+      const lines = wrap(data.banner, W - pad * 2 - 24).slice(0, 3);
+      const h = lines.length * 32 + 20;
+      ctx.fillStyle = COLORS.warn;
+      ctx.fillRect(pad, y, W - pad * 2, h);
+      ctx.strokeStyle = COLORS.warnLine;
+      ctx.lineWidth = 3;
+      ctx.strokeRect(pad, y, W - pad * 2, h);
+      ctx.fillStyle = COLORS.ink;
+      lines.forEach((l, i) => ctx.fillText(l, pad + 12, y + 10 + i * 32));
+      y += h + 20;
+    }
+
+    // The step itself: as big as fits
+    const bottomArea = 110;
+    const space = H - y - bottomArea;
+    let size = 52;
+    let lines = [];
+    for (; size >= 26; size -= 2) {
+      ctx.font = `700 ${size}px ${FONT}`;
+      lines = wrap(data.text, W - pad * 2);
+      if (lines.length * size * 1.35 <= space) break;
+    }
+    ctx.fillStyle = COLORS.ink;
+    lines.forEach((l, i) => ctx.fillText(l, pad, y + i * size * 1.35));
+
+    // How to use the floating window
+    ctx.fillStyle = COLORS.soft;
+    ctx.fillRect(0, H - bottomArea + 10, W, bottomArea);
+    ctx.fillStyle = COLORS.primary;
+    ctx.font = `700 30px ${FONT}`;
+    wrap(data.hint || '', W - pad * 2).slice(0, 2).forEach((l, i) => ctx.fillText(l, pad, H - bottomArea + 24 + i * 36));
+  }
+
+  // ---------------------------------------------------------------
+  //  Public API
+  // ---------------------------------------------------------------
+
+  // Which kind of floating window this browser can make: 'doc', 'video' or null.
+  function kind() {
+    if (hasDocPip) return 'doc';
+    if (hasVideoPip) return 'video';
+    return null;
+  }
+
+  // Open the floating window. Must be called from a tap/click.
+  // Resolves to 'doc', 'video', or null if not possible.
+  async function open(h, closedCallback) {
+    handlers = h || {};
+    onClosed = closedCallback || null;
+    if (mode) return mode;
+    if (hasDocPip) {
+      try { await openDoc(); update(last); return mode; } catch (e) { cleanup(); }
+    }
+    if (hasVideoPip) {
+      try { await openVideo(); update(last); return mode; } catch (e) { cleanup(); }
+    }
+    return null;
+  }
+
+  // Show new content (step text, progress, labels...).
+  function update(data) {
+    if (!data) return;
+    last = data;
+    if (mode === 'doc') renderDoc(data);
+    else if (mode === 'video') {
+      drawCanvas(data);
+      try {
+        if (root.MediaMetadata) navigator.mediaSession.metadata = new root.MediaMetadata({ title: data.text || '', artist: data.title || 'Saathi' });
+      } catch (e) { /* ignore */ }
+    }
+  }
+
+  function close() {
+    if (mode === 'doc' && pipWin) pipWin.close();
+    else if (mode === 'video' && document.pictureInPictureElement) document.exitPictureInPicture().catch(() => {});
+    closed();
+  }
+
+  function cleanup() {
+    clearInterval(redrawTimer);
+    redrawTimer = null;
+    clearMediaSession();
+    if (video) {
+      try { video.srcObject = null; video.remove(); } catch (e) { /* ignore */ }
+    }
+    video = null;
+    canvas = null;
+    ctx = null;
+    pipWin = null;
+    mode = null;
+  }
+
+  function closed() {
+    if (!mode) return;
+    cleanup();
+    if (onClosed) onClosed();
+  }
+
+  root.FloatGuide = {
+    kind,
+    supported: () => !!kind(),
+    isOpen: () => !!mode,
+    mode: () => mode,
+    window: () => pipWin,      // the Document PiP window (for the mic), or null
+    open,
+    update,
+    close,
+  };
+})(window);

@@ -72,6 +72,21 @@ const requests = [
   ['मुझे ट्रेन का टिकट बुक करना है', task('train_ticket')],
   ['बिजली का बिल भरना है', task('bill_recharge')],
   ['डॉक्टर से बात करनी है', task('doctor_online')],
+  // New phone tasks (settings, help, safety)
+  ['wifi kaise chalu karein', task('wifi_connect')],
+  ['phone ki ghanti badalni hai', task('ringtone')],
+  ['torch jalani hai', task('flashlight')],
+  ['screen ki roshni kam karni hai', task('brightness')],
+  ['naya number save karna hai', task('save_contact')],
+  ['mera phone bhar gaya hai', task('free_space')],
+  ['app download karna hai', task('install_app')],
+  ['ambulance bulani hai 112', task('emergency_112')],
+  ['hospital ka rasta dekhna hai', task('maps_directions')],
+  ['khate mein kitne paise hain', task('check_balance')],
+  ['beti ko apni location bhejni hai', task('share_location')],
+  ['वाई-फ़ाई चालू करना है', task('wifi_connect')],
+  ['take a screenshot', task('screenshot')],
+  ['internet nahi chal raha', { type: 'ambiguous', taskIds: ['wifi_connect', 'mobile_data'] }],
   // Ambiguous
   ['class join karni hai', { type: 'ambiguous', taskIds: ['zoom', 'meet'] }],
   ['video', { type: 'ambiguous', taskIds: ['whatsapp_video', 'zoom', 'youtube'] }],
@@ -125,6 +140,15 @@ check('poore steps', Matcher.detectMode('poore steps'), 'full');
 check('pehla wala', Matcher.matchAmong('pehla wala', ['zoom', 'meet']), 'zoom');
 check('google meet (choice)', Matcher.matchAmong('google meet', ['zoom', 'meet']), 'meet');
 check('youtube (choice)', Matcher.matchAmong(['you tube'], ['whatsapp_video', 'zoom', 'youtube']), 'youtube');
+
+// ---- Requests not in the list -----------------------------------------
+console.log('\n--- Not in the list: settings fallback and topic ---');
+check('dark mode chalu karna hai -> none', Matcher.matchRequest('dark mode chalu karna hai').type, 'none');
+check('dark mode chalu karna hai -> settings intent', Matcher.isSettingsIntent('dark mode chalu karna hai'), true);
+check('topic: dark mode', Matcher.extractTopic('mujhe phone mein dark mode chalu karna hai'), 'dark mode');
+check('topic (Hindi): भाषा', Matcher.extractTopic('मुझे फ़ोन की भाषा बदलनी है'), 'भाषा');
+check('topic (English): keyboard language', Matcher.extractTopic('how do I change my keyboard language'), 'keyboard language');
+check('aaj mausam kaisa hai -> not a setting', Matcher.isSettingsIntent('aaj mausam kaisa hai'), false);
 
 console.log(`\n${passed} passed, ${failed} failed (${passed + failed} checks)`);
 process.exit(failed ? 1 : 0);

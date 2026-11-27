@@ -4,17 +4,17 @@
     {
       "id": "baatcheet", "name": "Baat-cheet", "icon": "👨‍👩‍👧",
       "keywords": ["baat cheet", "baatcheet", "baat chit", "baatchit", "family", "parivaar", "parivar", "ghar walon se baat", "बातचीत", "बात चीत", "परिवार"],
-      "taskIds": ["whatsapp_video", "voice_note", "send_photo"]
+      "taskIds": ["whatsapp_video", "voice_note", "send_photo", "share_location"]
     },
     {
       "id": "paise", "name": "Paise", "icon": "💰",
       "keywords": ["paise wala kaam", "paise ka kaam", "paise", "paisa", "money", "bank ka kaam", "पैसे", "पैसा", "पैसे वाला काम"],
-      "taskIds": ["upi_scan_pay", "bill_recharge", "gpay_setup"]
+      "taskIds": ["upi_scan_pay", "bill_recharge", "gpay_setup", "check_balance"]
     },
     {
       "id": "sehat", "name": "Sehat", "icon": "🩺",
       "keywords": ["sehat", "sehat ka kaam", "health", "swasthya", "सेहत", "स्वास्थ्य"],
-      "taskIds": ["medicine_alarm", "doctor_online"]
+      "taskIds": ["medicine_alarm", "doctor_online", "emergency_112"]
     },
     {
       "id": "sarkari", "name": "Sarkari kaam", "icon": "🏛️",
@@ -24,7 +24,7 @@
     {
       "id": "safar", "name": "Safar", "icon": "🚆",
       "keywords": ["safar", "yatra", "travel", "सफर", "यात्रा"],
-      "taskIds": ["train_ticket"]
+      "taskIds": ["train_ticket", "maps_directions"]
     },
     {
       "id": "seekhna", "name": "Seekhna", "icon": "📚",
@@ -32,9 +32,14 @@
       "taskIds": ["zoom", "meet", "classroom", "youtube"]
     },
     {
+      "id": "phone_settings", "name": "Phone settings", "icon": "🔧",
+      "keywords": ["phone settings", "phone setting", "phone ki setting", "phone ki settings", "mobile ki setting", "फोन सेटिंग", "फोन सेटिंग्स", "फोन की सेटिंग"],
+      "taskIds": ["wifi_connect", "mobile_data", "brightness", "volume", "ringtone", "flashlight", "bigger_text", "settings_search"]
+    },
+    {
       "id": "phone", "name": "Phone ki madad", "icon": "📱",
       "keywords": ["phone ki madad", "phone help", "phone ka kaam", "mobile ki madad", "फोन की मदद", "मोबाइल की मदद"],
-      "taskIds": ["bigger_text", "download_file"]
+      "taskIds": ["save_contact", "screenshot", "free_space", "install_app", "update_apps", "download_file", "ask_google"]
     },
     {
       "id": "suraksha", "name": "Suraksha", "icon": "🛡️",
@@ -383,7 +388,7 @@
     },
     {
       "id": "bigger_text",
-      "category": "phone",
+      "category": "phone_settings",
       "name": "phone pe akshar bade karna",
       "label": "Akshar bade karna",
       "icon": "🔠",
@@ -444,6 +449,334 @@
           { "normal": "Ab apne ghar walon ko phone karke bataiye kya hua. Akele faisla mat lijiye.", "simple": "Bete, beti ya kisi bharose wale ko abhi phone kijiye aur poori baat bataiye. Sharmaane ki koi baat nahi, yeh kisi ke saath bhi ho sakta hai.", "short": "Ghar walon ko bataiye" },
           { "normal": "Agar paise kat gaye hon ya kuch bata diya ho, to turant 1930 pe call kijiye. Yeh sarkari cybercrime helpline hai. cybercrime.gov.in pe bhi shikayat kar sakte hain. Apne bank ko bhi turant bataiye.", "simple": "Phone mein 1 9 3 0 milaaiye. Yeh sarkar ki madad line hai. Unhe bataiye kya hua. Phir apne bank ki shakha ya helpline ko bhi bataiye taaki woh khaata surakshit karein.", "short": "1930 pe call kijiye" },
           { "normal": "Aapne bilkul sahi kiya. Aage se anjaan link pe mat dabaiye aur kisi ke kehne pe screen share wali app mat daaliye.", "simple": "Anjaan number se aaya link mat kholiye. Koi kahe ki yeh app daal lo, to mat daaliye. Shak ho to call kaat kar ghar walon se poochhiye.", "short": "Anjaan link se bachiye" }
+        ]
+      }
+    },
+    {
+      "id": "wifi_connect",
+      "category": "phone_settings",
+      "name": "Wi-Fi se judna",
+      "label": "Wi-Fi chalu karna",
+      "icon": "📶",
+      "isMoney": false,
+      "keywords": ["wifi", "wi fi", "wai fai", "vai fai", "waifai", "wifi chalu", "wifi connect", "wireless", "वाईफाई", "वाई फाई", "वाईफ़ाई"],
+      "generic": ["internet", "net", "इंटरनेट", "नेट"],
+      "steps": {
+        "phone": [
+          { "normal": "Screen ke sabse upar se ungli neeche ki taraf khiskaiye.", "simple": "Ungli screen ke bilkul upar wale kinaare pe rakhiye aur dheere se neeche kheenchiye. Chhote chhote gol button wala ek parda khulega.", "short": "Upar se neeche khiskaiye" },
+          { "normal": "Wi-Fi ka nishaan dhoondhiye aur us par ungli dabaakar rakhiye.", "simple": "Wi-Fi ka nishaan pankhe jaisa hota hai, teen tedhi lakeeron wala. Us par ungli rakh kar ek-do second dabaaye rakhiye. Wi-Fi ki list khulegi.", "short": "Wi-Fi dabaaye rakhiye" },
+          { "normal": "Wi-Fi chalu na ho to upar wala button chalu kijiye. Phir list mein apne ghar ke Wi-Fi ka naam dabaiye.", "simple": "Upar ek button hoga jo chalu hone par rangeen ho jaata hai. Use dabaiye. Phir naamon ki list mein apne ghar ka Wi-Fi naam dhoondhiye, jo router pe likha hota hai ya ghar walon se pata chalega.", "short": "Ghar ka Wi-Fi chuniye" },
+          { "normal": "Password maange to Wi-Fi ka password dhyaan se likhiye aur Connect dabaiye.", "simple": "Password router ke neeche chipke kaagaz pe likha hota hai, ya ghar walon se poochhiye. Bade-chhote akshar dhyaan se likhiye. Phir Connect button dabaiye.", "short": "Password, phir Connect" },
+          { "normal": "Naam ke neeche Connected likha aa jaaye to Wi-Fi jud gaya.", "simple": "Wi-Fi ke naam ke neeche Connected likha dikhega, aur upar Wi-Fi ka nishaan aa jaayega. Ab internet chalega.", "short": "Connected dekhiye" }
+        ]
+      }
+    },
+    {
+      "id": "mobile_data",
+      "category": "phone_settings",
+      "name": "mobile data chalu ya band karna",
+      "label": "Mobile data",
+      "icon": "📡",
+      "isMoney": false,
+      "keywords": ["mobile data", "data", "data chalu", "data on", "net chalu", "net band", "data band", "internet chalu", "मोबाइल डेटा", "डेटा", "डाटा"],
+      "generic": ["internet", "net", "इंटरनेट", "नेट"],
+      "steps": {
+        "phone": [
+          { "normal": "Screen ke sabse upar se ungli neeche ki taraf khiskaiye.", "simple": "Ungli screen ke bilkul upar wale kinaare pe rakhiye aur dheere se neeche kheenchiye. Chhote chhote gol button wala ek parda khulega.", "short": "Upar se neeche khiskaiye" },
+          { "normal": "Mobile data ka nishaan dhoondhiye. Iske paas aksar Mobile data likha hota hai.", "simple": "Do teeron wala ya seedhi jaisi khadi lakeeron wala gol button dhoondhiye. Na dikhe to ungli ek baar aur neeche khiskaiye, aur button dikhenge.", "short": "Mobile data dhoondhiye" },
+          { "normal": "Us par ek baar dabaiye. Rangeen ho gaya to data chalu, feeka hua to band.", "simple": "Button dabaane par uska rang badlega. Gehra rang matlab internet chalu. Halka ya safed matlab band.", "short": "Ek baar dabaiye" },
+          { "normal": "Ab screen ke upar dekhiye. 4G ya 5G jaise akshar dikhein to internet chal raha hai.", "simple": "Sabse upar, ghadi ke paas, chhote akshar 4G ya 5G aur do teer dikhenge. Matlab internet chalu hai. Data khatam ho to recharge karna padega.", "short": "Upar 4G dekhiye" }
+        ]
+      }
+    },
+    {
+      "id": "brightness",
+      "category": "phone_settings",
+      "name": "screen ki roshni kam-zyada karna",
+      "label": "Screen ki roshni",
+      "icon": "☀️",
+      "isMoney": false,
+      "keywords": ["brightness", "brightnes", "screen ki roshni", "screen ki light", "chamak", "screen dark", "andhera", "ujala", "ब्राइटनेस", "चमक", "स्क्रीन की रोशनी"],
+      "generic": ["roshni", "रोशनी", "screen", "स्क्रीन"],
+      "steps": {
+        "phone": [
+          { "normal": "Screen ke sabse upar se ungli neeche ki taraf khiskaiye.", "simple": "Ungli screen ke bilkul upar wale kinaare pe rakhiye aur dheere se neeche kheenchiye. Chhote chhote gol button wala ek parda khulega.", "short": "Upar se neeche khiskaiye" },
+          { "normal": "Suraj ke nishaan wali lambi patti dhoondhiye.", "simple": "Khule parde mein ek lambi patti hogi jiske ek kinaare pe chhota suraj bana hai. Na dikhe to ungli ek baar aur neeche khiskaiye.", "short": "Suraj wali patti" },
+          { "normal": "Patti ko daayein khiskaiye to roshni badhegi, baayein khiskaiye to kam hogi.", "simple": "Patti pe ungli rakhiye aur daayein haath ki taraf le jaaiye, screen chamkeeli hogi. Aankhon mein chubhe to thoda baayein laaiye.", "short": "Daayein = zyada roshni" },
+          { "normal": "Jab aaram se dikhne lage, ungli hata lijiye. Upar khiskaakar parda band kar dijiye.", "simple": "Jab screen na zyada chamke na andheri lage, ungli utha lijiye. Phir screen ko neeche se upar khiskaiye, parda band ho jaayega.", "short": "Ungli hataiye, ho gaya" }
+        ]
+      }
+    },
+    {
+      "id": "volume",
+      "category": "phone_settings",
+      "name": "phone ki awaaz kam-zyada karna",
+      "label": "Awaaz kam-zyada",
+      "icon": "🔊",
+      "isMoney": false,
+      "keywords": ["volume", "awaaz kam", "awaaz zyada", "awaaz badhani", "awaaz badhana", "awaaz kam karni", "sunai nahi deta", "sunai nahi deti", "dheemi awaaz", "silent", "वॉल्यूम", "आवाज कम", "आवाज बढ़ानी", "आवाज बढ़ाना", "साइलेंट", "सुनाई नहीं देता"],
+      "generic": ["awaaz", "आवाज"],
+      "steps": {
+        "phone": [
+          { "normal": "Phone ke kinaare pe lambe button dhoondhiye.", "simple": "Phone ko haath mein pakadiye. Daayein ya baayein kinaare pe ek lamba button hota hai, jiske upar aur neeche dono hisse dabte hain.", "short": "Kinaare ke button" },
+          { "normal": "Upar wala hissa dabaane se awaaz badhegi, neeche wala dabaane se kam hogi.", "simple": "Button ka upar wala hissa ek-ek baar dabaiye, screen pe ek patti badhti dikhegi. Neeche wala dabaane se patti chhoti hogi.", "short": "Upar = zyada awaaz" },
+          { "normal": "Ghanti aur message ki awaaz ke liye, screen pe aayi patti ke paas teen bindu ya settings ka nishaan dabaiye.", "simple": "Patti ke neeche ya paas mein teen chhote bindu ya pahiye jaisa nishaan hota hai. Use dabaiye, alag-alag awaazon ki pattiyan dikhengi.", "short": "Teen bindu dabaiye" },
+          { "normal": "Ringtone aur notification wali patti ko daayein khiskaiye, taaki call ki ghanti sunai de.", "simple": "Ghanti ya Ring likhi patti pe ungli rakh kar daayein le jaaiye. Phone silent pe ho to awaaz wapas aa jaayegi.", "short": "Ghanti wali patti badhaiye" }
+        ]
+      }
+    },
+    {
+      "id": "ringtone",
+      "category": "phone_settings",
+      "name": "phone ki ghanti badalna",
+      "label": "Ringtone badalna",
+      "icon": "🔔",
+      "isMoney": false,
+      "keywords": ["ringtone", "ring tone", "ringtune", "ghanti", "ghanti badalni", "call ki awaaz", "call ki tune", "रिंगटोन", "घंटी", "घंटी बदलनी"],
+      "generic": ["badalni", "badalna", "बदलनी"],
+      "steps": {
+        "phone": [
+          { "normal": "Phone mein Settings kholiye.", "simple": "Daanton wale pahiye jaisa nishaan dhoondhiye, jiske neeche Settings likha ho. Us par dabaiye.", "short": "Settings kholiye" },
+          { "normal": "Sound wala hissa dabaiye.", "simple": "Ungli se screen upar khiskaiye. Jahan Sound ya Sounds and vibration likha ho, ya speaker ka nishaan ho, wahan dabaiye.", "short": "Sound dabaiye" },
+          { "normal": "Ringtone ya Phone ringtone wala option dabaiye.", "simple": "Is hisse mein Ringtone likha dhoondhiye. Na dikhe to upar search mein Ringtone likh dijiye.", "short": "Ringtone dabaiye" },
+          { "normal": "List mein ek-ek naam dabaakar suniye. Jo pasand aaye, use chuniye.", "simple": "Har naam dabaane par woh ghanti bajegi. Aaram se suniye. Jo achhi lage aur zor se sunai de, us par gol nishaan laga rehne dijiye.", "short": "Sunkar chuniye" },
+          { "normal": "Save, OK ya peeche wala teer dabaiye. Nayi ghanti lag gayi.", "simple": "Agar Save ya OK button dikhe to dabaiye. Na dikhe to peeche wala teer dabaiye, ghanti apne aap lag jaati hai.", "short": "Save ya peeche" }
+        ]
+      }
+    },
+    {
+      "id": "flashlight",
+      "category": "phone_settings",
+      "name": "torch jalana ya bujhana",
+      "label": "Torch",
+      "icon": "🔦",
+      "isMoney": false,
+      "keywords": ["torch", "tarch", "tourch", "flashlight", "flash light", "torch jalani", "torch chalu", "batti", "टॉर्च", "फ्लैशलाइट", "बत्ती"],
+      "generic": ["roshni", "रोशनी"],
+      "steps": {
+        "phone": [
+          { "normal": "Screen ke sabse upar se ungli neeche ki taraf khiskaiye.", "simple": "Ungli screen ke bilkul upar wale kinaare pe rakhiye aur dheere se neeche kheenchiye. Chhote chhote gol button wala ek parda khulega.", "short": "Upar se neeche khiskaiye" },
+          { "normal": "Torch ya Flashlight ka nishaan dhoondhiye.", "simple": "Gol buttonon mein ek button pe torch jaisa nishaan hota hai, aur neeche Torch ya Flashlight likha hota hai. Na dikhe to ek baar aur neeche khiskaiye.", "short": "Torch nishaan dhoondhiye" },
+          { "normal": "Us par ek baar dabaiye. Phone ke peeche ki batti jal jaayegi.", "simple": "Button dabaate hi phone ke peeche, camera ke paas, safed roshni jalegi. Phone ko ulta karke roshni ko jahan chahiye wahan kijiye.", "short": "Ek baar dabaiye" },
+          { "normal": "Band karne ke liye wahi button phir se dabaiye.", "simple": "Kaam ho jaaye to upar se phir neeche khiskaiye aur wahi torch wala button dabaiye. Roshni band ho jaayegi.", "short": "Wahi button, band" }
+        ]
+      }
+    },
+    {
+      "id": "settings_search",
+      "category": "phone_settings",
+      "name": "phone ki koi bhi setting dhoondhna",
+      "label": "Koi bhi setting dhoondhein",
+      "icon": "🔍",
+      "isMoney": false,
+      "fallback": "setting",
+      "keywords": ["setting dhoondhni", "setting dhundhni", "setting kahan hai", "koi bhi setting", "koi setting", "any setting", "find setting", "find a setting", "सेटिंग ढूंढनी", "सेटिंग कहां है"],
+      "generic": ["setting", "settings", "सेटिंग", "सेटिंग्स"],
+      "steps": {
+        "phone": [
+          { "normal": "Phone mein Settings kholiye.", "simple": "Daanton wale pahiye jaisa nishaan dhoondhiye, jiske neeche Settings likha ho. Us par dabaiye.", "short": "Settings kholiye" },
+          { "normal": "Sabse upar search ka nishaan ya Search likhi patti dabaiye.", "simple": "Settings ke sabse upar ek lambi patti ya chhota gol sheesha jaisa nishaan hota hai. Us par dabaiye, keyboard aa jaayega.", "short": "Search dabaiye" },
+          { "normal": "Ab likhiye: {topic}", "simple": "Keyboard se dheere-dheere likhiye: {topic}. Chhota sa shabd kaafi hai. Keyboard pe mic ho to dabaakar bol bhi sakte hain.", "short": "Likhiye: {topic}" },
+          { "normal": "Neeche jo nateeje aayein, unmein se sabse milta-julta naam dabaiye.", "simple": "Likhte hi neeche kuch naam aayenge. Jo aapke kaam se milta ho, us par dabaiye. Sahi na lage to peeche wala teer dabaakar doosra chuniye.", "short": "Milta naam dabaiye" },
+          { "normal": "Wahan jo switch ya option dikhe, use dhyaan se padh kar badliye. Samajh na aaye to ghar walon ko bulaiye.", "simple": "Switch dabaane se woh chalu ya band hota hai; rangeen matlab chalu. Kuch samajh na aaye to wahin ruk jaaiye aur ghar walon se poochhiye.", "short": "Padh kar badliye" }
+        ]
+      }
+    },
+    {
+      "id": "save_contact",
+      "category": "phone",
+      "name": "naya number save karna",
+      "label": "Number save karna",
+      "icon": "👤",
+      "isMoney": false,
+      "keywords": ["contact", "contact save", "number save", "number save karna", "naya number", "contact banana", "contact add", "save contact", "कॉन्टैक्ट", "नंबर सेव", "नया नंबर"],
+      "generic": ["number", "save", "नंबर"],
+      "steps": {
+        "phone": [
+          { "normal": "Phone mein Contacts ya Phone wali app kholiye.", "simple": "Hara phone ka nishaan ya kitaab jaisa Contacts ka nishaan dhoondhiye. Us par dabaiye.", "short": "Contacts kholiye" },
+          { "normal": "Plus ka nishaan ya naya contact banane wala button dabaiye.", "simple": "Screen pe ek plus (+) ka nishaan ya chhota insaan aur plus wala nishaan hota hai, aksar neeche ya upar kone mein. Us par dabaiye.", "short": "Plus dabaiye" },
+          { "normal": "Naam wali jagah pe naam likhiye, jaise Sharma ji Doctor.", "simple": "Name likhi jagah dabaiye aur naam likhiye. Saath mein pehchaan bhi likh sakte hain, jaise Doodh wale Ramesh.", "short": "Naam likhiye" },
+          { "normal": "Phone wali jagah pe poora mobile number dhyaan se likhiye.", "simple": "Phone ya Number likhi jagah dabaiye, number ke ank ek-ek karke likhiye. Likhne ke baad ek baar milaa lijiye.", "short": "Number likhiye" },
+          { "normal": "Save dabaiye. Number save ho gaya.", "simple": "Upar ya neeche Save likha button, ya sahi ka nishaan dabaiye. Ab naam se dhoondh kar call kar sakte hain.", "short": "Save dabaiye" }
+        ]
+      }
+    },
+    {
+      "id": "screenshot",
+      "category": "phone",
+      "name": "screen ki photo yaani screenshot lena",
+      "label": "Screenshot lena",
+      "icon": "📸",
+      "isMoney": false,
+      "keywords": ["screenshot", "screen shot", "screenshort", "screen ki photo", "screen ka photo", "screen ki tasveer", "स्क्रीनशॉट", "स्क्रीन की फोटो"],
+      "generic": ["screen", "स्क्रीन"],
+      "steps": {
+        "phone": [
+          { "normal": "Jo cheez photo mein chahiye, use screen pe khol kar rakhiye.", "simple": "Jaise ticket ya message, use screen pe aise rakhiye ki poora dikhe.", "short": "Screen taiyar rakhiye" },
+          { "normal": "Phone ke kinaare ka power button aur awaaz kam wala button ek saath dabaiye.", "simple": "Ek ungli power button pe, doosri awaaz ke neeche wale hisse pe rakhiye. Dono ek saath dabaakar turant chhod dijiye.", "short": "Power + awaaz kam" },
+          { "normal": "Screen ek baar chamkegi aur chhoti photo kone mein dikhegi. Photo ban gayi.", "simple": "Ek halki chamak ya click ki awaaz aayegi, aur kone mein chhoti tasveer aayegi. Kuch na hua to dono button phir se ek saath dabaiye.", "short": "Chamak dikhegi" },
+          { "normal": "Yeh photo Gallery ya Photos mein Screenshots wale hisse mein milegi.", "simple": "Gallery kholiye. Wahan Screenshots naam ka folder hoga, usmein sabse pehli photo aapki hai. Ise WhatsApp pe bhej bhi sakte hain.", "short": "Gallery mein milegi" }
+        ]
+      }
+    },
+    {
+      "id": "free_space",
+      "category": "phone",
+      "name": "phone mein jagah banana",
+      "label": "Phone mein jagah banana",
+      "icon": "🧹",
+      "isMoney": false,
+      "keywords": ["storage", "space", "jagah", "jagah nahi", "jagah banani", "memory", "memory full", "phone full", "phone bhar gaya", "phone slow", "phone hang", "delete", "purani photo", "स्टोरेज", "जगह", "मेमोरी", "फोन भर गया", "डिलीट"],
+      "generic": ["khali", "saaf", "खाली"],
+      "steps": {
+        "phone": [
+          { "normal": "Phone mein Files ya Files by Google app kholiye.", "simple": "Peele ya neele folder jaisa Files ka nishaan dhoondhiye. Na mile to Play Store se Files by Google daal sakte hain.", "short": "Files kholiye" },
+          { "normal": "Clean ya saaf karne wala hissa dabaiye.", "simple": "Neeche ya upar Clean likha hissa, ya jhaadu jaisa nishaan dabaiye. App batayegi kya-kya hata sakte hain.", "short": "Clean dabaiye" },
+          { "normal": "Bekaar files, jaise purani WhatsApp video ya ek jaisi photo, dekh kar chuniye.", "simple": "App sujhaav dikhayegi. Har cheez kholkar dekhiye. Sirf wohi chuniye jo pakka nahi chahiye. Yaadgaar photo mat hataiye.", "short": "Dekh kar chuniye" },
+          { "normal": "Delete dabaiye, aur pakka karne ke liye phir dabaiye.", "simple": "Chuni hui cheezein hataane ke liye Delete button dabaiye. Ek dabba poochhega, wahan bhi Delete dabaiye. Darr ho to pehle ghar walon ko dikha lijiye.", "short": "Delete dabaiye" },
+          { "normal": "Ab phone mein jagah ban gayi. Mahine mein ek baar aisa kar sakte hain.", "simple": "Upar dikhega kitni jagah khaali hui. Phone ab thoda tez chalega.", "short": "Jagah ban gayi" }
+        ]
+      }
+    },
+    {
+      "id": "install_app",
+      "category": "phone",
+      "name": "Play Store se naya app daalna",
+      "label": "Naya app daalna",
+      "icon": "📲",
+      "isMoney": false,
+      "keywords": ["app install", "install", "install karna", "app download", "app download karna", "naya app", "app dalna", "app daalna", "play store", "playstore", "app chahiye", "ऐप डाउनलोड", "इंस्टॉल", "प्ले स्टोर", "नया ऐप"],
+      "generic": ["app", "ऐप", "एप"],
+      "steps": {
+        "phone": [
+          { "normal": "Play Store kholiye.", "simple": "Rang birange tikone jaisa nishaan dhoondhiye, jiske neeche Play Store likha ho. Us par dabaiye.", "short": "Play Store kholiye" },
+          { "normal": "Upar search patti mein app ka naam likhiye.", "simple": "Sabse upar lambi patti dabaiye aur app ka naam likhiye, jaise WhatsApp. Ya patti ke mic se bol dijiye.", "short": "Naam likhiye" },
+          { "normal": "List mein sahi app pehchaaniye. Naam ke neeche company ka naam dekhiye.", "simple": "Ek jaise naam wali nakli apps bhi hoti hain. Jiske neeche asli company ka naam ho aur bahut log use karte hon, wahi chuniye. Shak ho to ghar walon se poochhiye.", "short": "Asli app pehchaaniye" },
+          { "normal": "Hara Install button dabaiye aur poora hone dijiye.", "simple": "App ke naam ke saamne hara Install button hai. Use dabaiye. Gol ghoomega, poora hone tak intezaar kijiye.", "short": "Install dabaiye" },
+          { "normal": "Open dabaiye. App aapke phone ki screen pe bhi aa gaya hai.", "simple": "Install ke baad Open button aayega, use dabaiye. Baad mein app ka nishaan phone ki screen pe mil jaayega.", "short": "Open dabaiye" }
+        ]
+      }
+    },
+    {
+      "id": "update_apps",
+      "category": "phone",
+      "name": "apps update karna",
+      "label": "Apps update karna",
+      "icon": "🔄",
+      "isMoney": false,
+      "keywords": ["update", "apdate", "app update", "apps update", "update karna", "अपडेट"],
+      "generic": ["app", "ऐप", "एप"],
+      "steps": {
+        "phone": [
+          { "normal": "Play Store kholiye.", "simple": "Rang birange tikone jaisa nishaan dhoondhiye, jiske neeche Play Store likha ho. Us par dabaiye.", "short": "Play Store kholiye" },
+          { "normal": "Upar daayein kone mein apni gol photo ya naam ke pehle akshar wala nishaan dabaiye.", "simple": "Sabse upar daayein taraf ek chhota gola hai, jismein aapki photo ya naam ka akshar hai. Us par dabaiye.", "short": "Upar gol nishaan" },
+          { "normal": "Manage apps and device jaisa option dabaiye.", "simple": "Ek list khulegi. Usmein apps aur device sambhaalne wala option dabaiye.", "short": "Manage apps dabaiye" },
+          { "normal": "Update all dabaiye.", "simple": "Agar updates hain to Update all jaisa button dikhega. Use dabaiye. Wi-Fi pe karein to data bachega.", "short": "Update all dabaiye" },
+          { "normal": "Poora hone dijiye. Is beech phone chala sakte hain.", "simple": "Apps ek-ek karke update hongi. Thoda samay lagega. Ho jaane par list khaali ho jaayegi.", "short": "Poora hone dijiye" }
+        ]
+      }
+    },
+    {
+      "id": "ask_google",
+      "category": "phone",
+      "name": "Google se kuch bhi poochhna",
+      "label": "Google se poochhein",
+      "icon": "🔎",
+      "isMoney": false,
+      "fallback": "question",
+      "keywords": ["google se poochna", "google se puchna", "google se poochhna", "google pe dhoondhna", "google search", "google pe search", "गूगल से पूछना", "गूगल पर ढूंढना"],
+      "generic": ["google", "search", "sawaal", "गूगल", "सवाल"],
+      "steps": {
+        "phone": [
+          { "normal": "Phone mein Google app kholiye.", "simple": "Rangeen G akshar wala gol nishaan dhoondhiye, jiske neeche Google likha ho. Us par dabaiye.", "short": "Google kholiye" },
+          { "normal": "Search patti ke daayein taraf mic ka nishaan dabaiye.", "simple": "Upar ki lambi patti ke kone mein rangeen mic bana hai. Us par dabaiye.", "short": "Mic dabaiye" },
+          { "normal": "Ab apna sawaal saaf boliye: {topic}", "simple": "Phone ko muh ke paas laaiye aur aaram se boliye: {topic}. Bolte hi Google likh lega.", "short": "Boliye: {topic}" },
+          { "normal": "Neeche aaye nateeje padhiye. Video ho to us par dabaakar dekhiye.", "simple": "Upar wale nateeje aksar sabse kaam ke hote hain. Bade akshar mein jawab dikhe to padhiye. Video ki tasveer dabaakar dekh bhi sakte hain.", "short": "Nateeje padhiye" },
+          { "normal": "Dhyaan rakhiye: kisi website pe apna OTP, PIN ya bank ki jaankari mat daaliye.", "simple": "Google pe mili kisi bhi website ya number pe apne paise ki jaankari mat dijiye. Shak ho to ghar walon se poochhiye.", "short": "Bank jaankari mat dijiye" }
+        ],
+        "laptop": [
+          { "normal": "Laptop pe Chrome kholiye.", "simple": "Gol rangeen Chrome ka nishaan dhoondhiye aur us par click kijiye.", "short": "Chrome kholiye" },
+          { "normal": "Upar ki lambi patti pe click kijiye.", "simple": "Sabse upar safed lambi patti hai, jahan website ka pata likha hota hai. Us par ek baar click kijiye.", "short": "Upar patti pe click" },
+          { "normal": "Apna sawaal likhiye aur Enter dabaiye: {topic}", "simple": "Keyboard se likhiye: {topic}. Phir bada Enter button dabaiye.", "short": "Likhiye: {topic}" },
+          { "normal": "Neeche aaye nateeje padhiye. Video ho to us par click karke dekhiye.", "simple": "Upar wale nateeje aksar sabse kaam ke hote hain. Jawab bade akshar mein dikhe to padhiye.", "short": "Nateeje padhiye" },
+          { "normal": "Dhyaan rakhiye: kisi website pe apna OTP, PIN ya bank ki jaankari mat daaliye.", "simple": "Google pe mili kisi bhi website ya number pe apne paise ki jaankari mat dijiye. Shak ho to ghar walon se poochhiye.", "short": "Bank jaankari mat dijiye" }
+        ]
+      }
+    },
+    {
+      "id": "share_location",
+      "category": "baatcheet",
+      "name": "WhatsApp pe apni location bhejna",
+      "label": "Apni location bhejna",
+      "icon": "📍",
+      "isMoney": false,
+      "keywords": ["location", "lokeshan", "locetion", "live location", "location bhejni", "location bhejna", "apni location", "main kahan hoon", "लोकेशन", "लोकेशन भेजनी"],
+      "generic": ["whatsapp", "bhejni", "bhejna", "व्हाट्सएप"],
+      "steps": {
+        "phone": [
+          { "normal": "WhatsApp kholiye aur jinko location bhejni hai unka naam dabaiye.", "simple": "Hara WhatsApp kholiye, naamon ki list mein beti ya bete ka naam dhoondh kar dabaiye.", "short": "Naam pe dabaiye" },
+          { "normal": "Neeche pin ya plus ka nishaan dabaiye.", "simple": "Likhne ki jagah ke paas paperclip ya plus (+) jaisa nishaan dabaiye.", "short": "Pin ya plus" },
+          { "normal": "Location wala option dabaiye.", "simple": "Rangeen nishaanon mein hara gol nishaan jismein pin bana ho, aur neeche Location likha ho, us par dabaiye. Ijaazat maange to Allow dabaiye.", "short": "Location dabaiye" },
+          { "normal": "Abhi ki jagah bhejne wala option dabaiye.", "simple": "Naksha khulega. Neeche Send your current location jaisa option dabaiye. Isse aap jahan khade hain wahi jagah jaayegi.", "short": "Abhi ki jagah bhejiye" },
+          { "normal": "Chat mein naksha dikhe to location chali gayi.", "simple": "Chat mein chhota naksha aa jaayega. Ghar wale use dabaakar aap tak pahunch sakte hain.", "short": "Naksha dikhega" }
+        ]
+      }
+    },
+    {
+      "id": "check_balance",
+      "category": "paise",
+      "name": "bank khate ka balance dekhna",
+      "label": "Balance dekhna",
+      "icon": "🏦",
+      "isMoney": true,
+      "keywords": ["balance", "bailance", "belence", "balance check", "check balance", "kitne paise hain", "khate mein kitne paise", "account balance", "बैलेंस", "खाते में कितने पैसे"],
+      "generic": ["bank", "khata", "बैंक", "खाता"],
+      "steps": {
+        "phone": [
+          { "normal": "Apni UPI app kholiye, jaise Google Pay, PhonePe ya Paytm.", "simple": "Jis app se aap paise bhejte hain, uska nishaan dabaiye.", "short": "UPI app kholiye" },
+          { "normal": "Check balance ya Bank balance jaisa option dhoondhiye.", "simple": "Ungli se screen upar khiskaiye. Neeche ki taraf Check balance ya bank ka naam likha hissa hota hai. Us par dabaiye.", "short": "Check balance dabaiye" },
+          { "normal": "Apna bank khaata chuniye.", "simple": "Agar ek se zyada bank jude hain, to jiska balance dekhna hai us bank ka naam dabaiye.", "short": "Bank chuniye" },
+          { "normal": "UPI PIN maange to sirf khud daaliye, kisi ke saamne bolkar nahi.", "simple": "PIN daalte samay screen ko haath se dhak lijiye. Yeh 4 ya 6 ank ka hota hai. Kisi ko mat bataiye.", "short": "PIN khud daaliye" },
+          { "normal": "Screen pe khaate mein jitne rupaye hain, woh dikhega.", "simple": "Bade akshar mein rupaye ki rakam dikhegi. Dekh kar peeche wala teer dabaa dijiye.", "short": "Balance dekhiye" }
+        ]
+      }
+    },
+    {
+      "id": "emergency_112",
+      "category": "sehat",
+      "name": "emergency mein 112 pe call karna",
+      "label": "Emergency 112",
+      "icon": "🚨",
+      "isMoney": false,
+      "intro": "Ghabraiye mat. Aaram se saans lijiye, hum saath mein karte hain.",
+      "keywords": ["112", "one one two", "emergency", "emergancy", "ambulance", "embulance", "police bulani", "police bulana", "aag lagi", "accident", "durghatna", "इमरजेंसी", "एम्बुलेंस", "एंबुलेंस", "पुलिस बुलानी", "आग लगी", "दुर्घटना"],
+      "generic": ["police", "turant", "पुलिस", "तुरंत"],
+      "steps": {
+        "phone": [
+          { "normal": "Phone wali app kholiye.", "simple": "Hara phone ka nishaan dabaiye. Phone lock ho to lock screen pe Emergency ya SOS likha button bhi hota hai.", "short": "Phone app kholiye" },
+          { "normal": "Number dabaane wala keypad kholiye.", "simple": "Neeche ek gol button pe chhote-chhote bindu jaali jaise bane hote hain. Use dabaiye, ankon ka pad khulega.", "short": "Keypad kholiye" },
+          { "normal": "1 1 2 dabaiye aur hara call button dabaiye.", "simple": "Pehle 1, phir 1, phir 2 dabaiye. Phir neeche hara gol call button dabaiye.", "short": "112, phir call" },
+          { "normal": "Shaant hokar bataiye: kya hua, aap kahan hain, aur kitne log hain.", "simple": "Saaf boliye: apna naam, ghar ka pata, aur kya madad chahiye, police, ambulance ya aag. Woh jo poochhein, jawab dijiye.", "short": "Kya hua, kahan hain" },
+          { "normal": "Call ke baad ghar walon ko bhi turant phone kijiye.", "simple": "Madad aane tak phone paas rakhiye. Bete, beti ya padosi ko bhi phone karke bata dijiye.", "short": "Ghar walon ko bataiye" }
+        ]
+      }
+    },
+    {
+      "id": "maps_directions",
+      "category": "safar",
+      "name": "Google Maps se rasta dekhna",
+      "label": "Rasta dekhna",
+      "icon": "🗺️",
+      "isMoney": false,
+      "keywords": ["rasta", "raasta", "rasta dekhna", "map", "maps", "google maps", "google map", "direction", "directions", "kaise jaun", "kaise pahunchu", "kaise jaana", "navigation", "रास्ता", "मैप", "मैप्स", "कैसे जाऊं"],
+      "generic": ["jaana", "jana", "जाना"],
+      "steps": {
+        "phone": [
+          { "normal": "Phone mein Google Maps kholiye.", "simple": "Rangeen pin jaisa nishaan dhoondhiye, jiske neeche Maps likha ho. Us par dabaiye.", "short": "Maps kholiye" },
+          { "normal": "Upar search patti mein jahan jaana hai uska naam likhiye.", "simple": "Sabse upar lambi patti dabaiye. Jagah ka naam likhiye, jaise City Hospital. Patti ke mic se bol bhi sakte hain.", "short": "Jagah likhiye" },
+          { "normal": "Neeche aayi list mein sahi jagah dabaiye, phir Directions dabaiye.", "simple": "Naam ke saath pata bhi likha hota hai, milaa lijiye. Phir neeche teer wala Directions button dabaiye.", "short": "Directions dabaiye" },
+          { "normal": "Upar se chuniye ki gaadi, bus ya paidal jaana hai.", "simple": "Upar chhote nishaan hain: gaadi, bus, aur chalta hua insaan. Jaise jaana hai us par dabaiye. Kitna samay lagega woh bhi dikhega.", "short": "Kaise jaana hai chuniye" },
+          { "normal": "Start dabaiye. Phone bolkar rasta batayega.", "simple": "Neeche Start button dabaiye. Phone mod aane pe bolega. Chalte samay phone haath mein sambhaal kar rakhiye.", "short": "Start dabaiye" }
         ]
       }
     }
