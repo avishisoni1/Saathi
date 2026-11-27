@@ -3,154 +3,269 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Saathi - ek shaant awaaz wala saathi jo phone aur laptop ke kaam sikhata hai.">
-  <title>Saathi</title>
+  <meta name="description" content="Saathi - a calm voice guide that helps older people learn phone and laptop tasks at their own pace.">
+  <title>Saathi · साथी</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🙏</text></svg>">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <!-- Top bar: always visible -->
-  <header class="topbar">
-    <button class="top-btn" id="btn-home" type="button" aria-label="Home">🏠 <span>Home</span></button>
-    <div class="brand" aria-hidden="true">Saathi</div>
-    <div class="top-right">
-      <button class="top-btn" id="btn-learned" type="button" aria-label="Maine seekha">📒 <span>Maine seekha</span></button>
-      <button class="top-btn" id="btn-settings" type="button" aria-label="Settings">⚙️ <span>Settings</span></button>
+  <!-- ============ Header: logo, navigation, language switch ============ -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <button class="logo" id="btn-logo" type="button" aria-label="Saathi home">
+        <span class="logo-mark" aria-hidden="true">🙏</span>
+        <span class="logo-text">
+          <span class="logo-name">Saathi <span class="logo-dev">साथी</span></span>
+          <span class="logo-tag" data-t="tagline"></span>
+        </span>
+      </button>
+
+      <nav class="nav" aria-label="Main">
+        <button class="nav-link" id="btn-home" type="button" data-nav="home">
+          <span class="nav-ic" aria-hidden="true">🏠</span><span class="nav-label" data-t="navHome"></span>
+        </button>
+        <button class="nav-link" id="btn-learned" type="button" data-nav="learned">
+          <span class="nav-ic" aria-hidden="true">📒</span><span class="nav-label" data-t="navLearned"></span>
+        </button>
+        <button class="nav-link" id="btn-settings" type="button" data-nav="settings">
+          <span class="nav-ic" aria-hidden="true">⚙️</span><span class="nav-label" data-t="navSettings"></span>
+        </button>
+      </nav>
+
+      <div class="lang-switch" role="group" aria-label="भाषा / Language">
+        <button type="button" data-lang="hi" lang="hi">हिन्दी</button>
+        <button type="button" data-lang="en" lang="en">English</button>
+        <button type="button" data-lang="hinglish" lang="en">Hinglish</button>
+      </div>
     </div>
   </header>
 
-  <main class="wrap">
-    <!-- What Saathi is saying right now (every spoken line is also shown here) -->
-    <p class="say" id="say" aria-live="polite"></p>
-
-    <!-- Mic panel. app.js moves this into the .mic-slot of the current screen. -->
-    <div class="mic-panel" id="mic-panel">
-      <button class="mic" id="mic" type="button" aria-label="Mic dabaiye aur boliye" data-state="idle">
-        <span class="mic-icon" aria-hidden="true">🎤</span>
-      </button>
-      <p class="mic-status" id="mic-status">Mic dabaiye aur boliye</p>
-      <p class="heard" id="heard" hidden>Aapne kaha: <strong id="heard-text"></strong></p>
-      <p class="taponly" id="taponly" hidden>
-        Is browser mein mic nahi chal raha. Koi baat nahi &mdash; neeche ke bade buttons dabaakar sab kuch seekh sakte hain.
-      </p>
+  <main class="container main">
+    <!-- Shared pieces: app.js moves these into the .say-slot / .mic-slot of the current screen. -->
+    <div class="say" id="say" aria-live="polite" hidden>
+      <span class="say-avatar" aria-hidden="true">🙏</span>
+      <p class="say-text" id="say-text"></p>
     </div>
 
-    <!-- 1. Home -->
+    <div class="mic-panel" id="mic-panel">
+      <button class="mic" id="mic" type="button" data-state="idle">
+        <span class="mic-icon" aria-hidden="true">🎤</span>
+      </button>
+      <p class="mic-status" id="mic-status"></p>
+      <p class="heard" id="heard" hidden><span data-t="heard"></span> <strong id="heard-text"></strong></p>
+      <p class="taponly" id="taponly" hidden data-t="tapOnlyBox"></p>
+    </div>
+
+    <!-- ============ First visit: choose a language ============ -->
+    <section class="screen screen-language" id="screen-language" hidden>
+      <div class="lang-hero">
+        <div class="lang-logo" aria-hidden="true">🙏</div>
+        <h1 class="lang-title">Saathi · साथी</h1>
+        <p class="lang-lead">अपनी भाषा चुनिए &nbsp;·&nbsp; Choose your language &nbsp;·&nbsp; Apni bhasha chuniye</p>
+        <div class="lang-cards">
+          <button class="lang-card" type="button" data-lang="hi" lang="hi">
+            <span class="lang-glyph" aria-hidden="true">अ</span>
+            <strong>हिन्दी</strong>
+            <span>हिन्दी में बात करें</span>
+          </button>
+          <button class="lang-card" type="button" data-lang="en" lang="en">
+            <span class="lang-glyph" aria-hidden="true">A</span>
+            <strong>English</strong>
+            <span>Talk in English</span>
+          </button>
+          <button class="lang-card" type="button" data-lang="hinglish" lang="en">
+            <span class="lang-glyph" aria-hidden="true">Aa</span>
+            <strong>Hinglish</strong>
+            <span>Hindi, Roman likhawat mein</span>
+          </button>
+        </div>
+        <p class="lang-note">Baad mein upar se kabhi bhi badal sakte hain · आप ऊपर से कभी भी बदल सकते हैं · You can change this anytime at the top</p>
+      </div>
+    </section>
+
+    <!-- ============ Home ============ -->
     <section class="screen" id="screen-home" hidden>
-      <div class="mic-slot"></div>
-      <h2 class="sub">Ya yahan se chuniye</h2>
-      <div class="grid" id="home-categories"></div>
+      <div class="home-grid">
+        <div class="card hero">
+          <h1 class="hero-title" data-t="homeTitle"></h1>
+          <div class="say-slot"></div>
+          <div class="mic-slot"></div>
+          <p class="hint" data-t="homeHint"></p>
+        </div>
+        <div class="home-cats">
+          <h2 class="section-title" data-t="orPick"></h2>
+          <div class="cat-grid" id="home-categories"></div>
+        </div>
+      </div>
     </section>
 
-    <!-- 2. Category: tasks of one category -->
+    <!-- ============ Category: its tasks ============ -->
     <section class="screen" id="screen-category" hidden>
-      <h1 class="title" id="category-title"></h1>
-      <div class="mic-slot"></div>
-      <div class="list" id="category-tasks"></div>
-      <button class="btn btn-plain" type="button" data-go="home">⬅️ Wapas</button>
-    </section>
-
-    <!-- 3. Confirm what we understood -->
-    <section class="screen" id="screen-confirm" hidden>
-      <div class="big-icon" id="confirm-icon" aria-hidden="true"></div>
-      <div class="mic-slot"></div>
-      <div class="row">
-        <button class="btn btn-go" id="confirm-yes" type="button">👍 Haan</button>
-        <button class="btn btn-soft" id="confirm-no" type="button">✋ Nahi</button>
+      <div class="page-head">
+        <button class="link-back" type="button" data-go="home">← <span data-t="back"></span></button>
+        <h1 class="page-title" id="category-title"></h1>
+      </div>
+      <div class="two-col">
+        <div class="card side">
+          <div class="say-slot"></div>
+          <div class="mic-slot"></div>
+        </div>
+        <div class="task-list" id="category-tasks"></div>
       </div>
     </section>
 
-    <!-- 4. Choose: ambiguous request or nothing matched -->
+    <!-- ============ Confirm what we understood ============ -->
+    <section class="screen screen-center" id="screen-confirm" hidden>
+      <div class="card dialog">
+        <div class="dialog-icon" id="confirm-icon" aria-hidden="true"></div>
+        <div class="say-slot"></div>
+        <div class="btn-row">
+          <button class="btn btn-go" id="confirm-yes" type="button">👍 <span data-t="yes"></span></button>
+          <button class="btn btn-soft" id="confirm-no" type="button">✋ <span data-t="no"></span></button>
+        </div>
+        <div class="mic-slot"></div>
+      </div>
+    </section>
+
+    <!-- ============ Choose: ambiguous request or nothing matched ============ -->
     <section class="screen" id="screen-choose" hidden>
-      <div class="mic-slot"></div>
-      <div class="list" id="choose-options"></div>
-      <div class="grid" id="choose-categories"></div>
-    </section>
-
-    <!-- 5a. Learned before: short hint or full steps? -->
-    <section class="screen" id="screen-mode" hidden>
-      <div class="mic-slot"></div>
-      <div class="row">
-        <button class="btn btn-go" id="mode-short" type="button">💡 Chhota hint</button>
-        <button class="btn btn-soft" id="mode-full" type="button">📋 Poore steps</button>
+      <div class="two-col">
+        <div class="card side">
+          <div class="say-slot"></div>
+          <div class="mic-slot"></div>
+        </div>
+        <div>
+          <div class="task-list" id="choose-options"></div>
+          <div class="cat-grid" id="choose-categories"></div>
+        </div>
       </div>
     </section>
 
-    <!-- 5b. Which device? -->
-    <section class="screen" id="screen-device" hidden>
-      <div class="mic-slot"></div>
-      <div class="row">
-        <button class="btn btn-soft btn-tall" id="device-phone" type="button">📱 Phone</button>
-        <button class="btn btn-soft btn-tall" id="device-laptop" type="button">💻 Laptop</button>
+    <!-- ============ Learned before: short hint or full steps? ============ -->
+    <section class="screen screen-center" id="screen-mode" hidden>
+      <div class="card dialog">
+        <div class="dialog-icon" id="mode-icon" aria-hidden="true"></div>
+        <div class="say-slot"></div>
+        <div class="btn-row">
+          <button class="btn btn-go" id="mode-short" type="button">💡 <span data-t="modeShort"></span></button>
+          <button class="btn btn-soft" id="mode-full" type="button">📋 <span data-t="modeFull"></span></button>
+        </div>
+        <div class="mic-slot"></div>
       </div>
     </section>
 
-    <!-- 6. One step at a time -->
+    <!-- ============ Which device? ============ -->
+    <section class="screen screen-center" id="screen-device" hidden>
+      <div class="card dialog">
+        <div class="dialog-icon" id="device-icon" aria-hidden="true"></div>
+        <div class="say-slot"></div>
+        <div class="btn-row">
+          <button class="btn btn-soft btn-device" id="device-phone" type="button"><span class="big-emoji" aria-hidden="true">📱</span><span data-t="phone"></span></button>
+          <button class="btn btn-soft btn-device" id="device-laptop" type="button"><span class="big-emoji" aria-hidden="true">💻</span><span data-t="laptop"></span></button>
+        </div>
+        <div class="mic-slot"></div>
+      </div>
+    </section>
+
+    <!-- ============ One step at a time ============ -->
     <section class="screen" id="screen-step" hidden>
+      <div class="step-head">
+        <div class="step-meta">
+          <span class="step-task" id="step-task"></span>
+          <span class="chip" id="step-device"></span>
+        </div>
+        <p class="step-progress" id="step-progress"></p>
+        <div class="progress" aria-hidden="true"><div class="progress-bar" id="progress-bar"></div></div>
+      </div>
+
       <div class="banner" id="money-banner" hidden>
-        🔒 OTP ya PIN kabhi kisi ko mat bataiye. Saathi bhi kabhi nahi poochhegi.
+        <span aria-hidden="true">🔒</span> <span id="money-banner-text"></span>
       </div>
-      <p class="progress" id="step-progress"></p>
-      <p class="instruction" id="step-text"></p>
-      <button class="btn btn-go btn-tall" id="step-done" type="button">✅ Ho gaya</button>
-      <div class="mic-slot"></div>
-      <div class="row">
-        <button class="btn btn-soft" id="step-repeat" type="button">🔁 Phir se</button>
-        <button class="btn btn-soft" id="step-simple" type="button">🤔 Samajh nahi aaya</button>
-      </div>
-      <button class="btn btn-plain" id="step-back" type="button">⬅️ Peeche</button>
-      <div class="help-box" id="help-box" hidden>
-        <button class="btn btn-family" id="family-btn" type="button">📞 Ghar walon ko bulao</button>
-        <p class="note" id="help-note"></p>
-      </div>
-      <p class="keys">Laptop pe: Enter = Ho gaya, R = Phir se, Space = Mic</p>
-    </section>
 
-    <!-- 7. Done -->
-    <section class="screen" id="screen-done" hidden>
-      <div class="big-icon" aria-hidden="true">🎉</div>
-      <div class="mic-slot"></div>
-      <div class="row">
-        <button class="btn btn-go" id="more-yes" type="button">👍 Haan, aur seekhna hai</button>
-        <button class="btn btn-soft" id="more-no" type="button">🙏 Abhi nahi</button>
+      <div class="step-grid">
+        <div class="card step-card">
+          <div class="say-slot"></div>
+          <p class="instruction" id="step-text"></p>
+          <div class="help-box" id="help-box" hidden>
+            <button class="btn btn-family" id="family-btn" type="button">📞 <span data-t="family"></span></button>
+            <p class="note" id="help-note"></p>
+          </div>
+        </div>
+
+        <aside class="card actions">
+          <button class="btn btn-go btn-tall" id="step-done" type="button">✅ <span data-t="stepDone"></span></button>
+          <button class="btn btn-soft" id="step-repeat" type="button">🔁 <span data-t="stepRepeat"></span></button>
+          <button class="btn btn-soft" id="step-simple" type="button">🤔 <span data-t="stepSimple"></span></button>
+          <button class="btn btn-ghost" id="step-back" type="button">← <span data-t="stepBack"></span></button>
+          <div class="mic-slot mic-compact"></div>
+          <p class="keys" data-t="keys"></p>
+        </aside>
       </div>
     </section>
 
-    <!-- Maine seekha: learned tasks -->
+    <!-- ============ Done ============ -->
+    <section class="screen screen-center" id="screen-done" hidden>
+      <div class="card dialog dialog-done">
+        <div class="dialog-icon" aria-hidden="true">🎉</div>
+        <div class="say-slot"></div>
+        <div class="btn-row">
+          <button class="btn btn-go" id="more-yes" type="button">👍 <span data-t="moreYes"></span></button>
+          <button class="btn btn-soft" id="more-no" type="button">🙏 <span data-t="moreNo"></span></button>
+        </div>
+        <div class="mic-slot"></div>
+      </div>
+    </section>
+
+    <!-- ============ What I learned ============ -->
     <section class="screen" id="screen-learned" hidden>
-      <h1 class="title">📒 Maine seekha</h1>
-      <div class="list" id="learned-list"></div>
-      <button class="btn btn-plain" type="button" data-go="back">⬅️ Wapas</button>
+      <div class="page-head">
+        <button class="link-back" type="button" data-go="back">← <span data-t="back"></span></button>
+        <h1 class="page-title">📒 <span data-t="learnedTitle"></span></h1>
+      </div>
+      <div class="say-slot"></div>
+      <div class="learned-grid" id="learned-list"></div>
     </section>
 
-    <!-- Settings -->
+    <!-- ============ Settings ============ -->
     <section class="screen" id="screen-settings" hidden>
-      <h1 class="title">⚙️ Settings</h1>
-
-      <fieldset class="field">
-        <legend>Bhasha (aap kis bhasha mein bolenge)</legend>
-        <label class="choice"><input type="radio" name="lang" value="hi"> Hindi / Hinglish</label>
-        <label class="choice"><input type="radio" name="lang" value="en"> English</label>
-      </fieldset>
-
-      <fieldset class="field">
-        <legend>Saathi ki bolne ki speed</legend>
-        <label class="choice"><input type="radio" name="speed" value="slow"> Dheere</label>
-        <label class="choice"><input type="radio" name="speed" value="normal"> Normal</label>
-      </fieldset>
-
-      <div class="field">
-        <label for="family-number" class="legend">Ghar walon ka WhatsApp number</label>
-        <input id="family-number" type="tel" inputmode="tel" autocomplete="off" placeholder="Jaise 98xxxxxx10">
-        <p class="note">Jab aap kisi step pe atak jaayein, Saathi is number pe WhatsApp message bhejne mein madad karegi.</p>
+      <div class="page-head">
+        <button class="link-back" type="button" data-go="back">← <span data-t="back"></span></button>
+        <h1 class="page-title">⚙️ <span data-t="settingsTitle"></span></h1>
       </div>
 
-      <button class="btn btn-go" id="settings-save" type="button">💾 Save karein</button>
-      <p class="note" id="settings-msg" aria-live="polite"></p>
-      <button class="btn btn-plain" type="button" data-go="back">⬅️ Wapas</button>
+      <div class="settings-grid">
+        <fieldset class="card field">
+          <legend data-t="setLang"></legend>
+          <label class="choice"><input type="radio" name="lang" value="hi"> <span lang="hi">हिन्दी</span></label>
+          <label class="choice"><input type="radio" name="lang" value="en"> English</label>
+          <label class="choice"><input type="radio" name="lang" value="hinglish"> Hinglish</label>
+        </fieldset>
+
+        <fieldset class="card field">
+          <legend data-t="setSpeed"></legend>
+          <label class="choice"><input type="radio" name="speed" value="slow"> <span data-t="slow"></span></label>
+          <label class="choice"><input type="radio" name="speed" value="normal"> <span data-t="normal"></span></label>
+        </fieldset>
+
+        <div class="card field field-wide">
+          <label for="family-number" class="legend" data-t="setFamily"></label>
+          <input id="family-number" type="tel" inputmode="tel" autocomplete="off" data-t-ph="familyPh">
+          <p class="note" data-t="familyNote"></p>
+        </div>
+      </div>
+
+      <div class="settings-actions">
+        <button class="btn btn-go" id="settings-save" type="button">💾 <span data-t="save"></span></button>
+        <p class="note" id="settings-msg" aria-live="polite"></p>
+      </div>
     </section>
   </main>
 
+  <footer class="site-footer">
+    <div class="container"><span aria-hidden="true">🔒</span> <span data-t="footer"></span></div>
+  </footer>
+
+  <script src="i18n.js"></script>
   <script src="voice.js"></script>
   <script src="matcher.js"></script>
   <script src="app.js"></script>

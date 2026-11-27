@@ -61,6 +61,17 @@ const requests = [
   // Suraksha
   ['bank wala call aaya tha, OTP maang raha tha', task('fraud_call')],
   ['मेरे साथ धोखा हुआ', task('fraud_call')],
+  // English
+  ['I want to video call my daughter', task('whatsapp_video')],
+  ['how do I make the text bigger', task('bigger_text')],
+  ['pay the electricity bill', task('bill_recharge')],
+  ['someone called and asked for my OTP', task('fraud_call')],
+  ['set a reminder for my medicine', task('medicine_alarm')],
+  ['I want to listen to songs on YouTube', task('youtube')],
+  // Hindi (Devanagari) sentences
+  ['मुझे ट्रेन का टिकट बुक करना है', task('train_ticket')],
+  ['बिजली का बिल भरना है', task('bill_recharge')],
+  ['डॉक्टर से बात करनी है', task('doctor_online')],
   // Ambiguous
   ['class join karni hai', { type: 'ambiguous', taskIds: ['zoom', 'meet'] }],
   ['video', { type: 'ambiguous', taskIds: ['whatsapp_video', 'zoom', 'youtube'] }],

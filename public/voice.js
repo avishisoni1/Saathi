@@ -18,9 +18,13 @@
   const NO_RESULT_MS = 8000;   // "nothing heard" if no final result in ~8 s
 
   const settings = {
-    lang: 'hi',                // 'hi' -> hi-IN, 'en' -> en-IN
+    lang: 'hinglish',          // 'hi' (हिन्दी), 'en' (English) or 'hinglish'
     rate: 0.85,                // calm, slow speech
   };
+
+  // Listening language: Hindi and Hinglish speakers -> hi-IN (it also
+  // understands mixed English words); English -> en-IN.
+  const recognitionLang = () => (settings.lang === 'en' ? 'en-IN' : 'hi-IN');
 
   // ---------------------------------------------------------------
   //  Speaking
@@ -41,16 +45,19 @@
     else synth.onvoiceschanged = loadVoices;
   }
 
-  // Pick the best voice: Hindi first, then Indian English, then default.
-  // (With English selected in Settings, Indian English comes first.)
+  // Pick the best voice for the text we are about to say:
+  //   हिन्दी (Devanagari) -> Hindi voice, else Indian English, else default
+  //   English             -> Indian English voice, else any English, else default
+  //   Hinglish (Roman)    -> Indian English voice first, because it reads Roman
+  //                          letters naturally; else Hindi voice, else default
   function pickVoice() {
     if (!voices.length) loadVoices();
     const byLang = (prefix) => voices.find((v) => v.lang && v.lang.replace('_', '-').toLowerCase().startsWith(prefix));
     const hindi = byLang('hi-in') || byLang('hi');
     const indianEnglish = byLang('en-in');
-    return settings.lang === 'en'
-      ? (indianEnglish || hindi || null)
-      : (hindi || indianEnglish || null);
+    if (settings.lang === 'hi') return hindi || indianEnglish || null;
+    if (settings.lang === 'en') return indianEnglish || byLang('en') || null;
+    return indianEnglish || hindi || null;
   }
 
   // Speak text. Resolves when finished (or right away if speech is not
@@ -76,7 +83,7 @@
       const u = new SpeechSynthesisUtterance(text);
       const voice = pickVoice();
       if (voice) { u.voice = voice; u.lang = voice.lang; }
-      else u.lang = settings.lang === 'en' ? 'en-IN' : 'hi-IN';
+      else u.lang = settings.lang === 'hi' ? 'hi-IN' : 'en-IN';
       u.rate = settings.rate;
       u.pitch = 1;
       u.onend = () => finish({ spoken: true });
@@ -119,7 +126,7 @@
 
     return new Promise((resolve) => {
       const rec = new Recognition();
-      rec.lang = settings.lang === 'en' ? 'en-IN' : 'hi-IN';
+      rec.lang = recognitionLang();
       rec.continuous = false;
       rec.interimResults = true;
       rec.maxAlternatives = 3;
@@ -208,7 +215,7 @@
   //  Settings
   // ---------------------------------------------------------------
 
-  function setLang(lang) { settings.lang = lang === 'en' ? 'en' : 'hi'; }
+  function setLang(lang) { settings.lang = ['hi', 'en', 'hinglish'].includes(lang) ? lang : 'hinglish'; }
   function setRate(rate) { settings.rate = rate; }
 
   root.Voice = {

@@ -1,0 +1,317 @@
+{
+  "language": "en",
+  "categories": {
+    "baatcheet": "Family & chat",
+    "paise": "Money",
+    "sehat": "Health",
+    "sarkari": "Government work",
+    "safar": "Travel",
+    "seekhna": "Learning",
+    "phone": "Phone help",
+    "suraksha": "Safety"
+  },
+  "tasks": {
+    "whatsapp_video": {
+      "name": "make a WhatsApp video call",
+      "label": "WhatsApp video call",
+      "steps": {
+        "phone": [
+          { "normal": "Open WhatsApp on your phone.", "simple": "Look for a round green icon with a white phone inside it. Tap it once with your finger.", "short": "Open WhatsApp" },
+          { "normal": "Find the name of the person you want to talk to, and tap it.", "simple": "You will see a list of names. Slide your finger up or down to find your son's or daughter's name. Tap the name once.", "short": "Tap the name" },
+          { "normal": "Now tap the video camera icon at the top right.", "simple": "At the very top of the screen, on the right-hand side, there is a small camera icon. Tap it.", "short": "Tap the camera icon" },
+          { "normal": "If it asks whether to call, tap the Call button. Then let it ring.", "simple": "A small box may ask if you want to call. Tap the button that says Call. Then wait calmly.", "short": "Tap Call, then wait" },
+          { "normal": "When they answer, hold the phone in front of your face and talk. When you finish, tap the red round button.", "simple": "Hold the phone straight in front of your eyes so your face shows. When you are done, tap the red round button at the bottom to end the call.", "short": "Talk, then red button" }
+        ],
+        "laptop": [
+          { "normal": "Open the WhatsApp app on your laptop.", "simple": "Look for the green WhatsApp icon in the bar at the bottom of the screen or in the Start menu, and click it.", "short": "Open WhatsApp" },
+          { "normal": "If you see a square QR code, the laptop is not linked to your phone yet. Ask your family to help link it once. If you see your chats, carry on.", "simple": "If a black and white square code appears in the middle, this is a first-time setup. Do it with your family. If you see a list of names, everything is fine.", "short": "Can you see your chats?" },
+          { "normal": "In the list on the left, click the name of the person you want to talk to.", "simple": "On the left side of the screen there is a list of names. Use the mouse to find your son's or daughter's name and click it once.", "short": "Click the name" },
+          { "normal": "Click the video camera icon at the top right.", "simple": "At the top of the chat, on the right side, there is a small camera icon. Click it. The call will start.", "short": "Click the camera icon" },
+          { "normal": "When they answer, look at the laptop camera and talk. When you finish, click the red button.", "simple": "The small camera is at the top middle of the laptop screen. Look towards it while you talk. When you are done, click the red button.", "short": "Talk, then red button" }
+        ]
+      }
+    },
+    "voice_note": {
+      "name": "send a voice note on WhatsApp",
+      "label": "Send a voice note",
+      "steps": {
+        "phone": [
+          { "normal": "Open WhatsApp on your phone.", "simple": "Look for a round green icon with a white phone inside it. Tap it once.", "short": "Open WhatsApp" },
+          { "normal": "Find the person you want to send your voice to, and tap their name.", "simple": "Slide your finger up or down through the list of names. Tap the name of the person once.", "short": "Tap the name" },
+          { "normal": "At the bottom right there is a mic icon. Press it with your finger and keep holding it.", "simple": "At the very bottom, to the right of where you type, there is a round button with a small mic. Put your finger on it and keep pressing.", "short": "Hold the mic" },
+          { "normal": "While holding it, say your message calmly.", "simple": "Keep your finger on the button. Bring the phone near your mouth and speak slowly, just like on a phone call.", "short": "Hold and speak" },
+          { "normal": "When you finish, lift your finger. The voice note is sent automatically.", "simple": "When you are done speaking, lift your finger off the screen. Your voice message will appear in the chat, which means it has been sent.", "short": "Lift finger, sent" }
+        ]
+      }
+    },
+    "send_photo": {
+      "name": "send a photo on WhatsApp",
+      "label": "Send a photo on WhatsApp",
+      "steps": {
+        "phone": [
+          { "normal": "Open WhatsApp on your phone.", "simple": "Look for a round green icon with a white phone inside it. Tap it once.", "short": "Open WhatsApp" },
+          { "normal": "Find the person you want to send the photo to, and tap their name.", "simple": "Slide your finger up or down through the list of names. Tap the name of the person once.", "short": "Tap the name" },
+          { "normal": "Next to the typing box at the bottom, tap the pin or plus icon.", "simple": "At the very bottom where you type, there is a small paperclip or plus (+) icon. Tap it.", "short": "Tap pin or plus" },
+          { "normal": "Choose Gallery or Photos, then tap the photo you want to send.", "simple": "Some colourful icons will appear. Choose Gallery or Photos. Then find your photo and tap it once.", "short": "Choose the photo" },
+          { "normal": "Tap the green send arrow at the bottom right.", "simple": "The photo will show large. In the bottom right corner there is a green round button with an arrow. Tap it and the photo is sent.", "short": "Tap the green arrow" }
+        ],
+        "laptop": [
+          { "normal": "Open the WhatsApp app on your laptop.", "simple": "Look for the green WhatsApp icon in the bottom bar or the Start menu, and click it.", "short": "Open WhatsApp" },
+          { "normal": "In the list on the left, click the name of the person you want to send the photo to.", "simple": "On the left side of the screen there is a list of names. Click the person's name once.", "short": "Click the name" },
+          { "normal": "Click the plus or pin icon to the left of the typing box, then choose the photos option.", "simple": "Next to where you type, on the left, there is a plus (+) or paperclip icon. Click it. A small list opens; choose the photo option.", "short": "Plus, then Photos" },
+          { "normal": "Find the photo you want, click it, and press Open.", "simple": "A window opens with the files on your laptop. Click your photo once, then click the Open button below.", "short": "Choose photo, Open" },
+          { "normal": "Now click the green send arrow.", "simple": "Your photo will show. At the bottom right there is a green round button with an arrow. Click it.", "short": "Click the green arrow" }
+        ]
+      }
+    },
+    "upi_scan_pay": {
+      "name": "scan a QR code and pay with UPI",
+      "label": "Scan QR and pay",
+      "steps": {
+        "phone": [
+          { "normal": "Open your UPI app, such as Google Pay, PhonePe or Paytm — whichever is on your phone.", "simple": "Find the app you use to send money and tap it. If you are not sure which one it is, ask your family once.", "short": "Open your UPI app" },
+          { "normal": "In the app, tap the Scan or QR button.", "simple": "Near the top or the middle of the app there is a square-box icon, usually with the word Scan. Tap it. The camera will open.", "short": "Tap Scan" },
+          { "normal": "Point the phone camera at the shop's QR code. The app will read it by itself.", "simple": "The shop has a paper with a black and white square pattern. Hold the phone straight in front of it, a little away. Once the code fits in the box on screen, that's it.", "short": "Point camera at code" },
+          { "normal": "Now type the amount you need to pay. Then tap the next button.", "simple": "A place to type the rupees will appear. Tap there and type the number, for example 50. Then tap the big button below.", "short": "Type the amount" },
+          { "normal": "Check the shop's name and the amount. Only if they are correct, tap Pay and type your UPI PIN yourself.", "simple": "Read the name and the rupees on the screen carefully. Only if everything is right, tap Pay. Type the PIN yourself — do not tell it even to the shopkeeper.", "short": "Read name and amount, then Pay" },
+          { "normal": "A green tick and a success message will appear. Show the screen to the shopkeeper.", "simple": "In a moment you will see a green tick. It means the money has gone. Show your phone screen to the shopkeeper.", "short": "Look for the green tick" }
+        ]
+      }
+    },
+    "bill_recharge": {
+      "name": "pay a bill or recharge a phone",
+      "label": "Bill or recharge",
+      "steps": {
+        "phone": [
+          { "normal": "Open your UPI app, such as Google Pay, PhonePe or Paytm.", "simple": "Find the app you use to send money and tap it.", "short": "Open your UPI app" },
+          { "normal": "Find the Bills or Recharge section and choose what you need, such as Electricity or Mobile recharge.", "simple": "Slide the screen up with your finger. You will see small icons, like a bulb for electricity or a mobile. Tap the one you need.", "short": "Choose Electricity or Recharge" },
+          { "normal": "For electricity, choose your company and type the consumer number from your bill. For a recharge, type the mobile number.", "simple": "Your paper electricity bill has a long number called the consumer number. Type that here. For a recharge, type the number of the phone you want to recharge.", "short": "Type the number" },
+          { "normal": "Check the amount or plan. If it is not clear, ask your family.", "simple": "For electricity, the app shows the bill amount by itself. For a recharge, many plans appear. Choose the one you usually take.", "short": "Check amount or plan" },
+          { "normal": "Read the name, number and amount aloud. Only if correct, tap Pay and type your UPI PIN yourself.", "simple": "Read aloud once the name, number and rupees on the screen. Only if all is right, tap Pay. Type the PIN only yourself.", "short": "Read, then Pay" },
+          { "normal": "When the green tick appears, the work is done. Keep a picture of the screen, called a screenshot.", "simple": "The green tick means the bill is paid. Pressing the power button and volume-down button together takes a picture of the screen. Your family can show you.", "short": "Green tick, screenshot" }
+        ]
+      }
+    },
+    "gpay_setup": {
+      "name": "set up Google Pay for the first time",
+      "label": "Set up GPay",
+      "steps": {
+        "phone": [
+          { "normal": "Open the Play Store and search for Google Pay. Install the real app made by Google.", "simple": "The Play Store icon looks like a colourful triangle. Open it and type Google Pay in the search at the top. Install the one that says Google LLC under it.", "short": "Install Google Pay" },
+          { "normal": "Open the app and choose the mobile number linked to your bank account.", "simple": "When the app opens, choose the number you gave to your bank. If you are not sure, check your passbook or ask your family.", "short": "Choose your bank number" },
+          { "normal": "An OTP will come by SMS. Often the app reads it by itself. If you have to type it, type it only in this app.", "simple": "An OTP is a short number that comes in an SMS. Never tell it to any person — type it only in this app.", "short": "OTP only in the app" },
+          { "normal": "Now tap the option to add a bank account, and choose your bank.", "simple": "The screen will mention adding a bank. Tap it. In the list of banks, find your bank's name and tap it.", "short": "Choose your bank" },
+          { "normal": "If you need to create a UPI PIN, the app will ask for the last 6 digits and expiry of your ATM card. Type these only in the app yourself.", "simple": "Keep your ATM card in your hand. Type what the app asks only into the app. Choose a new PIN and remember it. Tell no one.", "short": "Make PIN using card" },
+          { "normal": "Send 1 rupee to a family member to try it. Read the name and amount, then tap Pay.", "simple": "Choose your son's or daughter's number and type 1. Tap Pay only after you see their name and 1 rupee on the screen. Then ask them if the money arrived.", "short": "Try sending 1 rupee" }
+        ]
+      }
+    },
+    "medicine_alarm": {
+      "name": "set a medicine alarm",
+      "label": "Medicine alarm",
+      "steps": {
+        "phone": [
+          { "normal": "Open the Clock app on your phone.", "simple": "Look for a round clock icon with the word Clock under it. Tap it.", "short": "Open Clock" },
+          { "normal": "Tap the Alarm section.", "simple": "At the top or bottom of the app there are a few words. Tap where it says Alarm or where a small bell is drawn.", "short": "Tap Alarm" },
+          { "normal": "Tap the big plus button to make a new alarm.", "simple": "There is a round button with a plus (+) sign, usually at the bottom middle. Tap it.", "short": "Tap plus" },
+          { "normal": "Set the time for your medicine. Check carefully whether it is morning or evening — AM or PM.", "simple": "Slide the hour and minute numbers up or down with your finger. Choose AM for morning and PM for evening and night.", "short": "Set the time" },
+          { "normal": "If there is a place to type a name, type the medicine name. Choose all days so it rings every day.", "simple": "In the Label or name box, type something like BP medicine. Tap the letters for all seven days of the week so it rings daily.", "short": "Name, and every day" },
+          { "normal": "Tap Save or Done. Your alarm is on.", "simple": "Tap the button that says Save. Your time will show in the alarm list, with a coloured switch next to it.", "short": "Tap Save" }
+        ]
+      }
+    },
+    "doctor_online": {
+      "name": "talk to a doctor online on eSanjeevani",
+      "label": "Online doctor (eSanjeevani)",
+      "steps": {
+        "phone": [
+          { "normal": "Search for eSanjeevani in the Play Store. It is the Government of India's online doctor service. Install the government app.", "simple": "Open the Play Store and type eSanjeevani in the search at the top. Install the app that shows a government department's name under it.", "short": "Install eSanjeevani" },
+          { "normal": "Open the app and register with your mobile number. When an OTP comes, type it yourself only in this app.", "simple": "Type your phone number in the app. A short number will come by SMS. Type it only in the app — do not tell any person.", "short": "Register with number" },
+          { "normal": "Fill in your name, age and other details.", "simple": "Fill in slowly whatever the app asks. If you don't know something, ask your family. There is no hurry.", "short": "Fill your details" },
+          { "normal": "Choose the option to talk to a doctor, and describe your problem in simple words.", "simple": "Tap the button for consultation or meeting a doctor. Then write something like: fever for two days.", "short": "Write your problem" },
+          { "normal": "Wait for your turn. When the doctor joins, talk calmly on the video call.", "simple": "The screen will show when your turn will come. Keep the phone near you. When the doctor appears, look at the camera and talk.", "short": "Wait for your turn" },
+          { "normal": "After the call, the doctor's prescription comes in the app. Open it and have a look.", "simple": "The prescription is inside the app. Open it, or show it to your family to get the medicines.", "short": "See the prescription" }
+        ],
+        "laptop": [
+          { "normal": "Open Chrome on your laptop and search Google for eSanjeevani. Open the government website — its address has gov.in in it.", "simple": "Click the round colourful Chrome icon. Type eSanjeevani at the top and press Enter. Click the link that has gov.in in it.", "short": "Open eSanjeevani website" },
+          { "normal": "Register with your mobile number. Type the OTP yourself only on this website.", "simple": "Type your phone number on the website. Type the short number from the SMS only here — tell no one.", "short": "Register with number" },
+          { "normal": "Fill in your name, age and other details.", "simple": "Fill in calmly whatever is asked. If you don't know something, ask your family.", "short": "Fill your details" },
+          { "normal": "Choose the option to talk to a doctor. If the browser asks for camera and mic permission, click Allow.", "simple": "A small box may appear at the top asking about camera and mic. Click Allow there, so the doctor can see and hear you.", "short": "Click Allow" },
+          { "normal": "Wait for your turn. When the doctor joins, look at the camera and talk.", "simple": "The camera is at the top middle of the laptop screen. When the doctor appears, look there and talk.", "short": "Wait for your turn" },
+          { "normal": "After the call, the prescription will be on the website. Download it.", "simple": "Click the button that says prescription. The file will come to your laptop. Show it to your family.", "short": "Download prescription" }
+        ]
+      }
+    },
+    "life_certificate": {
+      "name": "make your Jeevan Pramaan life certificate",
+      "label": "Jeevan Pramaan",
+      "steps": {
+        "phone": [
+          { "normal": "On a phone, Jeevan Pramaan is done by recognising your face. Install both government apps from the Play Store: Jeevan Pramaan and Aadhaar Face RD.", "simple": "Open the Play Store. First search Jeevan Pramaan and install it. Then search Aadhaar Face RD and install that too. Both are government apps.", "short": "Install both apps" },
+          { "normal": "Open the Jeevan Pramaan app. Fill in your Aadhaar number and mobile number and verify the first time. Type the OTP only in the app yourself.", "simple": "Look at your Aadhaar card and type what the app asks. Type the short number from the SMS only in the app.", "short": "Verify with Aadhaar" },
+          { "normal": "Fill in your pension details, such as PPO number and bank. These are written on your pension papers.", "simple": "Keep your pension file or bank passbook near you. The PPO number is written there. Fill slowly. If it is hard, ask your family to help.", "short": "Fill pension details" },
+          { "normal": "Now your face photo will be taken. Sit in good light and look straight at the camera. If it asks you to blink, blink.", "simple": "Sit facing a window or a bulb so your face is clear. Hold the phone straight in front of your eyes. Do what the app says.", "short": "Face in the camera" },
+          { "normal": "When it is done, a Pramaan ID will appear on screen and in an SMS. Write it down and keep it.", "simple": "A number called Pramaan ID will appear. Write it in your diary, or send it to your family.", "short": "Write down Pramaan ID" }
+        ],
+        "laptop": [
+          { "normal": "On a laptop, Jeevan Pramaan needs a fingerprint or iris scanning device. If you don't have one, the phone method, your bank or a Common Service Centre is easier.", "simple": "A small device where you place your finger is attached to the laptop. If you don't have one at home, use the phone method or go to your bank.", "short": "Do you have the device?" },
+          { "normal": "If you have the device, search Google in Chrome for Jeevan Pramaan and open the government website — its address has gov.in in it.", "simple": "Open Chrome, type Jeevan Pramaan and press Enter. Open only the link that has gov.in in it.", "short": "Open the government website" },
+          { "normal": "Download the laptop app as explained on the website, and open it.", "simple": "The website explains how to download it. If it is hard, do this part with your family.", "short": "Open the laptop app" },
+          { "normal": "Fill in your Aadhaar number, mobile number and pension details. Type the OTP only in the app yourself.", "simple": "Keep your Aadhaar card and pension papers near you. Look and fill slowly.", "short": "Fill your details" },
+          { "normal": "Place your finger on the device or scan your eye. Then write down the Pramaan ID that appears.", "simple": "When the app says so, place your finger gently on the device and don't move it. When done, a number will appear; write it in your diary.", "short": "Scan, then write ID" }
+        ]
+      }
+    },
+    "train_ticket": {
+      "name": "book a train ticket",
+      "label": "Train ticket",
+      "steps": {
+        "phone": [
+          { "normal": "Open the IRCTC Rail Connect app. It is the real railway app. If you don't have it, install it only from the Play Store.", "simple": "Look for an icon with IRCTC written on it. If you can't find it, search IRCTC Rail Connect in the Play Store and install it.", "short": "Open IRCTC app" },
+          { "normal": "Log in with your IRCTC user name and password. Type the password yourself and tell no one. If you have no account, make one first with your family.", "simple": "Tap Login. Type your user name and password. Only you should know these.", "short": "Log in" },
+          { "normal": "Type the stations you are going from and to, and choose the travel date. Then tap search.", "simple": "Type your city in From and where you are going in To. Tap the day in the calendar. Then tap the big search button below.", "short": "Stations, date, search" },
+          { "normal": "A list of trains will appear. Choose your train and class, such as Sleeper or AC. Check whether seats are available.", "simple": "Under each train the class names are written. Where it says Available, or shows green, there are seats. Tap it.", "short": "Choose train and class" },
+          { "normal": "Type the passenger's name and age exactly as on their ID card.", "simple": "Write the full name and the correct age of every passenger. You carry an ID card on the journey, so write the name exactly the same.", "short": "Passenger name, age" },
+          { "normal": "Now the payment page will appear. Read aloud the amount, train and date. Only if all is correct, tap Pay.", "simple": "Read aloud how many rupees, which train and which day are on the screen. Pay only if everything is right. Type the PIN or OTP only yourself.", "short": "Read, then Pay" },
+          { "normal": "When the ticket is booked, a PNR number comes by SMS. Keep it safe.", "simple": "The PNR is a 10-digit number. It identifies your ticket. Keep the SMS safe.", "short": "Keep the PNR safe" }
+        ],
+        "laptop": [
+          { "normal": "Open Chrome, search Google for IRCTC, and open the real railway website.", "simple": "Click the round colourful Chrome icon. Type IRCTC and press Enter. Open only the link that has irctc.co.in in it.", "short": "Open IRCTC website" },
+          { "normal": "Click Login and sign in with your user name and password. Tell no one your password.", "simple": "Login is written at the top. Click it and type your user name and password. Also type the small code or picture shown on screen.", "short": "Log in" },
+          { "normal": "Type the stations in From and To, choose the date, and click Search.", "simple": "Your city in From, where you are going in To. Choose the day in the calendar. Then click the Search button.", "short": "Stations, date, search" },
+          { "normal": "Choose your train and class and check whether seats are available. Then press the Book button.", "simple": "Each train has boxes for each class. Green Available means there are seats. Click it, then press the button like Book.", "short": "Train, class, Book" },
+          { "normal": "Type the passenger's name and age exactly as on their ID card.", "simple": "Write the full name and the correct age of every passenger. You must carry an ID card.", "short": "Passenger name, age" },
+          { "normal": "Now the payment page will appear. Read aloud the amount, train and date. Only if all is correct, click Pay.", "simple": "Read aloud how many rupees, which train and which day are on the screen. Pay only if everything is right.", "short": "Read, then Pay" },
+          { "normal": "When the ticket is booked, a PNR number will appear. Write it down or download the ticket.", "simple": "The PNR is a 10-digit number. Write it in your diary. The ticket also comes by email and SMS.", "short": "Write down the PNR" }
+        ]
+      }
+    },
+    "zoom": {
+      "name": "join a Zoom class",
+      "label": "Zoom class",
+      "steps": {
+        "phone": [
+          { "normal": "Tap the blue Zoom link you got on WhatsApp or in a message.", "simple": "In WhatsApp, find the message with a long blue link that has zoom in it. Tap the blue part once.", "short": "Tap the blue link" },
+          { "normal": "If you don't have the Zoom app, the Play Store will open. Tap Install, then tap the link again.", "simple": "If a new screen shows a green Install button, tap it. After it installs, come back to WhatsApp and tap the same link again.", "short": "Install Zoom, link again" },
+          { "normal": "If it asks for your name, type it. If it asks for a passcode, type the one written with the link. Then tap Join.", "simple": "A box will ask your name. Type it so the teacher knows you. If it asks for a passcode, it is written in the WhatsApp message below the link.", "short": "Type name, Join" },
+          { "normal": "For sound, choose the audio option that uses the internet. If it asks for camera and mic permission, tap Allow.", "simple": "A box may ask how you want to hear. Tap the Wi-Fi or internet option. Also tap the Allow buttons.", "short": "Choose audio, Allow" },
+          { "normal": "You are now in the class. Use the mic button at the bottom to turn your voice on or off.", "simple": "You will see the teacher. At the bottom left is a mic icon. If it has a line through it, your voice is off. Tap it when you want to speak.", "short": "You're in the class" }
+        ],
+        "laptop": [
+          { "normal": "Click the blue Zoom link in your email or WhatsApp.", "simple": "Open the message on your laptop that has the blue Zoom link. Click the link once with the mouse.", "short": "Click the link" },
+          { "normal": "If the browser asks whether to open Zoom, click Open. If you don't have the app, there is also a small link to join from the browser.", "simple": "A small box will appear at the top. Click the button like Open Zoom. If Zoom is not installed, look at the bottom of the page for the link to join from your browser.", "short": "Click Open" },
+          { "normal": "If it asks for your name, type it; if it asks for a passcode, type it; then click Join.", "simple": "Type your name so the teacher knows you. The passcode is in the message that came with the link.", "short": "Type name, Join" },
+          { "normal": "Click the button to join with computer audio, so you can hear.", "simple": "A box will show a big button like computer audio. Click it. Without this you will not hear anything.", "short": "Click computer audio" },
+          { "normal": "You are now in the class. The mic and camera buttons are at the bottom left.", "simple": "In the bottom left corner are the mic and camera icons. Click them to turn your voice and video on or off.", "short": "You're in the class" }
+        ]
+      }
+    },
+    "meet": {
+      "name": "join a Google Meet class",
+      "label": "Google Meet class",
+      "steps": {
+        "phone": [
+          { "normal": "Tap the blue Google Meet link you received.", "simple": "In WhatsApp or email, find the message with a blue link that has meet.google in it. Tap it once.", "short": "Tap the blue link" },
+          { "normal": "The Google Meet app will open. If you don't have it, install Google Meet from the Play Store, then tap the link again.", "simple": "If you see a green Install button, tap it. After it installs, tap the same link again.", "short": "Open Meet app" },
+          { "normal": "If it asks you to choose a Google account, choose yours.", "simple": "Your name or email will show in a list. Tap it. If it asks nothing, carry on.", "short": "Choose your account" },
+          { "normal": "Tap the big button like Join or Ask to join. Wait until the teacher lets you in.", "simple": "At the bottom there is a big button with Join written on it. Tap it. It may take a little time; wait calmly.", "short": "Tap Join" },
+          { "normal": "You are now in the class. Use the mic button at the bottom to turn your voice on or off.", "simple": "At the bottom of the screen is a round mic icon. If it has a line through it, your voice is off. Tap it to speak.", "short": "You're in the class" }
+        ],
+        "laptop": [
+          { "normal": "Click the blue Google Meet link in your email or WhatsApp. It will open in Chrome.", "simple": "Open the message on your laptop with the blue link that has meet.google in it. Click it once.", "short": "Click the link" },
+          { "normal": "If the browser asks for camera and mic permission, click Allow.", "simple": "A small box will appear at the top asking about camera and mic. Click Allow so the teacher can hear you.", "short": "Click Allow" },
+          { "normal": "Click the big button like Join now or Ask to join.", "simple": "On the right there is a big blue button with Join written on it. Click it and wait calmly.", "short": "Click Join" },
+          { "normal": "You are now in the class. The mic and camera buttons are at the bottom middle.", "simple": "At the bottom middle of the screen are round buttons. The mic one turns your voice on or off, the camera one your video.", "short": "You're in the class" }
+        ]
+      }
+    },
+    "classroom": {
+      "name": "upload homework to Google Classroom",
+      "label": "Classroom homework",
+      "steps": {
+        "phone": [
+          { "normal": "Open the Google Classroom app on your phone.", "simple": "Look for a green and yellow square icon with Classroom written under it. Tap it.", "short": "Open Classroom" },
+          { "normal": "Tap the box with your class name.", "simple": "You will see coloured boxes; each one has a class name. Tap the box for your class.", "short": "Choose the class" },
+          { "normal": "In Classwork, find the homework and tap it.", "simple": "Tap the Classwork section at the bottom. The teacher's work will show there. Tap the name of the work you want to send.", "short": "Open the homework" },
+          { "normal": "Open your work section and tap plus to add an attachment. Choose a photo or file.", "simple": "Slide up the strip at the bottom that says Your work. Tap Add attachment or plus (+). Then choose file or camera, and pick the photo of your homework.", "short": "Plus, choose file" },
+          { "normal": "Once the file is added, tap the button like Turn in, and confirm.", "simple": "At the bottom there is a button saying Turn in or Submit. Tap it. A box will ask again; tap Turn in there too.", "short": "Tap Turn in" }
+        ],
+        "laptop": [
+          { "normal": "Open Chrome, search Google for Google Classroom, and open it.", "simple": "Click the round colourful Chrome icon. Type Google Classroom, press Enter and click the first link.", "short": "Open Classroom" },
+          { "normal": "Click the box with your class name.", "simple": "You will see coloured boxes. Click the box with your class name on it.", "short": "Choose the class" },
+          { "normal": "Click Classwork at the top and open the homework.", "simple": "Classwork is written at the top of the page. Click it. Then click the name of the work you want to send, then a link like View.", "short": "Open the homework" },
+          { "normal": "On the right, press the button like Add or Create and choose File. Pick your file from the laptop.", "simple": "On the right is a box saying Your work. Press Add or plus there, then File. Click your file, then press Upload or Open.", "short": "Add, choose File" },
+          { "normal": "Click Turn in and confirm.", "simple": "After the file is added, press the blue button like Turn in. A box will ask again; press Turn in there too.", "short": "Click Turn in" }
+        ]
+      }
+    },
+    "youtube": {
+      "name": "find and watch a bhajan or video on YouTube",
+      "label": "YouTube",
+      "steps": {
+        "phone": [
+          { "normal": "Open YouTube on your phone.", "simple": "Look for a red rectangle icon with a white arrow inside and YouTube written under it. Tap it.", "short": "Open YouTube" },
+          { "normal": "Tap the search icon at the top right.", "simple": "At the very top right of the screen is a small round glass icon, like a magnifying glass. Tap it.", "short": "Tap search" },
+          { "normal": "Type what you want to watch, for example Hanuman Chalisa. You can also speak using the keyboard mic.", "simple": "A keyboard will appear. Tap the letters to type. Or if there is a small mic on the keyboard or the search bar, tap it and speak.", "short": "Type or speak the name" },
+          { "normal": "In the list, tap the picture of the video you like.", "simple": "Many video pictures will appear. Tap once on the one you want.", "short": "Choose a video" },
+          { "normal": "The video will play. Use the buttons on the side of the phone to change the volume.", "simple": "On the edge of the phone are long buttons. The upper one makes it louder, the lower one softer. To pause, tap the video once.", "short": "Side buttons for volume" }
+        ],
+        "laptop": [
+          { "normal": "Open Chrome, type YouTube in Google, and open it.", "simple": "Click the round colourful Chrome icon. Type YouTube at the top, press Enter, and click the first link.", "short": "Open YouTube" },
+          { "normal": "Click the search bar at the top middle.", "simple": "At the top middle of the page is a long white bar that says Search. Click it once.", "short": "Click the search bar" },
+          { "normal": "Type what you want to watch, for example Hanuman Chalisa, and press Enter.", "simple": "Type the name with the keyboard. Then press the big Enter key.", "short": "Type, press Enter" },
+          { "normal": "Click the picture of the video you like.", "simple": "Video pictures will appear in a list. Click once on the one you want.", "short": "Choose a video" },
+          { "normal": "The video will play. Space pauses and plays it. F makes it full screen.", "simple": "The longest key on the keyboard is Space; it pauses and plays the video. The F key makes it full screen, and Esc makes it small again.", "short": "Space to pause" }
+        ]
+      }
+    },
+    "bigger_text": {
+      "name": "make the text on your phone bigger",
+      "label": "Make text bigger",
+      "steps": {
+        "phone": [
+          { "normal": "Open Settings on your phone.", "simple": "Look for an icon like a gear wheel with Settings written under it. Tap it.", "short": "Open Settings" },
+          { "normal": "Find the Display section and tap it.", "simple": "Slide the screen up with your finger. Tap where it says Display, or where there is a sun-like icon.", "short": "Tap Display" },
+          { "normal": "Tap the option like Font size or Text size.", "simple": "Look inside Display. Tap where Font or Text is written together with size.", "short": "Tap Font size" },
+          { "normal": "You will see a bar. Slide its round dot to the right. The letters will get bigger.", "simple": "There is a round button on a long bar. Hold the round button with your finger and move it towards your right hand. The sample text above will grow.", "short": "Slide the dot right" },
+          { "normal": "When you can read comfortably, leave it there. The change saves by itself.", "simple": "When the letters look comfortable, lift your finger. Nothing else needs pressing. Tap the back arrow to come out.", "short": "Leave it, done" }
+        ]
+      }
+    },
+    "download_file": {
+      "name": "download and open a file",
+      "label": "Download a file",
+      "steps": {
+        "phone": [
+          { "normal": "Where the file came — WhatsApp or email — tap on the file.", "simple": "Open the message that has the file. You will see a box with the file name or PDF. Tap it once.", "short": "Tap the file" },
+          { "normal": "If you see a download icon with a downward arrow, tap it and let it finish.", "simple": "Near the file there may be a round icon with a downward arrow. Tap it. A circle will spin; wait until it finishes.", "short": "Tap arrow, wait" },
+          { "normal": "Tap the file again to open it. If the phone asks which app to use, choose a PDF or Drive app.", "simple": "After downloading, tap the file again. If a list of apps appears, choose the one called Drive or PDF.", "short": "Tap the file again" },
+          { "normal": "To find it later, open the Files or Downloads app. All downloaded files are there.", "simple": "Phones have a Files icon like a yellow folder. Open it and look in Downloads.", "short": "It's in the Files app" },
+          { "normal": "Be careful: never open files sent by strangers, or APK files.", "simple": "If the file came from an unknown number, or its name ends in apk, do not open it. Ask your family first.", "short": "Don't open unknown files" }
+        ],
+        "laptop": [
+          { "normal": "Click the link or name of the file in the email or on the website.", "simple": "Where the file is, there is the file name or a Download button. Click it once with the mouse.", "short": "Click the file" },
+          { "normal": "A download arrow will appear at the top right of Chrome. Let the file finish.", "simple": "In the top right corner of the screen, an arrow pointing down will appear. Wait until the circle next to it fills up.", "short": "Let it finish" },
+          { "normal": "Click that arrow and then click the file name. The file will open.", "simple": "Clicking the arrow opens a small list. Your file name is at the top. Click it.", "short": "Arrow, then file name" },
+          { "normal": "To find it later, open File Explorer and look in Downloads.", "simple": "In the bottom bar there is a yellow folder icon. Open it and click Downloads on the left.", "short": "Look in Downloads" },
+          { "normal": "Be careful: never open files sent by strangers, or exe files.", "simple": "If the file came from an unknown place, or its name ends in exe, do not open it. Ask your family first.", "short": "Don't open unknown files" }
+        ]
+      }
+    },
+    "fraud_call": {
+      "name": "stay safe after a suspicious call",
+      "label": "Suspicious call",
+      "intro": "Don't worry, you have come to the right place. We will do this together, calmly.",
+      "steps": {
+        "phone": [
+          { "normal": "First: never tell anyone your OTP, PIN, password or card number — even if they say they are from the bank, police or a government office. A real bank never asks for an OTP.", "simple": "If someone on the phone asks for any number that came in an SMS or is written on your card, do not tell them. Bank, police, anyone. It is the key to your money.", "short": "Tell them nothing" },
+          { "normal": "If the call is still going on, cut it without fear. You don't have to do anything they say.", "simple": "Press the red button to end the call — even if they scare you or rush you. Cutting the call is completely fine.", "short": "Cut the call" },
+          { "normal": "Block that number. In the phone app, tap the number in your recent calls and choose Block.", "simple": "Open the green phone app. Find the number under Recent calls. Tap or press on it, then choose the Block option.", "short": "Block the number" },
+          { "normal": "Now call your family and tell them what happened. Don't decide alone.", "simple": "Call your son, daughter or someone you trust right now and tell them everything. There is nothing to be ashamed of; this can happen to anyone.", "short": "Tell your family" },
+          { "normal": "If money was taken or you shared something, call 1930 right away. It is the government cybercrime helpline. You can also complain at cybercrime.gov.in. Tell your bank immediately too.", "simple": "Dial 1 9 3 0 on your phone. It is the government's help line. Tell them what happened. Then also tell your bank's branch or helpline so they can protect your account.", "short": "Call 1930" },
+          { "normal": "You did exactly the right thing. From now on, don't tap unknown links and don't install screen-sharing apps when someone asks.", "simple": "Don't open links from unknown numbers. If someone says install this app, don't. If in doubt, cut the call and ask your family.", "short": "Stay away from unknown links" }
+        ]
+      }
+    }
+  }
+}

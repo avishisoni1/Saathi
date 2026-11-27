@@ -4,67 +4,34 @@
 // Core rule: Saathi never does the task. It says ONE step, then waits -
 // no timers, no auto-advance - until the user says / taps "Ho gaya".
 //
-// Flow:  Home -> (speak) -> Confirm -> [Hint or full?] -> Device -> Steps -> Done
+// Flow:  [Choose language] -> Home -> Confirm -> [Hint or full?] -> Device -> Steps -> Done
 // Every spoken line is also shown on screen, and every voice action has a
 // big button, so the app works fully without a mic ("tap-only mode").
+//
+// Languages: 'hi' (हिन्दी), 'en' (English), 'hinglish'. All words come from
+// i18n.js (interface + spoken lines) and tasks*.json (task steps).
 
 (function () {
   'use strict';
 
-  // ---------- Fixed lines Saathi speaks ----------
-  const LINES = {
-    greet: 'Namaste! Boliye, aapko kya karna hai?',
-    confirm: (name) => `Aap ${name} chahte hain, sahi?`,
-    sayAgain: 'Koi baat nahi, dobara boliye.',
-    device: 'Aap phone pe hain ya laptop pe?',
-    learnedBefore: 'Pichli baar aapne yeh kiya tha. Chhota hint sunenge ya poore steps?',
-    nextStep: 'Bahut badhiya. Ab agla step.',
-    prevStep: 'Theek hai, pichla step.',
-    firstStep: 'Yeh pehla step hi hai.',
-    simpler: 'Koi baat nahi. Aur aasaan tarike se batati hoon.',
-    pause: 'Jab tayyar hon, mic dabaiye.',
-    pauseTap: 'Jab tayyar hon, koi bhi button dabaiye.',
-    done: 'Aapne khud kar liya! Bahut badhiya. Kuch aur seekhna hai?',
-    bye: 'Theek hai. Jab bhi mann ho, main yahin hoon.',
-    otp: 'Apna OTP ya PIN kabhi kisi ko mat bataiye, chahe woh bank ka naam le.',
-    payCheck: 'Screen pe jo amount aur naam likha hai, zor se padhiye. Agar sahi hai, tabhi Pay dabaiye.',
-    noMatch: 'Maaf kijiye, main samajh nahi paayi. Kya aap inmein se kuch karna chahte hain?',
-    category: (name) => `${name}. Inmein se kaunsa kaam seekhna hai?`,
-    stuck: 'Koi baat nahi, aisa sabke saath hota hai. Chahein to ghar walon ko bula sakte hain. Ghar walon ko bulao button dabaiye.',
-    noFamily: 'Pehle Settings mein ghar walon ka WhatsApp number daaliye. Phir yahan wapas aaiye.',
-    // When things go wrong (calm, never "galat")
-    nothingHeard: 'Mujhe kuch sunai nahi diya. Mic dabaake phir se boliye.',
-    noisy: 'Thoda shor lag raha hai. Phone ko muh ke paas laakar boliye.',
-    unknownCmd: "Kya yeh step ho gaya? 'Ho gaya' boliye ya button dabaiye.",
-    yesNoAgain: "'Haan' ya 'Nahi' boliye, ya button dabaiye.",
-    deviceAgain: 'Phone ya laptop? Boliye, ya button dabaiye.',
-    modeAgain: "'Chhota hint' ya 'Poore steps' boliye, ya button dabaiye.",
-    chooseAgain: 'Inmein se kisi ek ka naam boliye, ya button dabaiye.',
-    tapOnly: 'Is browser mein mic nahi chal raha. Koi baat nahi, bade buttons dabaakar sab kuch seekh sakte hain.',
-    network: 'Abhi awaaz sunne mein dikkat aa rahi hai. Thodi der baad mic dabaiye, ya buttons se kijiye.',
-  };
-
-  // Mic status lines (shown under the mic button)
-  const MIC_TEXT = {
-    idle: 'Mic dabaiye aur boliye',
-    listening: 'Sun rahi hoon... boliye',
-    thinking: 'Samajh rahi hoon...',
-    stepIdle: "Step ho jaaye to 'Ho gaya' dabaiye, ya mic dabaakar boliye",
-  };
-
   // Below this browser confidence we ask the user to speak again.
   // (0 means the browser did not report a confidence, so we ignore it.)
   const MIN_CONFIDENCE = 0.6;
+  const LANGS = ['hi', 'en', 'hinglish'];
+
+  // ---------- Data ----------
+  let DATA = { categories: [], tasks: [] };   // tasks.json (keywords + Hinglish text)
+  const TRANSLATIONS = {};                    // { hi: tasks.hi.json, en: tasks.en.json }
+  const TASKS = {};                           // task id -> task
+  const CATS = {};                            // category id -> category
 
   // ---------- App state ----------
-  let DATA = { categories: [], tasks: [] };
-  const TASKS = {};          // task id -> task
-  const CATS = {};           // category id -> category
-
   const state = {
-    screen: 'home',
+    lang: 'hinglish',
+    screen: null,
     prevScreen: 'home',      // where "Wapas" from Settings / Maine seekha returns
-    expect: null,            // what answer we are waiting for: request | choice | confirm | mode | device | step | more
+    rerender: null,          // re-draws the current screen (used when the language changes)
+    expect: null,            // answer we wait for: request | choice | confirm | mode | device | step | more
     task: null,              // current task object
     device: null,            // 'phone' | 'laptop'
     mode: 'full',            // 'full' | 'short' (short hints for learned tasks)
@@ -81,41 +48,112 @@
   const hasVoice = () => typeof window.Voice !== 'undefined';
 
   // =====================================================================
+  //  Language helpers
+  // =====================================================================
+
+  // Current language pack (interface words + spoken lines)
+  function T() {
+    return window.I18N[state.lang] || window.I18N.hinglish;
+  }
+
+  // A task's name / label / intro in the current language (Hinglish is the base).
+  function taskText(task, field) {
+    const tr = TRANSLATIONS[state.lang];
+    const t = tr && tr.tasks[task.id];
+    return (t && t[field]) || task[field] || '';
+  }
+
+  // One step's text in the current language.
+  function stepText(task, device, index, variant) {
+    const tr = TRANSLATIONS[state.lang];
+    const steps = tr && tr.tasks[task.id] && tr.tasks[task.id].steps && tr.tasks[task.id].steps[device];
+    const step = (steps && steps[index]) || task.steps[device][index];
+    return step[variant] || step.normal;
+  }
+
+  function categoryName(cat) {
+    const tr = TRANSLATIONS[state.lang];
+    return (tr && tr.categories[cat.id]) || cat.name;
+  }
+
+  // Fill every element marked data-t="key" with the word in the current language.
+  function applyStaticText() {
+    const t = T();
+    document.documentElement.lang = state.lang === 'hi' ? 'hi' : 'en';
+    document.querySelectorAll('[data-t]').forEach((el) => {
+      const value = t[el.dataset.t];
+      if (typeof value === 'string') el.textContent = value;
+    });
+    document.querySelectorAll('[data-t-ph]').forEach((el) => {
+      el.placeholder = t[el.dataset.tPh] || '';
+    });
+    $('mic').setAttribute('aria-label', t.micAria);
+    document.querySelectorAll('.lang-switch [data-lang]').forEach((b) => {
+      const on = !!settings.language && b.dataset.lang === state.lang;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    fillCategories($('home-categories'), openCategory);
+    setMicState('idle');
+  }
+
+  // Change language: save it, update every word, and redraw the current screen.
+  function setLanguage(lang) {
+    if (!LANGS.includes(lang)) return;
+    const firstTime = !settings.language;
+    state.lang = lang;
+    settings.language = lang;
+    save(KEY_SETTINGS, settings);
+    if (hasVoice()) Voice.setLang(lang);
+    applyStaticText();
+    if (firstTime || state.screen === 'language' || !state.rerender) return goHome();
+    state.rerender();
+  }
+
+  // =====================================================================
   //  Small UI helpers
   // =====================================================================
 
-  // Show one screen, hide the rest, and move the mic panel into it.
-  function showScreen(name) {
+  // Show one screen, hide the rest, and move the speech bubble and the
+  // mic panel into that screen's slots.
+  function showScreen(name, rerender) {
     // Remember where we were when opening Settings / Maine seekha,
     // so "Wapas" can return there (even in the middle of a task).
     const isSide = (s) => s === 'learned' || s === 'settings';
     if (isSide(name) && !isSide(state.screen)) state.prevScreen = state.screen;
     state.screen = name;
+    state.rerender = rerender || null;
 
     if (hasVoice()) Voice.stopListening();
-    setMicState('idle');
 
     document.querySelectorAll('.screen').forEach((s) => { s.hidden = s.id !== 'screen-' + name; });
+    document.querySelectorAll('.nav-link').forEach((b) => b.classList.toggle('active', b.dataset.nav === name));
 
     const screenEl = $('screen-' + name);
-    const slot = screenEl.querySelector('.mic-slot');
-    const panel = $('mic-panel');
-    if (slot) {
-      slot.appendChild(panel);
-      panel.hidden = false;
-    } else {
-      panel.hidden = true;
-    }
-    if (isSide(name)) {
-      setSay('');
-      if (hasVoice()) Voice.stopSpeaking();
-    }
+    moveInto(screenEl.querySelector('.say-slot'), $('say'));
+    moveInto(screenEl.querySelector('.mic-slot'), $('mic-panel'));
+    setMicState('idle');
+    setSay('');
+    if (isSide(name) && hasVoice()) Voice.stopSpeaking();
     window.scrollTo(0, 0);
   }
 
-  // Show a line in the big speech bubble.
+  // Put a shared element into a slot, or hide it if the screen has no slot.
+  function moveInto(slot, el) {
+    if (slot) {
+      slot.appendChild(el);
+      el.classList.remove('parked');
+      el.dataset.parked = '';
+    } else {
+      el.dataset.parked = '1';
+    }
+    el.hidden = !slot || (el.id === 'say' && !$('say-text').textContent);
+  }
+
+  // Show a line in the speech bubble (hidden when empty).
   function setSay(text) {
-    $('say').textContent = text || '';
+    $('say-text').textContent = text || '';
+    $('say').hidden = !text || $('say').dataset.parked === '1';
   }
 
   // Say something: show it on screen and speak it.
@@ -143,10 +181,12 @@
 
   // Mic look: idle / listening (pulsing) / thinking
   function setMicState(micState) {
-    const mic = $('mic');
-    mic.dataset.state = micState;
-    let text = MIC_TEXT[micState] || MIC_TEXT.idle;
-    if (micState === 'idle' && state.screen === 'step') text = MIC_TEXT.stepIdle;
+    const t = T();
+    $('mic').dataset.state = micState;
+    let text = t.micIdle;
+    if (micState === 'listening') text = t.micListening;
+    else if (micState === 'thinking') text = t.micThinking;
+    else if (state.screen === 'step') text = t.micStepIdle;
     $('mic-status').textContent = text;
   }
 
@@ -156,13 +196,16 @@
     $('heard-text').textContent = text || '';
   }
 
-  // Build a big category tile.
-  function categoryTile(cat, onClick) {
+  // Build a category tile: soft coloured icon, name, number of tasks.
+  function categoryTile(cat, index, onClick) {
     const b = document.createElement('button');
     b.type = 'button';
-    b.className = 'tile';
-    b.innerHTML = `<span class="ic" aria-hidden="true">${cat.icon}</span><span></span>`;
-    b.lastChild.textContent = cat.name;
+    b.className = 'cat-tile';
+    b.innerHTML = '<span class="cat-ic" aria-hidden="true"></span><span><span class="cat-name"></span><span class="cat-count"></span></span>';
+    b.querySelector('.cat-ic').textContent = cat.icon;
+    b.querySelector('.cat-ic').classList.add('tone-' + (index % 8));
+    b.querySelector('.cat-name').textContent = categoryName(cat);
+    b.querySelector('.cat-count').textContent = T().tasksCount(cat.taskIds.length);
     b.addEventListener('click', onClick);
     return b;
   }
@@ -172,34 +215,41 @@
     const b = document.createElement('button');
     b.type = 'button';
     b.className = 'task-btn';
-    b.innerHTML = `<span class="ic" aria-hidden="true">${task.icon}</span><span></span>`;
-    b.lastChild.textContent = task.label;
+    b.innerHTML = '<span class="task-ic" aria-hidden="true"></span><span class="task-label"></span><span class="chev" aria-hidden="true">›</span>';
+    b.querySelector('.task-ic').textContent = task.icon;
+    b.querySelector('.task-label').textContent = taskText(task, 'label');
     b.addEventListener('click', onClick);
     return b;
   }
 
   function fillCategories(container, onPick) {
     container.innerHTML = '';
-    DATA.categories.forEach((cat) => container.appendChild(categoryTile(cat, () => onPick(cat.id))));
+    DATA.categories.forEach((cat, i) => container.appendChild(categoryTile(cat, i, () => onPick(cat.id))));
   }
 
-  // Join names the way people speak: "A, B, ya C"
+  // Join names the way people speak: "A, B, ya C" / "A, B, or C"
   function orList(names) {
     if (names.length <= 1) return names.join('');
-    return names.slice(0, -1).join(', ') + ', ya ' + names[names.length - 1];
+    return names.slice(0, -1).join(', ') + ', ' + T().or + ' ' + names[names.length - 1];
   }
 
   // =====================================================================
   //  Screens
   // =====================================================================
 
+  // First visit: pick a language (no speech yet - the browser needs a tap first).
+  function showLanguagePicker() {
+    showScreen('language');
+    state.expect = null;
+  }
+
   // Step 1 - Home. The user taps the mic (or presses Space) to speak.
-  // `listenAfter` = start listening right away (used after "Nahi" or "Kuch aur seekhna hai? Haan").
+  // `listenAfter` = start listening right away (after "Nahi" or "Kuch aur seekhna hai? Haan").
   function goHome(listenAfter, line) {
     resetTask();
-    showScreen('home');
+    showScreen('home', () => goHome());
     state.expect = 'request';
-    const text = line || LINES.greet;
+    const text = line || T().greet;
     return listenAfter ? ask(text) : say(text);
   }
 
@@ -207,8 +257,8 @@
   function openCategory(catId) {
     const cat = CATS[catId];
     if (!cat) return goHome();
-    showScreen('category');
-    $('category-title').textContent = `${cat.icon} ${cat.name}`;
+    showScreen('category', () => openCategory(catId));
+    $('category-title').textContent = `${cat.icon} ${categoryName(cat)}`;
     const list = $('category-tasks');
     list.innerHTML = '';
     cat.taskIds.forEach((id) => {
@@ -216,43 +266,43 @@
     });
     state.choices = cat.taskIds.slice();
     state.expect = 'choice';
-    return ask(LINES.category(cat.name));
+    return ask(T().category(categoryName(cat)));
   }
 
   // Step 4 - Confirm what we understood (always before guiding)
   function askConfirm(taskId) {
     const task = TASKS[taskId];
     state.task = task;
-    showScreen('confirm');
+    showScreen('confirm', () => askConfirm(taskId));
     $('confirm-icon').textContent = task.icon;
     state.expect = 'confirm';
-    return ask(LINES.confirm(task.name));
+    return ask(T().confirm(taskText(task, 'name')));
   }
 
   function confirmNo() {
-    return goHome(true, LINES.sayAgain);
+    return goHome(true, T().sayAgain);
   }
 
   // Ambiguous request: offer the top 2-3 tasks
   function showChoices(taskIds) {
-    showScreen('choose');
+    showScreen('choose', () => showChoices(taskIds));
     const list = $('choose-options');
     list.innerHTML = '';
     taskIds.forEach((id) => list.appendChild(taskButton(TASKS[id], () => startTask(id))));
     $('choose-categories').innerHTML = '';
     state.choices = taskIds.slice();
     state.expect = 'choice';
-    return ask(orList(taskIds.map((id) => TASKS[id].label)) + '?');
+    return ask(orList(taskIds.map((id) => taskText(TASKS[id], 'label'))) + '?');
   }
 
   // Nothing matched: show all categories
   function showNoMatch() {
-    showScreen('choose');
+    showScreen('choose', showNoMatch);
     $('choose-options').innerHTML = '';
     fillCategories($('choose-categories'), openCategory);
     state.choices = [];
     state.expect = 'request';
-    return ask(LINES.noMatch);
+    return ask(T().noMatch);
   }
 
   // Step 5 - start a task (from confirm, a category tap or a choice tap)
@@ -265,9 +315,10 @@
 
   // Learned before: short hint or full steps?
   function askMode() {
-    showScreen('mode');
+    showScreen('mode', askMode);
+    $('mode-icon').textContent = state.task.icon;
     state.expect = 'mode';
-    return ask(LINES.learnedBefore);
+    return ask(T().learnedBefore);
   }
 
   function setMode(mode) {
@@ -279,9 +330,10 @@
   function chooseDevice() {
     const devices = Object.keys(state.task.steps);
     if (devices.length === 1) return beginSteps(devices[0]);
-    showScreen('device');
+    showScreen('device', chooseDevice);
+    $('device-icon').textContent = state.task.icon;
     state.expect = 'device';
-    return ask(LINES.device);
+    return ask(T().device);
   }
 
   // Step 6 - guide, one step at a time
@@ -291,8 +343,9 @@
     state.stepIndex = 0;
     state.confused = {};
     const intro = [];
-    if (state.task.intro) intro.push(state.task.intro);        // e.g. fraud_call: "Ghabraiye mat..."
-    if (state.task.isMoney) intro.push(LINES.otp);              // money tasks: OTP warning at the start
+    const introText = taskText(state.task, 'intro');      // e.g. fraud_call: "Ghabraiye mat..."
+    if (introText) intro.push(introText);
+    if (state.task.isMoney) intro.push(T().otp);          // money tasks: OTP warning at the start
     return renderStep(intro.join(' '), 'normal');
   }
 
@@ -303,24 +356,27 @@
   // Show and speak the current step, then listen for a command.
   // `prefix` is spoken before the step (e.g. "Bahut badhiya. Ab agla step.").
   function renderStep(prefix, variant) {
+    const t = T();
+    const task = state.task;
     const steps = currentSteps();
     const step = steps[state.stepIndex];
     state.variant = variant || 'normal';
 
-    let text = step[state.variant] || step.normal;
-    if (state.mode === 'short' && state.variant === 'normal' && step.short) text = step.short;
+    const useShort = state.mode === 'short' && state.variant === 'normal';
+    const text = stepText(task, state.device, state.stepIndex, useShort ? 'short' : state.variant);
 
-    showScreen('step');
-    $('step-progress').textContent = `Step ${state.stepIndex + 1} / ${steps.length}`;
+    showScreen('step', () => renderStep('', state.variant));
+    $('step-task').textContent = `${task.icon} ${taskText(task, 'label')}`;
+    $('step-device').textContent = state.device === 'laptop' ? `💻 ${t.onLaptop}` : `📱 ${t.onPhone}`;
+    $('step-progress').textContent = t.stepOf(state.stepIndex + 1, steps.length);
+    $('progress-bar').style.width = `${((state.stepIndex + 1) / steps.length) * 100}%`;
     $('step-text').textContent = text;
 
     // Yellow safety banner for money tasks; stronger at the payment step.
     const banner = $('money-banner');
-    banner.hidden = !state.task.isMoney;
+    banner.hidden = !task.isMoney;
     banner.classList.toggle('strong', !!step.paymentStep);
-    banner.textContent = step.paymentStep
-      ? '🔒 OTP ya PIN kabhi kisi ko mat bataiye. Pay dabaane se pehle amount aur naam zor se padhiye.'
-      : '🔒 OTP ya PIN kabhi kisi ko mat bataiye. Saathi bhi kabhi nahi poochhegi.';
+    $('money-banner-text').textContent = step.paymentStep ? t.bannerPay : t.bannerNormal;
 
     // Family help appears after the 3rd "samajh nahi aaya" on this step.
     const stuck = (state.confused[state.stepIndex] || 0) >= 3;
@@ -329,7 +385,7 @@
 
     const before = [];
     if (prefix) before.push(prefix);
-    if (step.paymentStep) before.push(LINES.otp, LINES.payCheck);
+    if (step.paymentStep) before.push(t.otp, t.payCheck);
 
     state.expect = 'step';
     // No timer and no auto-advance: we just listen for a command.
@@ -339,13 +395,13 @@
   function nextStep() {
     if (state.stepIndex >= currentSteps().length - 1) return finishTask();
     state.stepIndex += 1;
-    return renderStep(LINES.nextStep, 'normal');
+    return renderStep(T().nextStep, 'normal');
   }
 
   function prevStep() {
-    if (state.stepIndex === 0) return renderStep(LINES.firstStep, state.variant);
+    if (state.stepIndex === 0) return renderStep(T().firstStep, state.variant);
     state.stepIndex -= 1;
-    return renderStep(LINES.prevStep, 'normal');
+    return renderStep(T().prevStep, 'normal');
   }
 
   // Repeat the same step in the same calm wording.
@@ -357,7 +413,7 @@
   function simplerStep() {
     const i = state.stepIndex;
     state.confused[i] = (state.confused[i] || 0) + 1;
-    const prefix = state.confused[i] >= 3 ? LINES.stuck : LINES.simpler;
+    const prefix = state.confused[i] >= 3 ? T().stuck : T().simpler;
     return renderStep(prefix, 'simple');
   }
 
@@ -365,19 +421,23 @@
   function pauseStep() {
     if (hasVoice()) { Voice.stopListening(); Voice.stopSpeaking(); }
     state.expect = 'step';
-    return say(state.tapOnly ? LINES.pauseTap : LINES.pause);
+    return say(state.tapOnly ? T().pauseTap : T().pause);
   }
 
   // Step 7 - done
   function finishTask() {
     markLearned(state.task, state.device);
-    showScreen('done');
+    return showDone();
+  }
+
+  function showDone() {
+    showScreen('done', showDone);
     state.expect = 'more';
-    return ask(LINES.done);
+    return ask(T().done);
   }
 
   function noMore() {
-    return goHome(false, LINES.bye);
+    return goHome(false, T().bye);
   }
 
   function resetTask() {
@@ -407,8 +467,8 @@
   }
 
   async function startListening() {
-    if (state.tapOnly || !hasVoice() || !Voice.canListen) return;
-    const expect = state.expect || 'request';
+    if (state.tapOnly || !hasVoice() || !Voice.canListen || !state.expect) return;
+    const expect = state.expect;
     setMicState('listening');
 
     const res = await Voice.listen({ onInterim: showHeard });
@@ -432,17 +492,18 @@
       enterTapOnly(true);
       return;
     }
-    if (reason === 'network') return say(LINES.network);
+    if (reason === 'network') return say(T().network);
     // Nothing heard. During a step the user may still be busy doing it,
     // so we stay quiet and only show a gentle hint - no rushing.
     if (expect === 'step') {
-      $('mic-status').textContent = MIC_TEXT.stepIdle;
+      setMicState('idle');
       return;
     }
-    return say(LINES.nothingHeard);
+    return say(T().nothingHeard);
   }
 
   function handleHeard(alternatives, expect) {
+    const t = T();
     const texts = alternatives.map((a) => a.transcript).filter(Boolean);
     const best = texts[0] || '';
     showHeard(best);
@@ -450,7 +511,7 @@
     // Noise / unclear: too short, or the browser is not confident.
     const confidence = Math.max(0, ...alternatives.map((a) => a.confidence || 0));
     if (best.replace(/\s/g, '').length < 2 || (confidence > 0 && confidence < MIN_CONFIDENCE)) {
-      return say(LINES.noisy);
+      return say(t.noisy);
     }
 
     switch (expect) {
@@ -462,26 +523,26 @@
         if (picked) return askConfirm(picked);
         const r = Matcher.matchRequest(texts);
         if (r.type !== 'none') return handleRequest(texts);
-        return say(LINES.chooseAgain);
+        return say(t.chooseAgain);
       }
 
       case 'confirm': {
         const yn = Matcher.detectYesNo(texts);
         if (yn === 'yes') return startTask(state.task.id);
         if (yn === 'no') return confirmNo();
-        return say(LINES.yesNoAgain);
+        return say(t.yesNoAgain);
       }
 
       case 'mode': {
         const mode = Matcher.detectMode(texts);
         if (mode) return setMode(mode);
-        return say(LINES.modeAgain);
+        return say(t.modeAgain);
       }
 
       case 'device': {
         const device = Matcher.detectDevice(texts);
         if (device) return beginSteps(device);
-        return say(LINES.deviceAgain);
+        return say(t.deviceAgain);
       }
 
       case 'step': {
@@ -491,14 +552,14 @@
         if (cmd === 'simple') return simplerStep();
         if (cmd === 'stop') return pauseStep();
         if (cmd === 'back') return prevStep();
-        return say(LINES.unknownCmd);
+        return say(t.unknownCmd);
       }
 
       case 'more': {
         const yn = Matcher.detectYesNo(texts);
         if (yn === 'yes') return goHome(true);
         if (yn === 'no') return noMore();
-        return say(LINES.yesNoAgain);
+        return say(t.yesNoAgain);
       }
 
       default:
@@ -522,17 +583,17 @@
     $('mic').hidden = true;
     $('mic-status').hidden = true;
     $('taponly').hidden = false;
-    if (speakIt) say(LINES.tapOnly);
+    if (speakIt) say(T().tapOnly);
   }
 
   // =====================================================================
-  //  Learned tasks & settings (stored on this device only - step 7)
+  //  Learned tasks & settings (stored on this device only)
   // =====================================================================
 
   // Nothing leaves the device. No OTP, PIN, password or bank detail is
   // ever asked for or stored - only what is below.
   const KEY_LEARNED = 'saathi.learned';     // { taskId: { count, lastDate, device } }
-  const KEY_SETTINGS = 'saathi.settings';   // { lang, speed, familyNumber }
+  const KEY_SETTINGS = 'saathi.v2.settings';// { language, speed, familyNumber }
 
   // localStorage can be blocked (private mode etc.) - never let that break the app.
   function load(key, fallback) {
@@ -547,12 +608,11 @@
     try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) { /* not saved, app still works */ }
   }
 
-  let settings = Object.assign({ lang: 'hi', speed: 'slow', familyNumber: '' }, load(KEY_SETTINGS, {}));
+  let settings = Object.assign({ language: '', speed: 'slow', familyNumber: '' }, load(KEY_SETTINGS, {}));
 
-  function applySettings() {
-    document.documentElement.lang = settings.lang === 'en' ? 'en' : 'hi';
+  function applyVoiceSettings() {
     if (!hasVoice()) return;
-    Voice.setLang(settings.lang);
+    Voice.setLang(state.lang);
     Voice.setRate(settings.speed === 'normal' ? 1 : 0.85);
   }
 
@@ -573,7 +633,8 @@
 
   function formatDate(iso) {
     try {
-      return new Date(iso).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
+      return new Date(iso).toLocaleDateString(state.lang === 'hi' ? 'hi-IN' : 'en-IN',
+        { day: 'numeric', month: 'short', year: 'numeric' });
     } catch (e) {
       return '';
     }
@@ -581,31 +642,37 @@
 
   // "Maine seekha": every task done, how many times, and when last.
   function showLearned() {
-    showScreen('learned');
+    const t = T();
+    showScreen('learned', showLearned);
+    state.expect = null;
     const list = $('learned-list');
     list.innerHTML = '';
     const learned = getLearned();
-    const done = DATA.tasks.filter((t) => learned[t.id]);
+    const done = DATA.tasks.filter((task) => learned[task.id]);
     if (!done.length) {
-      list.innerHTML = '<p class="note">Abhi tak koi kaam poora nahi hua. Koi baat nahi, shuru karte hain!</p>';
+      const empty = document.createElement('p');
+      empty.className = 'card learned-empty';
+      empty.textContent = t.learnedEmpty;
+      list.appendChild(empty);
       return;
     }
-    done.forEach((t) => {
-      const info = learned[t.id];
+    done.forEach((task) => {
+      const info = learned[task.id];
       const row = document.createElement('div');
-      row.className = 'learned-item';
-      row.innerHTML = '<span class="ic" aria-hidden="true"></span><div><strong></strong><div class="meta"></div></div>';
-      row.querySelector('.ic').textContent = t.icon;
-      row.querySelector('strong').textContent = t.label;
-      row.querySelector('.meta').textContent = `${info.count} baar khud kiya · aakhri baar ${formatDate(info.lastDate)}`;
+      row.className = 'card learned-item';
+      row.innerHTML = '<span class="task-ic" aria-hidden="true"></span><div><strong></strong><div class="meta"></div></div>';
+      row.querySelector('.task-ic').textContent = task.icon;
+      row.querySelector('strong').textContent = taskText(task, 'label');
+      row.querySelector('.meta').textContent = t.learnedMeta(info.count, formatDate(info.lastDate));
       list.appendChild(row);
     });
-    say(`Shabaash! Aapne ${done.length} kaam khud seekhe hain.`);
+    say(t.learnedCheer(done.length));
   }
 
   function showSettings() {
-    showScreen('settings');
-    document.querySelectorAll('input[name="lang"]').forEach((r) => { r.checked = r.value === settings.lang; });
+    showScreen('settings', showSettings);
+    state.expect = null;
+    document.querySelectorAll('input[name="lang"]').forEach((r) => { r.checked = r.value === state.lang; });
     document.querySelectorAll('input[name="speed"]').forEach((r) => { r.checked = r.value === settings.speed; });
     $('family-number').value = settings.familyNumber ? '+' + settings.familyNumber : '';
     $('settings-msg').textContent = '';
@@ -620,38 +687,42 @@
   }
 
   function saveSettings() {
-    const lang = (document.querySelector('input[name="lang"]:checked') || {}).value || 'hi';
     const speed = (document.querySelector('input[name="speed"]:checked') || {}).value || 'slow';
     const raw = $('family-number').value.trim();
     const number = cleanNumber(raw);
 
     if (raw && (number.length < 11 || number.length > 15)) {
-      $('settings-msg').textContent = 'Number poora daaliye, jaise 10 ank ka mobile number.';
+      $('settings-msg').textContent = T().badNumber;
       return;
     }
-    settings = { lang, speed, familyNumber: number };
+    settings.speed = speed;
+    settings.familyNumber = number;
     save(KEY_SETTINGS, settings);
-    applySettings();
-    $('settings-msg').textContent = '✅ Save ho gaya.';
-    say('Save ho gaya.', '');
+    applyVoiceSettings();
+    $('settings-msg').textContent = '✅ ' + T().saved;
+    say(T().saved, '');
   }
 
   // "Ghar walon ko bulao": open WhatsApp with a ready message to family.
   function callFamily() {
     if (!settings.familyNumber) {
-      $('help-note').textContent = LINES.noFamily;
-      return say(LINES.noFamily, '');
+      $('help-note').textContent = T().noFamily;
+      return say(T().noFamily, '');
     }
-    const message = `Mujhe ${state.task.label} mein madad chahiye, step ${state.stepIndex + 1} pe atka hoon.`;
+    const message = T().familyMsg(taskText(state.task, 'label'), state.stepIndex + 1);
     const url = `https://wa.me/${settings.familyNumber}?text=${encodeURIComponent(message)}`;
     window.open(url, '_blank', 'noopener');
   }
 
   function goBack() {
     const target = state.prevScreen;
-    if (target === 'step' && state.task) return renderStep('', state.variant);
-    if (['home', 'learned', 'settings'].includes(target) || !state.task) return goHome();
-    showScreen(target);
+    if (target === 'step' && state.task && state.device) return renderStep('', state.variant);
+    if (!state.task || ['home', 'learned', 'settings', 'language', null].includes(target)) return goHome();
+    if (target === 'confirm') return askConfirm(state.task.id);
+    if (target === 'mode') return askMode();
+    if (target === 'device') return chooseDevice();
+    if (target === 'done') return showDone();
+    return goHome();
   }
 
   // =====================================================================
@@ -659,10 +730,19 @@
   // =====================================================================
 
   function wireButtons() {
-    $('btn-home').addEventListener('click', () => goHome());
+    $('btn-logo').addEventListener('click', () => (settings.language ? goHome() : showLanguagePicker()));
+    $('btn-home').addEventListener('click', () => (settings.language ? goHome() : showLanguagePicker()));
     $('btn-learned').addEventListener('click', showLearned);
     $('btn-settings').addEventListener('click', showSettings);
     $('mic').addEventListener('click', micTapped);
+
+    // Language: header switch, first-visit cards, and the Settings radios
+    document.querySelectorAll('[data-lang]').forEach((b) => {
+      b.addEventListener('click', () => setLanguage(b.dataset.lang));
+    });
+    document.querySelectorAll('input[name="lang"]').forEach((r) => {
+      r.addEventListener('change', () => { if (r.checked) setLanguage(r.value); });
+    });
 
     document.querySelectorAll('[data-go]').forEach((b) => {
       b.addEventListener('click', () => (b.dataset.go === 'home' ? goHome() : goBack()));
@@ -696,7 +776,7 @@
       if (tag === 'input' || tag === 'textarea' || e.ctrlKey || e.altKey || e.metaKey || e.repeat) return;
 
       if (e.key === ' ' || e.code === 'Space') {
-        if ($('mic-panel').hidden) return;
+        if ($('mic-panel').dataset.parked === '1') return;
         e.preventDefault();                       // don't also "click" a focused button
         if (document.activeElement) document.activeElement.blur();
         micTapped();
@@ -708,24 +788,41 @@
     });
   }
 
+  async function loadJSON(url) {
+    const res = await fetch(url);
+    if (!res.ok) throw new Error(url + ' ' + res.status);
+    return res.json();
+  }
+
   async function init() {
+    if (LANGS.includes(settings.language)) state.lang = settings.language;
     wireButtons();
     wireKeys();
-    applySettings();
+    applyVoiceSettings();
     if (!hasVoice() || !Voice.canListen) enterTapOnly(false);
 
     try {
-      const res = await fetch('tasks.json');
-      DATA = await res.json();
+      const [base, hi, en] = await Promise.all([
+        loadJSON('tasks.json'),
+        loadJSON('tasks.hi.json').catch(() => null),   // translations are optional
+        loadJSON('tasks.en.json').catch(() => null),
+      ]);
+      DATA = base;
+      if (hi) TRANSLATIONS.hi = hi;
+      if (en) TRANSLATIONS.en = en;
     } catch (err) {
-      setSay('Maaf kijiye, kaam ki list load nahi hui. Page dobara kholiye.');
+      applyStaticText();
+      showScreen('home');
+      setSay(T().loadError);
       return;
     }
     DATA.tasks.forEach((t) => { TASKS[t.id] = t; });
     DATA.categories.forEach((c) => { CATS[c.id] = c; });
     Matcher.init(DATA);
-    fillCategories($('home-categories'), openCategory);
-    goHome();
+    applyStaticText();
+
+    if (settings.language) goHome();
+    else showLanguagePicker();
   }
 
   init();

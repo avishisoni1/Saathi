@@ -221,3 +221,9 @@ Short and clear: what Saathi is (2–3 lines), how to run (`docker compose up --
 - Do not add features not described here without asking.
 - Prefer clear, readable code with comments over clever code — judges may read it.
 - If something in this brief is not possible in the browser, say so and propose the closest honest alternative rather than faking it.
+
+## 14. Changes after first review (these override earlier sections)
+
+- **Languages:** the user chooses हिन्दी (Devanagari), English or Hinglish on the first visit and can switch any time from the header. Interface words and spoken lines live in `public/i18n.js`; step content in `tasks.json` (Hinglish + keywords), `tasks.hi.json` and `tasks.en.json`.
+- **Layout:** a calm website layout for laptops (header with navigation and a language switch, two columns, max ~1160px wide), single column on phones. This replaces "centered layout max ~640px" in section 9.
+- **Categories:** 8, not 7 (section 7 lists 8, and all are needed for the 17 tasks).

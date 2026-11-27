@@ -51,7 +51,7 @@
       "icon": "📹",
       "isMoney": false,
       "keywords": ["video call", "videocall", "video kol", "video kaal", "video col", "whatsapp call", "whatsapp video", "whatsapp video call", "chehra dekh ke baat", "face dekh ke baat", "वीडियो कॉल", "वीडियो कोल", "विडियो कॉल", "व्हाट्सएप कॉल", "व्हाट्सएप वीडियो"],
-      "generic": ["video", "call", "whatsapp", "baat", "वीडियो", "कॉल", "व्हाट्सएप", "बात"],
+      "generic": ["video", "call", "whatsapp", "baat", "वीडियो", "कॉल", "व्हाट्सएप", "व्हाट्सऐप", "बात"],
       "steps": {
         "phone": [
           { "normal": "Phone pe WhatsApp kholiye.", "simple": "Screen pe ek hara gol nishaan dhoondhiye, jiske andar safed phone bana hai. Us par ek baar ungli se dabaiye.", "short": "WhatsApp kholiye" },
@@ -121,7 +121,7 @@
       "label": "QR scan karke pay",
       "icon": "📷",
       "isMoney": true,
-      "keywords": ["scan", "scan karke", "scan karna", "scanner", "qr", "qr code", "kyu aar", "kyuaar", "q r", "dukaan", "dukan", "dukaan pe paise", "sabzi wale ko", "paise dene", "paise dena", "paisa dena", "payment karna", "upi", "phonepe", "paytm", "स्कैन", "क्यूआर", "क्यूआर कोड", "यूपीआई", "दुकान", "पैसे देने", "पेटीएम", "फोनपे"],
+      "keywords": ["scan", "scan karke", "scan karna", "scanner", "qr", "qr code", "kyu aar", "kyuaar", "q r", "dukaan", "dukan", "dukaan pe paise", "sabzi wale ko", "paise dene", "paise dena", "paisa dena", "payment karna", "upi", "phonepe", "paytm", "shop", "shopkeeper", "scan and pay", "स्कैन", "क्यूआर", "क्यूआर कोड", "यूपीआई", "दुकान", "पैसे देने", "पेटीएम", "फोनपे"],
       "generic": ["paise", "paisa", "pay", "payment", "पैसे", "पेमेंट"],
       "steps": {
         "phone": [
@@ -362,7 +362,7 @@
       "label": "YouTube",
       "icon": "▶️",
       "isMoney": false,
-      "keywords": ["youtube", "you tube", "yutub", "yootube", "utube", "yu tube", "bhajan", "bhajan sunna", "recipe", "rasoi", "khana banana", "gaana", "gana", "gaane", "gane", "kirtan", "katha", "pravachan", "video dekhna", "video dekhni", "यूट्यूब", "भजन", "गाना", "गाने", "रेसिपी", "कीर्तन", "कथा"],
+      "keywords": ["youtube", "you tube", "yutub", "yootube", "utube", "yu tube", "bhajan", "bhajan sunna", "recipe", "rasoi", "khana banana", "gaana", "gana", "gaane", "gane", "kirtan", "katha", "pravachan", "video dekhna", "video dekhni", "songs", "song", "watch video", "watch videos", "यूट्यूब", "भजन", "गाना", "गाने", "रेसिपी", "कीर्तन", "कथा"],
       "generic": ["video", "dekhna", "dekhni", "sunna", "वीडियो", "देखना"],
       "steps": {
         "phone": [
@@ -388,7 +388,7 @@
       "label": "Akshar bade karna",
       "icon": "🔠",
       "isMoney": false,
-      "keywords": ["akshar bade", "akshar bada", "akshar", "text bada", "text bade", "text size", "font", "font size", "fonts", "bada likha", "bade akshar", "chhota likha", "chota likha", "chhote akshar", "dikhta nahi", "dikhai nahi", "padh nahi", "padhne mein dikkat", "अक्षर बड़े", "अक्षर", "बड़े अक्षर", "छोटा लिखा", "दिखता नहीं", "फॉन्ट"],
+      "keywords": ["akshar bade", "akshar bada", "akshar", "text bada", "text bade", "text size", "font", "font size", "fonts", "bada likha", "bade akshar", "chhota likha", "chota likha", "chhote akshar", "dikhta nahi", "dikhai nahi", "padh nahi", "padhne mein dikkat", "bigger text", "text bigger", "big letters", "bigger letters", "letters bigger", "larger text", "अक्षर बड़े", "अक्षर", "बड़े अक्षर", "छोटा लिखा", "दिखता नहीं", "फॉन्ट"],
       "generic": ["bada", "bade", "chhota", "बड़ा", "बड़े", "छोटा"],
       "steps": {
         "phone": [

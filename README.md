@@ -2,7 +2,9 @@
 
 **Saathi** is a calm voice guide that helps older people (60+) in India learn everyday phone and laptop tasks at their own pace: WhatsApp video calls, UPI payments, bills, medicine alarms, eSanjeevani, Jeevan Pramaan, train tickets, online classes, YouTube, bigger text and staying safe from fraud calls.
 
-Saathi **never does the task for you**. It says one step in Hindi / Hinglish, waits while you do it with your own hands, and moves on only when you say *"ho gaya"*. No timers, no rushing, never "galat".
+On the first visit you choose a language: **हिन्दी** (Devanagari), **English** or **Hinglish** (Hindi in Roman letters). You can switch at any time from the top bar, even in the middle of a task.
+
+Saathi **never does the task for you**. It says one step in your language, waits while you do it with your own hands, and moves on only when you say *"ho gaya"*. No timers, no rushing, never "galat".
 
 Built for *India Runs on Voice* (Round 2) as a prototype.
 
@@ -23,7 +25,7 @@ Without Docker (Node.js 20+):
 ```bash
 npm install
 npm start          # http://localhost:3000
-npm test           # matcher self-test (66 checks)
+npm test           # matcher self-test (75 checks)
 ```
 
 ## How to use
@@ -50,12 +52,14 @@ Space = mic on a laptop. After the 3rd *"samajh nahi aaya"* on the same step, a 
 | File | Purpose |
 |---|---|
 | `server.js` | Tiny Express server: serves `public/`, `GET /api/health` → `{ "ok": true }` |
-| `public/index.html`, `styles.css` | All screens; large text, big buttons, warm calm colours, no red |
-| `public/app.js` | Screens, guide state machine, voice + button flow, error handling, localStorage |
+| `public/index.html`, `styles.css` | All screens as a calm website layout (two columns on laptop, one on phone); large text, big buttons, no red |
+| `public/i18n.js` | Every interface word and spoken line in हिन्दी, English and Hinglish |
+| `public/app.js` | Screens, guide state machine, voice + button flow, language switching, error handling, localStorage |
 | `public/voice.js` | Wrapper for browser `speechSynthesis` and `SpeechRecognition` (hi-IN / en-IN, 3 alternatives, 8 s timeout) |
 | `public/matcher.js` | Keyword matching for Hinglish, English and Devanagari; ambiguity; commands |
-| `public/tasks.json` | 17 tasks in 8 categories, each step in normal / simple / short wording |
-| `matcher.test.js` | 66 checks across all categories, Hinglish, Devanagari and ambiguous phrases |
+| `public/tasks.json` | 17 tasks in 8 categories: keywords + Hinglish steps (normal / simple / short wording) |
+| `public/tasks.hi.json`, `tasks.en.json` | The same steps in हिन्दी and English |
+| `matcher.test.js` | 75 checks across all categories, Hinglish, English, Devanagari and ambiguous phrases |
 
 ## Tech (all free, all in the browser)
 
@@ -77,11 +81,11 @@ Task steps are sample content written from how these apps generally work. Verify
 ## Known limits
 
 - Speech recognition quality depends on the browser and the internet connection (Chrome's recognition is online).
-- Saathi's lines are in Roman Hinglish. A Hindi voice reads them well in Chrome ("Google हिन्दी"). Other voices may sound less natural.
-- The English setting changes the listening language and voice. The step text is still Hinglish for now.
+- Voices: हिन्दी uses a Hindi voice (Chrome has "Google हिन्दी"). English uses an Indian English voice. Hinglish (Roman letters) also uses an Indian English voice, because it reads Roman letters more naturally. If a voice is missing, the browser's default voice is used.
+- Listening uses hi-IN for हिन्दी and Hinglish (it copes with mixed English words) and en-IN for English.
 
 ## Future plans
 
 - Screen help on laptop (highlighting where to click)
 - Android app with a floating assistant that stays on top of other apps
-- Full English (and more Indian languages) for all steps
+- More Indian languages (Tamil, Bengali, Marathi, ...)
