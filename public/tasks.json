@@ -312,7 +312,7 @@
       "icon": "👥",
       "isMoney": false,
       "keywords": ["meet", "google meet", "gmeet", "g meet", "gogle meet", "meet class", "meet link", "meet wali class", "मीट", "गूगल मीट"],
-      "generic": ["class", "online class", "join", "meeting", "link", "video", "क्लास", "मीटिंग", "जॉइन", "लिंक", "वीडियो"],
+      "generic": ["class", "online class", "join", "meeting", "link", "क्लास", "मीटिंग", "जॉइन", "लिंक"],
       "steps": {
         "phone": [
           { "normal": "Jo Google Meet link mila hai, us neele link pe dabaiye.", "simple": "WhatsApp ya email mein woh sandesh dhoondhiye jismein meet.google likha neela link hai. Us par ek baar dabaiye.", "short": "Neele link pe dabaiye" },

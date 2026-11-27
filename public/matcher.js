@@ -1,0 +1,268 @@
+// Saathi - matcher.js
+// ===================
+// Turns what the user said into something the app can act on:
+//   - which task they want   (matchRequest)
+//   - a command during steps (detectCommand: ho gaya, phir se, ...)
+//   - haan / nahi, phone / laptop, hint / poore steps
+//
+// It is plain keyword matching - no AI, no network. It understands Roman
+// Hindi, English, Hinglish and Devanagari, plus common mis-hearings.
+//
+// Works in the browser (window.Matcher) and in Node (require) so that
+// `node matcher.test.js` can test it.
+
+(function (root, factory) {
+  if (typeof module === 'object' && module.exports) module.exports = factory();
+  else root.Matcher = factory();
+})(typeof self !== 'undefined' ? self : this, function () {
+  'use strict';
+
+  // ---------------------------------------------------------------
+  //  Normalising text
+  // ---------------------------------------------------------------
+
+  // Lowercase, remove punctuation, collapse spaces, and smooth over small
+  // Devanagari differences (nukta: ज़ = ज, chandrabindu: हाँ = हां).
+  function normalize(text) {
+    return String(text || '')
+      .toLowerCase()
+      .normalize('NFC')                 // splits ज़ into ज + ़ (nukta)
+      .replace(/़/g, '')           // drop nukta
+      .replace(/ँ/g, 'ं')     // chandrabindu -> anusvara
+      .replace(/[।॥]/g, ' ')  // । and ॥
+      .replace(/[^\p{L}\p{N}\p{M}\s]/gu, ' ')
+      .replace(/\s+/g, ' ')
+      .trim();
+  }
+
+  // Roman spellings of Hindi vary a lot ("awaaz"/"awaz", "zoom"/"joom",
+  // "phir"/"fir"). Fold both the keyword and the transcript the same way so
+  // these count as equal. Only affects Latin letters.
+  function fold(text) {
+    return normalize(text)
+      .replace(/ph/g, 'f')
+      .replace(/sh/g, 's')
+      .replace(/w/g, 'v')
+      .replace(/z/g, 'j')
+      .replace(/aa+/g, 'a')
+      .replace(/ee+/g, 'i')
+      .replace(/ii+/g, 'i')
+      .replace(/oo+/g, 'u')
+      .replace(/uu+/g, 'u');
+  }
+
+  // Does `text` contain `phrase` as whole word(s)? Both already folded.
+  function has(text, phrase) {
+    return phrase.length > 0 && (' ' + text + ' ').includes(' ' + phrase + ' ');
+  }
+
+  // Accepts a string, an array of strings, or speech alternatives
+  // [{ transcript }]. Returns an array of folded, non-empty strings.
+  function toTexts(input) {
+    const list = Array.isArray(input) ? input : [input];
+    return list
+      .map((x) => (x && typeof x === 'object' ? x.transcript : x))
+      .map(fold)
+      .filter((t) => t.length > 0);
+  }
+
+  function hasAny(texts, phrases) {
+    return texts.some((t) => phrases.some((p) => has(t, p)));
+  }
+
+  // ---------------------------------------------------------------
+  //  Task data (set once with init)
+  // ---------------------------------------------------------------
+
+  let tasks = [];        // [{ id, terms: [{ phrase, weight }] }]
+  let categories = [];   // [{ id, phrases: [...] }]
+
+  // Specific keywords count 2, generic words count 1.
+  function init(data) {
+    tasks = data.tasks.map((t) => {
+      const generic = new Set((t.generic || []).map(fold));
+      const terms = [];
+      const seen = new Set();
+      (t.keywords || []).concat(t.generic || []).forEach((k) => {
+        const phrase = fold(k);
+        if (!phrase || seen.has(phrase)) return;
+        seen.add(phrase);
+        terms.push({ phrase, weight: generic.has(phrase) ? 1 : 2 });
+      });
+      return { id: t.id, terms };
+    });
+    categories = data.categories.map((c) => ({
+      id: c.id,
+      phrases: (c.keywords || []).concat([c.name]).map(fold).filter(Boolean),
+    }));
+  }
+
+  // Score every task. Uses the best score across all alternatives
+  // (the browser gives up to 3 guesses of what was said).
+  function scoreTasks(input, onlyIds) {
+    const texts = toTexts(input);
+    const pool = onlyIds ? tasks.filter((t) => onlyIds.includes(t.id)) : tasks;
+    return pool.map((t) => {
+      let best = 0;
+      let specific = false;
+      texts.forEach((text) => {
+        let score = 0;
+        t.terms.forEach((term) => {
+          if (has(text, term.phrase)) {
+            score += term.weight;
+            if (term.weight === 2) specific = true;
+          }
+        });
+        best = Math.max(best, score);
+      });
+      return { id: t.id, score: best, specific };
+    }).sort((a, b) => b.score - a.score);   // stable: ties keep tasks.json order
+  }
+
+  function matchCategory(texts) {
+    // Longest phrase wins ("paise wala kaam" before "paise")
+    let found = null;
+    let longest = 0;
+    categories.forEach((c) => {
+      c.phrases.forEach((p) => {
+        if (p.length > longest && texts.some((t) => has(t, p))) {
+          found = c.id;
+          longest = p.length;
+        }
+      });
+    });
+    return found;
+  }
+
+  // Main entry: what does the user want to do?
+  // Returns one of:
+  //   { type: 'task', taskId }
+  //   { type: 'ambiguous', taskIds: [2-3 ids] }
+  //   { type: 'category', categoryId }
+  //   { type: 'none' }
+  function matchRequest(input) {
+    const texts = toTexts(input);
+    if (!texts.length) return { type: 'none' };
+
+    const scores = scoreTasks(texts);
+    const top = scores[0];
+    const anySpecific = scores.some((s) => s.specific);
+
+    // A category name with no specific task word -> open that category.
+    const cat = matchCategory(texts);
+    if (cat && !anySpecific) return { type: 'category', categoryId: cat };
+
+    if (!top || top.score === 0) return { type: 'none' };
+
+    const tied = scores.filter((s) => s.score === top.score);
+    if (tied.length === 1) return { type: 'task', taskId: top.id };
+    return { type: 'ambiguous', taskIds: tied.slice(0, 3).map((s) => s.id) };
+  }
+
+  // On a choice screen: which of these options did they pick?
+  // Understands names ("zoom") and order ("pehla", "doosra", "teesra").
+  const ORDINALS = [
+    // (Plain "ek"/"do" are left out: they appear in normal Hindi sentences.)
+    ['pehla', 'pehle', 'pahla', 'pahle', 'pehli', 'first', '1', 'पहला', 'पहले', 'पहली'],
+    ['dusra', 'doosra', 'dusre', 'doosre', 'dusri', 'second', '2', 'दूसरा', 'दूसरे', 'दूसरी'],
+    ['tisra', 'teesra', 'tisre', 'teesre', 'tisri', 'third', '3', 'तीसरा', 'तीसरे', 'तीसरी'],
+  ].map((list) => list.map(fold));
+
+  function matchAmong(input, ids) {
+    const texts = toTexts(input);
+    if (!texts.length || !ids || !ids.length) return null;
+
+    const scores = scoreTasks(texts, ids);
+    if (scores[0] && scores[0].score > 0 && (!scores[1] || scores[0].score > scores[1].score)) {
+      return scores[0].id;
+    }
+    for (let i = 0; i < Math.min(ids.length, ORDINALS.length); i++) {
+      if (hasAny(texts, ORDINALS[i])) return ids[i];
+    }
+    return null;
+  }
+
+  // ---------------------------------------------------------------
+  //  Commands and short answers
+  // ---------------------------------------------------------------
+
+  const f = (list) => list.map(fold);
+
+  // Checked in this order. "samajh nahi aaya" must be tested before "haan"/"nahi" style words.
+  const COMMANDS = [
+    ['simple', f(['samajh nahi aaya', 'samajh nahi aya', 'samajh nahi', 'samjh nahi', 'samjha nahi', 'nahi samjha', 'nahi samjhi',
+      'nahi samajh', 'samjhao', 'samjhaiye', 'samjha do', 'aasaan karo', 'didn\'t understand', 'didnt understand', 'did not understand',
+      'not understood', 'don\'t understand', 'dont understand', 'explain', 'समझ नहीं आया', 'समझ नही आया', 'समझ नहीं', 'समझ नही', 'नहीं समझा',
+      'नहीं समझी', 'समझाओ', 'समझाइए', 'समझाइये'])],
+    ['repeat', f(['phir se', 'phirse', 'fir se', 'firse', 'phir se bolo', 'dobara', 'dubara', 'repeat', 'again', 'once more', 'one more time',
+      'फिर से', 'फिरसे', 'दोबारा', 'रिपीट'])],
+    ['back', f(['peeche', 'piche', 'pichhe', 'peechhe', 'pichla', 'pichhla', 'back', 'go back', 'previous', 'पीछे', 'पिछला', 'बैक'])],
+    ['stop', f(['ruko', 'ruk jao', 'rukiye', 'ruk', 'thehro', 'stop', 'wait', 'pause', 'ek minute', 'ek minat', 'रुको', 'रुकिए', 'रुकिये',
+      'रुक जाओ', 'ठहरो', 'स्टॉप', 'एक मिनट'])],
+    ['done', f(['ho gaya', 'ho gya', 'hogaya', 'ho gai', 'ho gayi', 'ho gaye', 'kar liya', 'kar diya', 'done', 'haan', 'han', 'ha', 'ji haan',
+      'ok', 'okay', 'theek hai', 'thik hai', 'next', 'agla', 'aage', 'हो गया', 'हो गई', 'हो गयी', 'कर लिया', 'कर दिया', 'हाँ', 'हां', 'हा',
+      'ठीक है', 'ओके', 'अगला', 'आगे', 'डन'])],
+  ];
+
+  // Returns 'simple' | 'repeat' | 'back' | 'stop' | 'done' | null
+  function detectCommand(input) {
+    const texts = toTexts(input);
+    for (const [name, phrases] of COMMANDS) {
+      if (hasAny(texts, phrases)) return name;
+    }
+    return null;
+  }
+
+  // Plain "na" is left out on purpose: "sahi hai na" means yes.
+  const NO = f(['nahi', 'nahin', 'nai', 'no', 'nope', 'galat', 'ji nahi', 'नहीं', 'नही', 'नो', 'गलत']);
+  const YES = f(['haan', 'han', 'ha', 'haa', 'ji', 'ji haan', 'sahi', 'sahi hai', 'yes', 'yeah', 'yep', 'ok', 'okay', 'theek', 'thik',
+    'bilkul', 'zaroor', 'हाँ', 'हां', 'हा', 'जी', 'जी हाँ', 'सही', 'ठीक', 'बिल्कुल', 'यस', 'ओके', 'जरूर']);
+
+  // Returns 'yes' | 'no' | null. "Nahi" wins if both appear ("ji nahi").
+  function detectYesNo(input) {
+    const texts = toTexts(input);
+    if (hasAny(texts, NO)) return 'no';
+    if (hasAny(texts, YES)) return 'yes';
+    return null;
+  }
+
+  const PHONE = f(['phone', 'fon', 'mobile', 'mobail', 'smartphone', 'फोन', 'फ़ोन', 'मोबाइल', 'मोबाईल']);
+  const LAPTOP = f(['laptop', 'leptop', 'labtop', 'computer', 'computar', 'kampyutar', 'pc', 'desktop', 'लैपटॉप', 'लैपटाप', 'लेपटॉप',
+    'कंप्यूटर', 'कम्प्यूटर']);
+
+  // Returns 'phone' | 'laptop' | null
+  function detectDevice(input) {
+    const texts = toTexts(input);
+    const p = hasAny(texts, PHONE);
+    const l = hasAny(texts, LAPTOP);
+    if (p && !l) return 'phone';
+    if (l && !p) return 'laptop';
+    return null;
+  }
+
+  const SHORT = f(['chhota', 'chota', 'chhota hint', 'hint', 'short', 'thoda', 'छोटा', 'हिंट', 'थोड़ा']);
+  const FULL = f(['poore', 'pure', 'poora', 'pura', 'poore steps', 'full', 'saare', 'sare', 'sab', 'all', 'पूरे', 'पूरा', 'सारे', 'सब']);
+
+  // Returns 'short' | 'full' | null
+  function detectMode(input) {
+    const texts = toTexts(input);
+    const s = hasAny(texts, SHORT);
+    const full = hasAny(texts, FULL);
+    if (s && !full) return 'short';
+    if (full && !s) return 'full';
+    return null;
+  }
+
+  return {
+    init,
+    normalize,
+    fold,
+    scoreTasks,
+    matchRequest,
+    matchAmong,
+    detectCommand,
+    detectYesNo,
+    detectDevice,
+    detectMode,
+  };
+});
