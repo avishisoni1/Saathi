@@ -529,16 +529,122 @@
   //  Learned tasks & settings (stored on this device only - step 7)
   // =====================================================================
 
-  function isLearned() { return false; }
-  function markLearned() {}
+  // Nothing leaves the device. No OTP, PIN, password or bank detail is
+  // ever asked for or stored - only what is below.
+  const KEY_LEARNED = 'saathi.learned';     // { taskId: { count, lastDate, device } }
+  const KEY_SETTINGS = 'saathi.settings';   // { lang, speed, familyNumber }
 
+  // localStorage can be blocked (private mode etc.) - never let that break the app.
+  function load(key, fallback) {
+    try {
+      const raw = localStorage.getItem(key);
+      return raw ? JSON.parse(raw) : fallback;
+    } catch (e) {
+      return fallback;
+    }
+  }
+  function save(key, value) {
+    try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) { /* not saved, app still works */ }
+  }
+
+  let settings = Object.assign({ lang: 'hi', speed: 'slow', familyNumber: '' }, load(KEY_SETTINGS, {}));
+
+  function applySettings() {
+    document.documentElement.lang = settings.lang === 'en' ? 'en' : 'hi';
+    if (!hasVoice()) return;
+    Voice.setLang(settings.lang);
+    Voice.setRate(settings.speed === 'normal' ? 1 : 0.85);
+  }
+
+  function getLearned() {
+    return load(KEY_LEARNED, {}) || {};
+  }
+
+  function isLearned(taskId) {
+    return !!getLearned()[taskId];
+  }
+
+  function markLearned(task, device) {
+    const all = getLearned();
+    const before = all[task.id] || { count: 0 };
+    all[task.id] = { count: before.count + 1, lastDate: new Date().toISOString(), device };
+    save(KEY_LEARNED, all);
+  }
+
+  function formatDate(iso) {
+    try {
+      return new Date(iso).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
+    } catch (e) {
+      return '';
+    }
+  }
+
+  // "Maine seekha": every task done, how many times, and when last.
   function showLearned() {
     showScreen('learned');
-    $('learned-list').innerHTML = '<p class="note">Abhi tak koi kaam poora nahi hua. Shuru karte hain!</p>';
+    const list = $('learned-list');
+    list.innerHTML = '';
+    const learned = getLearned();
+    const done = DATA.tasks.filter((t) => learned[t.id]);
+    if (!done.length) {
+      list.innerHTML = '<p class="note">Abhi tak koi kaam poora nahi hua. Koi baat nahi, shuru karte hain!</p>';
+      return;
+    }
+    done.forEach((t) => {
+      const info = learned[t.id];
+      const row = document.createElement('div');
+      row.className = 'learned-item';
+      row.innerHTML = '<span class="ic" aria-hidden="true"></span><div><strong></strong><div class="meta"></div></div>';
+      row.querySelector('.ic').textContent = t.icon;
+      row.querySelector('strong').textContent = t.label;
+      row.querySelector('.meta').textContent = `${info.count} baar khud kiya · aakhri baar ${formatDate(info.lastDate)}`;
+      list.appendChild(row);
+    });
+    say(`Shabaash! Aapne ${done.length} kaam khud seekhe hain.`);
   }
 
   function showSettings() {
     showScreen('settings');
+    document.querySelectorAll('input[name="lang"]').forEach((r) => { r.checked = r.value === settings.lang; });
+    document.querySelectorAll('input[name="speed"]').forEach((r) => { r.checked = r.value === settings.speed; });
+    $('family-number').value = settings.familyNumber ? '+' + settings.familyNumber : '';
+    $('settings-msg').textContent = '';
+  }
+
+  // Keep digits only; a 10-digit Indian number gets 91 in front (wa.me needs the country code).
+  function cleanNumber(input) {
+    let digits = String(input || '').replace(/\D/g, '');
+    if (digits.length === 11 && digits.startsWith('0')) digits = digits.slice(1);
+    if (digits.length === 10) digits = '91' + digits;
+    return digits;
+  }
+
+  function saveSettings() {
+    const lang = (document.querySelector('input[name="lang"]:checked') || {}).value || 'hi';
+    const speed = (document.querySelector('input[name="speed"]:checked') || {}).value || 'slow';
+    const raw = $('family-number').value.trim();
+    const number = cleanNumber(raw);
+
+    if (raw && (number.length < 11 || number.length > 15)) {
+      $('settings-msg').textContent = 'Number poora daaliye, jaise 10 ank ka mobile number.';
+      return;
+    }
+    settings = { lang, speed, familyNumber: number };
+    save(KEY_SETTINGS, settings);
+    applySettings();
+    $('settings-msg').textContent = '✅ Save ho gaya.';
+    say('Save ho gaya.', '');
+  }
+
+  // "Ghar walon ko bulao": open WhatsApp with a ready message to family.
+  function callFamily() {
+    if (!settings.familyNumber) {
+      $('help-note').textContent = LINES.noFamily;
+      return say(LINES.noFamily, '');
+    }
+    const message = `Mujhe ${state.task.label} mein madad chahiye, step ${state.stepIndex + 1} pe atka hoon.`;
+    const url = `https://wa.me/${settings.familyNumber}?text=${encodeURIComponent(message)}`;
+    window.open(url, '_blank', 'noopener');
   }
 
   function goBack() {
@@ -578,6 +684,9 @@
 
     $('more-yes').addEventListener('click', () => goHome(true));
     $('more-no').addEventListener('click', noMore);
+
+    $('family-btn').addEventListener('click', callFamily);
+    $('settings-save').addEventListener('click', saveSettings);
   }
 
   // Laptop shortcuts: Space = mic, Enter = Ho gaya, R = Phir se
@@ -602,6 +711,7 @@
   async function init() {
     wireButtons();
     wireKeys();
+    applySettings();
     if (!hasVoice() || !Voice.canListen) enterTapOnly(false);
 
     try {
