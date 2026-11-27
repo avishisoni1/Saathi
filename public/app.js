@@ -87,7 +87,8 @@
   // Returns a Promise that resolves when speaking is finished.
   function say(text, display) {
     setSay(display === undefined ? text : display);
-    return Promise.resolve();
+    if (!window.Voice || !Voice.canSpeak) return Promise.resolve({ spoken: false });
+    return Voice.speak(text);
   }
 
   // Build a big category tile.
