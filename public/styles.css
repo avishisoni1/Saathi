@@ -1,0 +1,305 @@
+/* Saathi styles
+   Designed for older eyes: big text, big buttons, warm calm colours,
+   high contrast, no red, no small grey text. */
+
+:root {
+  --bg: #fff8ec;          /* warm cream */
+  --card: #ffffff;
+  --text: #14284b;        /* deep blue */
+  --blue: #1f4e8c;
+  --blue-soft: #e3ecf8;
+  --green: #1e7a3c;       /* "Ho gaya" */
+  --green-dark: #155c2c;
+  --yellow: #ffe48a;      /* safety banner */
+  --yellow-edge: #c99a00;
+  --line: #c9d6ea;
+  --radius: 20px;
+  --shadow: 0 3px 0 rgba(20, 40, 75, 0.18);
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Segoe UI", "Noto Sans", "Noto Sans Devanagari", Roboto, Arial, sans-serif;
+  font-size: 24px;
+  line-height: 1.45;
+}
+
+/* ---------- Top bar ---------- */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 16px;
+  background: var(--blue);
+  color: #fff;
+}
+.brand { font-size: 30px; font-weight: 800; letter-spacing: 0.5px; }
+.top-right { display: flex; gap: 8px; }
+.top-btn {
+  min-height: 56px;
+  padding: 6px 14px;
+  border: 2px solid rgba(255, 255, 255, 0.7);
+  border-radius: 14px;
+  background: transparent;
+  color: #fff;
+  font: inherit;
+  font-size: 22px;
+  cursor: pointer;
+}
+.top-btn:hover { background: rgba(255, 255, 255, 0.15); }
+
+/* ---------- Layout ---------- */
+.wrap {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 16px 16px 48px;
+}
+.screen { display: flex; flex-direction: column; gap: 16px; }
+.screen[hidden] { display: none; }
+
+.say {
+  margin: 8px 0 16px;
+  padding: 18px 20px;
+  background: var(--card);
+  border: 2px solid var(--line);
+  border-radius: var(--radius);
+  font-size: 28px;
+  font-weight: 600;
+  min-height: 1em;
+}
+.say:empty { display: none; }
+
+.title { margin: 0; font-size: 34px; }
+.sub { margin: 8px 0 0; font-size: 26px; }
+.big-icon { font-size: 72px; text-align: center; line-height: 1.1; }
+.note { margin: 0; font-size: 24px; }
+.keys { margin: 8px 0 0; font-size: 22px; text-align: center; }
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 72px;
+  padding: 14px 20px;
+  border: 3px solid transparent;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  font: inherit;
+  font-size: 28px;
+  font-weight: 700;
+  text-align: center;
+  cursor: pointer;
+}
+.btn:active { transform: translateY(2px); box-shadow: none; }
+.btn-go { background: var(--green); color: #fff; }
+.btn-go:hover { background: var(--green-dark); }
+.btn-soft { background: var(--blue-soft); color: var(--text); border-color: var(--line); }
+.btn-soft:hover { border-color: var(--blue); }
+.btn-plain { background: var(--card); color: var(--blue); border-color: var(--line); box-shadow: none; }
+.btn-family { background: #25d366; color: #0b2e1a; }
+.btn-tall { min-height: 96px; font-size: 32px; }
+
+.row { display: flex; gap: 12px; }
+.row > .btn { flex: 1; }
+
+/* Category tiles (2 per row) */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: 132px;
+  padding: 12px;
+  background: var(--card);
+  color: var(--text);
+  border: 3px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  font: inherit;
+  font-size: 24px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.tile:hover { border-color: var(--blue); }
+.tile .ic { font-size: 48px; line-height: 1.1; }
+
+/* Task list buttons */
+.list { display: flex; flex-direction: column; gap: 12px; }
+.task-btn {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  min-height: 80px;
+  padding: 12px 18px;
+  background: var(--card);
+  color: var(--text);
+  border: 3px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  font: inherit;
+  font-size: 26px;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+}
+.task-btn:hover { border-color: var(--blue); }
+.task-btn .ic { font-size: 40px; }
+
+button:focus-visible,
+input:focus-visible {
+  outline: 4px solid #f0a500;
+  outline-offset: 3px;
+}
+
+/* ---------- Mic ---------- */
+.mic-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  text-align: center;
+}
+.mic {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  border: 6px solid #fff;
+  background: var(--blue);
+  box-shadow: 0 0 0 4px var(--blue), var(--shadow);
+  cursor: pointer;
+}
+.mic-icon { font-size: 68px; line-height: 1; }
+.mic[data-state="listening"] {
+  background: var(--green);
+  box-shadow: 0 0 0 4px var(--green);
+  animation: pulse 1.4s ease-in-out infinite;
+}
+.mic[data-state="thinking"] { background: #6b5bb3; box-shadow: 0 0 0 4px #6b5bb3; }
+.mic[hidden] { display: none; }
+/* Smaller mic on the step screen so "Ho gaya" stays on screen */
+#screen-step .mic { width: 110px; height: 110px; }
+#screen-step .mic-icon { font-size: 50px; }
+.mic-status { margin: 0; font-size: 26px; font-weight: 700; }
+.heard {
+  margin: 0;
+  padding: 10px 16px;
+  background: var(--blue-soft);
+  border-radius: 14px;
+  font-size: 24px;
+}
+.taponly {
+  margin: 0;
+  padding: 16px;
+  background: var(--card);
+  border: 2px solid var(--line);
+  border-radius: var(--radius);
+  font-size: 24px;
+}
+
+@keyframes pulse {
+  0%   { box-shadow: 0 0 0 4px var(--green), 0 0 0 0 rgba(30, 122, 60, 0.45); }
+  70%  { box-shadow: 0 0 0 4px var(--green), 0 0 0 26px rgba(30, 122, 60, 0); }
+  100% { box-shadow: 0 0 0 4px var(--green), 0 0 0 0 rgba(30, 122, 60, 0); }
+}
+
+/* ---------- Step screen ---------- */
+.progress { margin: 0; font-size: 26px; font-weight: 800; color: var(--blue); }
+.instruction {
+  margin: 0;
+  padding: 22px;
+  background: var(--card);
+  border: 3px solid var(--blue);
+  border-radius: var(--radius);
+  font-size: 34px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+.banner {
+  padding: 16px 18px;
+  background: var(--yellow);
+  border: 3px solid var(--yellow-edge);
+  border-radius: var(--radius);
+  font-size: 24px;
+  font-weight: 700;
+}
+.banner.strong { font-size: 26px; }
+.help-box {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px;
+  background: var(--card);
+  border: 2px dashed var(--green);
+  border-radius: var(--radius);
+}
+
+/* ---------- Learned list ---------- */
+.learned-item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 18px;
+  background: var(--card);
+  border: 2px solid var(--line);
+  border-radius: var(--radius);
+}
+.learned-item .ic { font-size: 40px; }
+.learned-item .meta { font-size: 22px; }
+
+/* ---------- Settings ---------- */
+.field {
+  margin: 0;
+  padding: 16px;
+  background: var(--card);
+  border: 2px solid var(--line);
+  border-radius: var(--radius);
+}
+.field legend, .legend { display: block; font-weight: 800; font-size: 24px; margin-bottom: 8px; }
+.choice { display: flex; align-items: center; gap: 12px; min-height: 56px; font-size: 26px; cursor: pointer; }
+.choice input { width: 30px; height: 30px; }
+input[type="tel"] {
+  width: 100%;
+  min-height: 64px;
+  padding: 10px 14px;
+  border: 3px solid var(--line);
+  border-radius: 14px;
+  font: inherit;
+  font-size: 28px;
+  color: var(--text);
+  background: #fff;
+  margin-bottom: 8px;
+}
+
+/* ---------- Small phones ---------- */
+@media (max-width: 420px) {
+  .top-btn span { display: none; }   /* icons only on very small screens */
+  .row { flex-direction: column; }
+  .grid { gap: 10px; }
+  .tile { min-height: 118px; font-size: 22px; }
+}
+
+/* Respect users who prefer less motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .btn:active { transform: none; }
+}

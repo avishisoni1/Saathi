@@ -1,0 +1,38 @@
+{
+  "note": "Sample content — verify steps against current app versions",
+  "categories": [
+    { "id": "baatcheet", "name": "Baat-cheet", "icon": "👨‍👩‍👧", "keywords": [], "taskIds": [] },
+    { "id": "paise", "name": "Paise", "icon": "💰", "keywords": [], "taskIds": [] },
+    { "id": "sehat", "name": "Sehat", "icon": "🩺", "keywords": [], "taskIds": [] },
+    { "id": "sarkari", "name": "Sarkari kaam", "icon": "🏛️", "keywords": [], "taskIds": [] },
+    { "id": "safar", "name": "Safar", "icon": "🚆", "keywords": [], "taskIds": [] },
+    { "id": "seekhna", "name": "Seekhna", "icon": "📚", "keywords": [], "taskIds": ["zoom"] },
+    { "id": "phone", "name": "Phone ki madad", "icon": "📱", "keywords": [], "taskIds": ["bigger_text"] },
+    { "id": "suraksha", "name": "Suraksha", "icon": "🛡️", "keywords": [], "taskIds": [] }
+  ],
+  "tasks": [
+    {
+      "id": "zoom", "category": "seekhna", "name": "Zoom class join karna", "label": "Zoom class", "icon": "🎥",
+      "isMoney": false, "keywords": [], "generic": [],
+      "steps": {
+        "phone": [
+          { "normal": "Placeholder step 1 (phone).", "simple": "Placeholder simple 1.", "short": "Step 1" },
+          { "normal": "Placeholder step 2 (phone).", "simple": "Placeholder simple 2.", "short": "Step 2" }
+        ],
+        "laptop": [
+          { "normal": "Placeholder step 1 (laptop).", "simple": "Placeholder simple 1.", "short": "Step 1" }
+        ]
+      }
+    },
+    {
+      "id": "bigger_text", "category": "phone", "name": "Phone pe akshar bade karna", "label": "Akshar bade karna", "icon": "🔠",
+      "isMoney": false, "keywords": [], "generic": [],
+      "steps": {
+        "phone": [
+          { "normal": "Placeholder step 1.", "simple": "Placeholder simple 1.", "short": "Step 1" },
+          { "normal": "Placeholder step 2.", "simple": "Placeholder simple 2.", "short": "Step 2" }
+        ]
+      }
+    }
+  ]
+}

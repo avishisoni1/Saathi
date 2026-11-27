@@ -21,8 +21,9 @@ app.get('/api/health', (req, res) => {
 // Serve the frontend (index.html, app.js, tasks.json, ...).
 app.use(express.static(path.join(__dirname, 'public')));
 
-// Anything else falls back to the home screen (single page app).
-app.use((req, res) => {
+// Page-like paths without a file extension (e.g. /home) fall back to the
+// home screen. Missing files such as /x.js still get a normal 404.
+app.get(/^[^.]*$/, (req, res) => {
   res.sendFile(path.join(__dirname, 'public', 'index.html'));
 });
 
