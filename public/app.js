@@ -1075,12 +1075,14 @@
       case 'mode': {
         const mode = Matcher.detectMode(texts);
         if (mode) return setMode(mode);
+        if (Matcher.detectCommand(texts) === 'quit') return quitTask();
         return say(t.modeAgain);
       }
 
       case 'device': {
         const device = Matcher.detectDevice(texts);
         if (device) return beginSteps(device);
+        if (Matcher.detectCommand(texts) === 'quit') return quitTask();
         return say(t.deviceAgain);
       }
 
@@ -1091,6 +1093,7 @@
         if (cmd === 'simple') return simplerStep();
         if (cmd === 'stop') return pauseStep();
         if (cmd === 'back') return prevStep();
+        if (cmd === 'quit') return quitTask();
         return say(t.unknownCmd);
       }
 
@@ -1445,6 +1448,13 @@
   //  Wiring
   // =====================================================================
 
+  // Stop the task. During the steps Saathi asks once ("Kya aap yeh kaam
+  // chhodna chahte hain?"); before the steps it just goes Home. The place is
+  // kept, so Home offers "Wahin se shuru karein?" next time.
+  function quitTask() {
+    return guardLeave(() => goHome(false, T().leftTask))();
+  }
+
   // Leaving a task midway: "Kya aap yeh kaam chhodna chahte hain?"
   let pendingLeave = null;
   let expectBeforeLeave = null;
@@ -1485,6 +1495,9 @@
     document.addEventListener('click', (e) => { if (!e.target.closest('.menu-wrap')) closeMenu(); });
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeMenu(); });
     $('btn-logo').addEventListener('click', guardLeave(() => goHome()));
+    // "Kaam band karein" on the step screen, "Rehne dijiye" before the steps
+    $('step-quit').addEventListener('click', quitTask);
+    document.querySelectorAll('[data-cancel]').forEach((b) => b.addEventListener('click', quitTask));
     $('btn-home').addEventListener('click', guardLeave(() => goHome()));
     $('btn-learned').addEventListener('click', guardLeave(showLearned));
     $('btn-settings').addEventListener('click', guardLeave(showSettings));

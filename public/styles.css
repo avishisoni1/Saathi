@@ -910,3 +910,19 @@ input::placeholder { color: var(--ink-2); opacity: 1; }
 .wish-text { font-size: 20px; color: var(--ink); overflow-wrap: anywhere; }
 .wish-date { font-size: 20px; color: var(--ink-2); }
 .menu button.wish-clear { justify-content: center; border: 2px solid var(--line); }
+
+/* ===== A clear way out of a task ===== */
+.step-quit { width: auto; flex: 0 0 auto; margin-left: auto; min-height: 56px; }
+.cancel-row { margin-top: 16px; }
+.cancel-task { min-height: 56px; }
+@media (max-width: 600px) {
+  /* Phone: "Step 1 / 4" and "Kaam band karein" share one line; "Bas 3 step aur" goes under them */
+  .step-meta-row { align-items: center; flex-wrap: wrap; }
+  .step-meta-row .step-quit { order: 2; width: auto; flex: 0 0 auto; margin-left: auto; min-height: 48px; padding: 4px 12px; font-size: 20px; }
+  .step-meta-row .steps-left { order: 3; flex-basis: 100%; }
+}
+.step-quit .quit-short { display: none; }
+@media (max-width: 600px) {
+  .step-quit .quit-long { display: none; }
+  .step-quit .quit-short { display: inline; }
+}

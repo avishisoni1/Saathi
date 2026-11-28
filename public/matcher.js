@@ -233,6 +233,10 @@
 
   // Checked in this order. "samajh nahi aaya" must be tested before "haan"/"nahi" style words.
   const COMMANDS = [
+    // Checked first: "kaam band karo" must not be read as anything else.
+    ['quit', f(['cancel', 'cancel karo', 'kaam band', 'kaam band karo', 'band karo', 'band kar do', 'chhod do', 'chhodo', 'kaam chhodo',
+      'chhodna hai', 'nahi seekhna', 'nahi karna', 'rehne do', 'rehne dijiye', 'quit', 'exit', 'stop the task', 'leave this',
+      'रद्द', 'कैंसल', 'छोड़ दो', 'छोड़ो', 'काम छोड़ो', 'काम बंद', 'बंद करो', 'बंद कर दो', 'रहने दो', 'रहने दीजिए', 'नहीं करना', 'नहीं सीखना'])],
     ['simple', f(['samajh nahi aaya', 'samajh nahi aya', 'samajh nahi', 'samjh nahi', 'samjha nahi', 'nahi samjha', 'nahi samjhi',
       'nahi samajh', 'samjhao', 'samjhaiye', 'samjha do', 'aasaan karo', 'didn\'t understand', 'didnt understand', 'did not understand',
       'not understood', 'don\'t understand', 'dont understand', 'explain', 'समझ नहीं आया', 'समझ नही आया', 'समझ नहीं', 'समझ नही', 'नहीं समझा',
@@ -247,7 +251,7 @@
       'ठीक है', 'ओके', 'अगला', 'आगे', 'डन'])],
   ];
 
-  // Returns 'simple' | 'repeat' | 'back' | 'stop' | 'done' | null
+  // Returns 'quit' | 'simple' | 'repeat' | 'back' | 'stop' | 'done' | null
   function detectCommand(input) {
     const texts = toTexts(input);
     for (const [name, phrases] of COMMANDS) {

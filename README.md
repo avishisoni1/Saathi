@@ -87,6 +87,7 @@ In **Suraksha**, describe a call or message by voice or typing. Saathi looks for
 | samajh nahi aaya / didn't understand / समझ नहीं आया | Explain it more simply | **Samajh nahi aaya** |
 | ruko / stop / wait / रुको | Pause until you tap the mic | — |
 | peeche / back / पीछे | Previous step | **Peeche** |
+| kaam band karo / rehne do / cancel / छोड़ दो | Stop the task (asks once; Home then offers to continue later) | **Kaam band karein** |
 
 Space = mic on a laptop. After the 3rd *"samajh nahi aaya"* on the same step, a **Ghar walon ko bulao** button opens WhatsApp with a ready message to the family number saved in Settings.
 

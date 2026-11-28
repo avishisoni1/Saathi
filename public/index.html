@@ -181,6 +181,7 @@
         <button class="btn btn-done" id="checklist-done" type="button"><svg class="icon" aria-hidden="true"><use href="icons/sprite.svg#check"></use></svg> <span data-t="checklistDone"></span></button>
         <button class="btn btn-soft" id="checklist-full" type="button"><svg class="icon" aria-hidden="true"><use href="icons/sprite.svg#list-ordered"></use></svg> <span data-t="modeFull"></span></button>
       </div>
+      <div class="center cancel-row"><button class="quiet cancel-task" type="button" data-cancel><svg class="icon" aria-hidden="true"><use href="icons/sprite.svg#x"></use></svg> <span data-t="cancelTask"></span></button></div>
       <div class="mic-slot mic-compact"></div>
     </section>
 
@@ -233,6 +234,7 @@
           <svg class="icon" aria-hidden="true"><use href="icons/sprite.svg#list-ordered"></use></svg> <span data-t="modeFull"></span>
         </button>
       </div>
+      <div class="center cancel-row"><button class="quiet cancel-task" type="button" data-cancel><svg class="icon" aria-hidden="true"><use href="icons/sprite.svg#x"></use></svg> <span data-t="cancelTask"></span></button></div>
       <div class="mic-slot mic-compact"></div>
     </section>
 
@@ -248,6 +250,7 @@
           <svg class="icon icon-xl" aria-hidden="true"><use href="icons/sprite.svg#laptop"></use></svg><span data-t="laptop"></span>
         </button>
       </div>
+      <div class="center cancel-row"><button class="quiet cancel-task" type="button" data-cancel><svg class="icon" aria-hidden="true"><use href="icons/sprite.svg#x"></use></svg> <span data-t="cancelTask"></span></button></div>
       <div class="mic-slot mic-compact"></div>
     </section>
 
@@ -264,6 +267,8 @@
       <div class="step-meta-row">
         <p class="step-progress" id="step-progress"></p>
         <p class="steps-left" id="steps-left"></p>
+        <!-- Always visible way out of the task (asks once before leaving) -->
+        <button class="quiet step-quit" id="step-quit" type="button"><svg class="icon" aria-hidden="true"><use href="icons/sprite.svg#x"></use></svg> <span class="quit-long" data-t="quitTask"></span><span class="quit-short" data-t="quitShort"></span></button>
       </div>
       <div class="progress" aria-hidden="true"><div class="progress-bar" id="progress-bar"></div></div>
 

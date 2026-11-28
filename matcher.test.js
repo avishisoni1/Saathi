@@ -197,6 +197,12 @@ const commands = [
   ['wait', 'stop'],
   ['peeche jao', 'back'],
   ['पीछे', 'back'],
+  ['kaam band karo', 'quit'],
+  ['rehne do', 'quit'],
+  ['cancel', 'quit'],
+  ['छोड़ दो', 'quit'],
+  ['मुझे यह नहीं सीखना', 'quit'],
+  ['mic band kar diya', 'done'],
   ['aaj khana kya banaun', null],
 ];
 
