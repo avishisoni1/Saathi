@@ -269,6 +269,7 @@
     }
     lastMicState = micState;
     $('mic-label').textContent = micState === 'listening' ? t.micListening : t.micShort;
+    $('mic-word').textContent = micState === 'listening' ? t.micListening : t.micShort;
     $('mic').dataset.state = micState;
     $('mic-panel').dataset.state = micState;
     document.body.classList.toggle('is-listening', micState === 'listening');

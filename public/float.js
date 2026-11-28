@@ -65,18 +65,18 @@
     body { margin: 0; font-family: ${FONT}; background: ${COLORS.bg}; color: ${COLORS.ink};
            display: flex; flex-direction: column; padding: 10px 12px; gap: 6px; }
     .head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-    .progress { font-size: 17px; font-weight: 800; color: ${COLORS.primary}; }
-    .expand { min-height: 34px; min-width: 34px; padding: 0 10px; font-size: 15px; }
-    .text { margin: 0; font-size: 21px; font-weight: 700; line-height: 1.3; flex: 1; }
+    .progress { font-size: 20px; font-weight: 800; color: ${COLORS.primary}; }
+    .expand { min-height: 56px; min-width: 56px; padding: 0 12px; font-size: 20px; }
+    .text { margin: 0; font-size: 22px; font-weight: 700; line-height: 1.3; flex: 1; }
     .text.clamp { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-    .text.full { overflow-y: auto; font-size: 19px; }
-    .lock { font-size: 15px; font-weight: 700; color: ${COLORS.ink}; background: ${COLORS.warn};
+    .text.full { overflow-y: auto; font-size: 20px; }
+    .lock { font-size: 20px; font-weight: 700; color: ${COLORS.ink}; background: ${COLORS.warn};
             border-radius: 8px; padding: 3px 8px; }
-    .row { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 6px; }
-    button { font: inherit; font-size: 16px; font-weight: 700; min-height: 46px; padding: 2px 6px; border-radius: 12px;
+    .row { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 16px; }
+    button { font: inherit; font-size: 20px; font-weight: 700; min-height: 56px; padding: 2px 6px; border-radius: 12px;
              border: 2px solid ${COLORS.line}; background: #fff; color: ${COLORS.ink}; cursor: pointer; line-height: 1.15; }
     button:focus-visible { outline: 3px solid #e0a63a; outline-offset: 2px; }
-    .go { background: ${COLORS.go}; border-color: ${COLORS.go}; color: ${COLORS.ink}; font-size: 18px; }
+    .go { background: ${COLORS.go}; border-color: ${COLORS.go}; color: ${COLORS.ink}; font-size: 20px; }
     [hidden] { display: none !important; }
   `;
 

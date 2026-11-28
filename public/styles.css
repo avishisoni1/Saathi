@@ -837,3 +837,29 @@ input::placeholder { color: var(--ink-2); opacity: 1; }
   .phone-bar .quiet { justify-content: center; padding: 4px 8px; font-size: 20px; line-height: 1.15; text-align: center; }
   .phone-bar .quiet .icon { width: 24px; height: 24px; }
 }
+
+/* Mic word inside the button (phone bar: a pill "🎤 Boliye") */
+.mic-word { display: none; }
+@media (max-width: 600px) {
+  .phone-bar { padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); }
+  .phone-bar .mic-bar .mic-label { display: none; }
+  .phone-bar .mic-bar .mic {
+    width: auto; min-width: 110px; height: 64px; padding: 0 14px;
+    border-radius: 16px; display: flex; align-items: center; justify-content: center; gap: 6px;
+  }
+  .phone-bar .mic-word { display: inline; font-size: 20px; font-weight: 700; color: var(--ink); white-space: nowrap; }
+  /* Step content: tighter spacing (text sizes unchanged) */
+  #screen-step .say { margin-bottom: 6px; }
+  #screen-step .say-text { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: calc(100vw - 80px); }
+  #screen-step .banner { margin-bottom: 8px; padding: 6px 10px; }
+  .step-meta-row { gap: 0 12px; }
+  .step-meta-row .step-progress { margin: 0; font-size: 22px; }
+  #screen-step .progress { height: 8px; margin: 4px 0 8px; }
+  .instruction { line-height: 1.28; margin-bottom: 6px; }
+}
+@media (max-width: 600px) {
+  #screen-step .banner { gap: 6px; padding: 4px 10px; font-size: 20px; line-height: 1.25; }
+  #screen-step .banner .icon { width: 22px; height: 22px; }
+  #screen-step .say .avatar { width: 32px; height: 32px; }
+  #screen-step .say-text { padding: 4px 10px; }
+}

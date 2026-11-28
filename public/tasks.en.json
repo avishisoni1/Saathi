@@ -24,12 +24,12 @@
           { "normal": "When you finish, tap the red round button.", "simple": "When you are done talking, tap the red round button at the bottom. The call will end.", "short": "Tap the red button" }
         ],
         "laptop": [
-          { "normal": "Open the WhatsApp app on your laptop.", "simple": "Look for the green WhatsApp icon in the bar at the bottom of the screen or in the Start menu, and click it.", "short": "Open WhatsApp" },
+          { "normal": "Open the WhatsApp app on your laptop.", "simple": "Look for the green WhatsApp icon in the bar at the bottom of the screen or in the Start menu, and press it.", "short": "Open WhatsApp" },
           { "normal": "If you see a square QR code, the laptop is not linked to your phone yet. Ask your family to help link it once. If you see your chats, carry on.", "simple": "If a black and white square code appears in the middle, this is a first-time setup. Do it with your family. If you see a list of names, everything is fine.", "short": "Can you see your chats?" },
-          { "normal": "In the list on the left, click the name of the person you want to talk to.", "simple": "On the left side of the screen there is a list of names. Use the mouse to find your son's or daughter's name and click it once.", "short": "Click the name" },
-          { "normal": "Click the video camera icon at the top right.", "simple": "At the top of the chat, on the right side, there is a small camera icon. Click it. The call will start.", "short": "Click the camera icon" },
+          { "normal": "In the list on the left, press the name of the person you want to talk to.", "simple": "On the left side of the screen there is a list of names. Use the mouse to find your son's or daughter's name and press it once.", "short": "Press the name" },
+          { "normal": "Press the video camera icon at the top right.", "simple": "At the top of the chat, on the right side, there is a small camera icon. Press it. The call will start.", "short": "Press the camera icon" },
           { "normal": "When they answer, look at the laptop camera and talk.", "simple": "The small camera is at the top middle of the laptop screen. Look towards it and talk calmly.", "short": "Look at camera, talk" },
-          { "normal": "When you finish, click the red button.", "simple": "When you are done, find the red button on the screen and click it. The call will end.", "short": "Click the red button" }
+          { "normal": "When you finish, press the red button.", "simple": "When you are done, find the red button on the screen and press it. The call will end.", "short": "Press the red button" }
         ]
       }
     },
@@ -59,13 +59,13 @@
           { "normal": "Tap the green send arrow at the bottom right.", "simple": "The photo will show large. In the bottom right corner there is a green round button with an arrow. Tap it and the photo is sent.", "short": "Tap the green arrow" }
         ],
         "laptop": [
-          { "normal": "Open the WhatsApp app on your laptop.", "simple": "Look for the green WhatsApp icon in the bottom bar or the Start menu, and click it.", "short": "Open WhatsApp" },
-          { "normal": "In the list on the left, click the name of the person you want to send the photo to.", "simple": "On the left side of the screen there is a list of names. Click the person's name once.", "short": "Click the name" },
-          { "normal": "Click the plus or pin icon to the left of the typing box.", "simple": "Next to where you type, on the left, there is a plus (+) or paperclip icon. Click it.", "short": "Click plus" },
+          { "normal": "Open the WhatsApp app on your laptop.", "simple": "Look for the green WhatsApp icon in the bottom bar or the Start menu, and press it.", "short": "Open WhatsApp" },
+          { "normal": "In the list on the left, press the name of the person you want to send the photo to.", "simple": "On the left side of the screen there is a list of names. Press the person's name once.", "short": "Press the name" },
+          { "normal": "Press the plus or pin icon to the left of the typing box.", "simple": "Next to where you type, on the left, there is a plus (+) or paperclip icon. Press it.", "short": "Press plus" },
           { "normal": "In the list that opens, choose the photos option.", "simple": "A small list opens. Choose the option like Photos and videos.", "short": "Choose Photos" },
-          { "normal": "Click the photo you want to send.", "simple": "A window opens with the files on your laptop. Find your photo and click it once.", "short": "Click the photo" },
-          { "normal": "Click the Open button at the bottom.", "simple": "At the bottom right of the window there is a button that says Open. Click it.", "short": "Click Open" },
-          { "normal": "Now click the green send arrow.", "simple": "Your photo will show. At the bottom right there is a green round button with an arrow. Click it.", "short": "Click the green arrow" }
+          { "normal": "Press the photo you want to send.", "simple": "A window opens with the files on your laptop. Find your photo and press it once.", "short": "Press the photo" },
+          { "normal": "Press the Open button at the bottom.", "simple": "At the bottom right of the window there is a button that says Open. Press it.", "short": "Press Open" },
+          { "normal": "Now press the green send arrow.", "simple": "Your photo will show. At the bottom right there is a green round button with an arrow. Press it.", "short": "Press the green arrow" }
         ]
       }
     },
@@ -153,16 +153,16 @@
           { "normal": "After the call, the doctor's prescription comes in the app. Open it and have a look.", "simple": "The prescription is inside the app. Open it, or show it to your family to get the medicines.", "short": "See the prescription" }
         ],
         "laptop": [
-          { "normal": "Open Chrome on your laptop.", "simple": "Find the round colourful Chrome icon and click it.", "short": "Open Chrome" },
-          { "normal": "Type esanjeevani.mohfw.gov.in in the long bar at the top and press Enter.", "simple": "At the very top of Chrome there is a long white bar. Click it, slowly type esanjeevani.mohfw.gov.in, then press Enter. Or press the big button below; it opens this website directly.", "short": "Type esanjeevani.mohfw.gov.in, Enter" },
-          { "normal": "Type your mobile number to register.", "simple": "Click the phone number box on the website and type your number carefully.", "short": "Type your number" },
+          { "normal": "Open Chrome on your laptop.", "simple": "Find the round colourful Chrome icon and press it.", "short": "Open Chrome" },
+          { "normal": "Type esanjeevani.mohfw.gov.in in the long bar at the top and press Enter.", "simple": "At the very top of Chrome there is a long white bar. Press it, slowly type esanjeevani.mohfw.gov.in, then press Enter. Or press the big button below; it opens this website directly.", "short": "Type esanjeevani.mohfw.gov.in, Enter" },
+          { "normal": "Type your mobile number to register.", "simple": "Press the phone number box on the website and type your number carefully.", "short": "Type your number" },
           { "normal": "Type the OTP from the SMS yourself, only on this website.", "simple": "An OTP is a short number that comes by SMS. Tell no one; type it only here.", "short": "OTP only here" },
           { "normal": "Fill in your name, age and other details.", "simple": "Fill in calmly whatever is asked. If you don't know something, ask your family.", "short": "Fill your details" },
           { "normal": "Choose the option to talk to a doctor.", "simple": "Find the button like Consultation or meet a doctor, and press it.", "short": "Choose the doctor option" },
-          { "normal": "If it asks for camera and mic permission, press Allow.", "simple": "A small box may ask about camera and mic. Press Allow so the other person can see and hear you.", "short": "Press Allow" },
+          { "normal": "If a box asks about camera and mic, press Allow.", "simple": "A small box may ask about camera and mic. Press Allow so the other person can see and hear you.", "short": "Press Allow" },
           { "normal": "Wait for your turn.", "simple": "The screen will show when your turn will come. Keep the device near you.", "short": "Wait for your turn" },
           { "normal": "When the doctor joins, look at the camera and talk.", "simple": "The camera is at the top middle of the laptop screen. When the doctor appears, look there and talk.", "short": "Talk to the doctor" },
-          { "normal": "After the call, the prescription will be on the website. Download it.", "simple": "Click the button that says prescription. The file will come to your laptop. Show it to your family.", "short": "Download prescription" }
+          { "normal": "After the call, the prescription will be on the website. Download it.", "simple": "Press the button that says prescription. The file will come to your laptop. Show it to your family.", "short": "Download prescription" }
         ]
       }
     },
@@ -185,10 +185,10 @@
         ],
         "laptop": [
           { "normal": "On a laptop, Jeevan Pramaan needs a fingerprint or iris scanning device. If you don't have one, the phone method, your bank or a Common Service Centre is easier.", "simple": "A small device where you place your finger is attached to the laptop. If you don't have one at home, use the phone method or go to your bank.", "short": "Do you have the device?" },
-          { "normal": "Open Chrome on your laptop.", "simple": "Find the round colourful Chrome icon and click it.", "short": "Open Chrome" },
-          { "normal": "Type jeevanpramaan.gov.in in the long bar at the top and press Enter.", "simple": "At the very top of Chrome there is a long white bar. Click it, slowly type jeevanpramaan.gov.in, then press Enter. Or press the big button below; it opens this website directly.", "short": "Type jeevanpramaan.gov.in, Enter" },
-          { "normal": "On the website, find the download link for the laptop app and click it.", "simple": "The website explains how to download it. If it is hard, do this part with your family.", "short": "Click download" },
-          { "normal": "Open the app you downloaded.", "simple": "You will find it in the bottom bar or the Downloads folder. Double-click it.", "short": "Open the app" },
+          { "normal": "Open Chrome on your laptop.", "simple": "Find the round colourful Chrome icon and press it.", "short": "Open Chrome" },
+          { "normal": "Type jeevanpramaan.gov.in in the long bar at the top and press Enter.", "simple": "At the very top of Chrome there is a long white bar. Press it, slowly type jeevanpramaan.gov.in, then press Enter. Or press the big button below; it opens this website directly.", "short": "Type jeevanpramaan.gov.in, Enter" },
+          { "normal": "On the website, find the download link for the laptop app and press it.", "simple": "The website explains how to download it. If it is hard, do this part with your family.", "short": "Press download" },
+          { "normal": "Open the app you downloaded.", "simple": "You will find it in the bottom bar or the Downloads folder. Press it twice quickly.", "short": "Open the app" },
           { "normal": "Fill in your Aadhaar number and mobile number.", "simple": "Look at your Aadhaar card and type the numbers carefully.", "short": "Fill in Aadhaar" },
           { "normal": "Type the OTP from the SMS yourself, only in this app.", "simple": "An OTP is a short number that comes by SMS. Never tell it to any person; type it only in the app.", "short": "OTP only in the app" },
           { "normal": "Fill in your pension details, such as PPO number and bank. These are written on your pension papers.", "simple": "Keep your pension file or bank passbook near you. The PPO number is written there. Fill slowly. If it is hard, ask your family to help.", "short": "Fill pension details" },
@@ -217,8 +217,8 @@
           { "normal": "When the ticket is booked, a PNR number comes by SMS. Keep it safe.", "simple": "The PNR is a 10-digit number. It identifies your ticket. Keep the SMS safe.", "short": "Keep the PNR safe" }
         ],
         "laptop": [
-          { "normal": "Open Chrome on your laptop.", "simple": "Find the round colourful Chrome icon and click it.", "short": "Open Chrome" },
-          { "normal": "Type irctc.co.in in the long bar at the top and press Enter.", "simple": "At the very top of Chrome there is a long white bar. Click it, slowly type irctc.co.in, then press Enter. Or press the big button below; it opens this website directly.", "short": "Type irctc.co.in, Enter" },
+          { "normal": "Open Chrome on your laptop.", "simple": "Find the round colourful Chrome icon and press it.", "short": "Open Chrome" },
+          { "normal": "Type irctc.co.in in the long bar at the top and press Enter.", "simple": "At the very top of Chrome there is a long white bar. Press it, slowly type irctc.co.in, then press Enter. Or press the big button below; it opens this website directly.", "short": "Type irctc.co.in, Enter" },
           { "normal": "Press the Login button.", "simple": "Press the button that says Login. If you have no account, make one first with your family.", "short": "Press Login" },
           { "normal": "Type your IRCTC user name and password.", "simple": "Only you should know these. Don't show anyone while typing the password.", "short": "User name, password" },
           { "normal": "Press the Sign in or Login button below.", "simple": "After typing, press the big button below. If a small code or picture appears, type it too.", "short": "Press Sign in" },
@@ -229,7 +229,7 @@
           { "normal": "Press your train's class where it says seats are Available.", "simple": "Under each train are class names like Sleeper or AC. Where it says Available or shows green, there are seats. Press it.", "short": "Choose the class" },
           { "normal": "Press the button like Book Now.", "simple": "After choosing the class, a button like Book appears below. Press it.", "short": "Press Book" },
           { "normal": "Type the passenger's name and age exactly as on their ID card.", "simple": "Write the full name and the correct age of every passenger. You must carry an ID card.", "short": "Passenger name, age" },
-          { "normal": "Now the payment page will appear. Read aloud the amount, train and date. Only if all is correct, click Pay.", "simple": "Read aloud how many rupees, which train and which day are on the screen. Pay only if everything is right.", "short": "Read, then Pay" },
+          { "normal": "Now the payment page will appear. Read aloud the amount, train and date. Only if all is correct, press Pay.", "simple": "Read aloud how many rupees, which train and which day are on the screen. Pay only if everything is right.", "short": "Read, then Pay" },
           { "normal": "When the ticket is booked, a PNR number will appear. Write it down or download the ticket.", "simple": "The PNR is a 10-digit number. Write it in your diary. The ticket also comes by email and SMS.", "short": "Write down the PNR" }
         ]
       }
@@ -246,17 +246,17 @@
           { "normal": "If it asks for a passcode, type the one written with the link.", "simple": "The passcode is written in the message below the link. Look and type it.", "short": "Type the passcode" },
           { "normal": "Press the Join button.", "simple": "Press the big Join or OK button below.", "short": "Press Join" },
           { "normal": "For sound, choose the audio option that uses the internet.", "simple": "A box may ask how you want to hear. Tap the Wi-Fi or internet option.", "short": "Choose audio" },
-          { "normal": "If it asks for camera and mic permission, press Allow.", "simple": "A small box may ask about camera and mic. Press Allow so the other person can see and hear you.", "short": "Press Allow" },
+          { "normal": "If a box asks about camera and mic, press Allow.", "simple": "A small box may ask about camera and mic. Press Allow so the other person can see and hear you.", "short": "Press Allow" },
           { "normal": "You are now in the class. Use the mic button at the bottom to turn your voice on or off.", "simple": "You will see the teacher. At the bottom left is a mic icon. If it has a line through it, your voice is off. Tap it when you want to speak.", "short": "You're in the class" }
         ],
         "laptop": [
-          { "normal": "Click the blue Zoom link in your email or WhatsApp.", "simple": "Open the message on your laptop that has the blue Zoom link. Click the link once with the mouse.", "short": "Click the link" },
-          { "normal": "If the browser asks whether to open Zoom, click Open. If you don't have the app, there is also a small link to join from the browser.", "simple": "A small box will appear at the top. Click the button like Open Zoom. If Zoom is not installed, look at the bottom of the page for the link to join from your browser.", "short": "Click Open" },
+          { "normal": "Press the blue Zoom link in your email or WhatsApp.", "simple": "Open the message on your laptop that has the blue Zoom link. Press the link once with the mouse.", "short": "Press the link" },
+          { "normal": "If a box at the top asks whether to open Zoom, press Open. If you don't have the app, there is also a small link to join right here in Chrome.", "simple": "A small box will appear at the top. Press the button like Open Zoom. If Zoom is not installed, look at the bottom of the page for the link to join right here in Chrome.", "short": "Press Open" },
           { "normal": "If it asks for your name, type it.", "simple": "A box will ask your name. Type it so the teacher knows you.", "short": "Type your name" },
           { "normal": "If it asks for a passcode, type the one written with the link.", "simple": "The passcode is written in the message below the link. Look and type it.", "short": "Type the passcode" },
           { "normal": "Press the Join button.", "simple": "Press the big Join or OK button below.", "short": "Press Join" },
-          { "normal": "Click the button to join with computer audio, so you can hear.", "simple": "A box will show a big button like computer audio. Click it. Without this you will not hear anything.", "short": "Click computer audio" },
-          { "normal": "You are now in the class. The mic and camera buttons are at the bottom left.", "simple": "In the bottom left corner are the mic and camera icons. Click them to turn your voice and video on or off.", "short": "You're in the class" }
+          { "normal": "Press the button to join with computer audio, so you can hear.", "simple": "A box will show a big button like computer audio. Press it. Without this you will not hear anything.", "short": "Press computer audio" },
+          { "normal": "You are now in the class. The mic and camera buttons are at the bottom left.", "simple": "In the bottom left corner are the mic and camera icons. Press them to turn your voice and video on or off.", "short": "You're in the class" }
         ]
       }
     },
@@ -274,8 +274,8 @@
           { "normal": "You are now in the class. Use the mic button at the bottom to turn your voice on or off.", "simple": "At the bottom of the screen is a round mic icon. If it has a line through it, your voice is off. Tap it to speak.", "short": "You're in the class" }
         ],
         "laptop": [
-          { "normal": "Click the blue Google Meet link in your email or WhatsApp. It will open in Chrome.", "simple": "Open the message on your laptop with the blue link that has meet.google in it. Click it once.", "short": "Click the link" },
-          { "normal": "If the browser asks for camera and mic permission, click Allow.", "simple": "A small box will appear at the top asking about camera and mic. Click Allow so the teacher can hear you.", "short": "Click Allow" },
+          { "normal": "Press the blue Google Meet link in your email or WhatsApp. It will open in Chrome.", "simple": "Open the message on your laptop with the blue link that has meet.google in it. Press it once.", "short": "Press the link" },
+          { "normal": "If a box at the top asks about camera and mic, press Allow.", "simple": "A small box will appear at the top asking about camera and mic. Press Allow so the teacher can hear you.", "short": "Press Allow" },
           { "normal": "Press the big button like Join or Ask to join.", "simple": "There is a big button with Join written on it. Press it.", "short": "Press Join" },
           { "normal": "Wait until the teacher lets you in.", "simple": "It may take a little time. Wait calmly; you don't need to press anything.", "short": "Wait" },
           { "normal": "You are now in the class. The mic and camera buttons are at the bottom middle.", "simple": "At the bottom middle of the screen are round buttons. The mic one turns your voice on or off, the camera one your video.", "short": "You're in the class" }
@@ -297,13 +297,13 @@
           { "normal": "In the box that asks, press Turn in again to confirm.", "simple": "A box will ask if you are sure. Press Turn in there too.", "short": "Turn in again" }
         ],
         "laptop": [
-          { "normal": "Open Chrome, search Google for Google Classroom, and open it.", "simple": "Click the round colourful Chrome icon. Type Google Classroom, press Enter and click the first link.", "short": "Open Classroom" },
-          { "normal": "Click the box with your class name.", "simple": "You will see coloured boxes. Click the box with your class name on it.", "short": "Choose the class" },
-          { "normal": "Click Classwork at the top.", "simple": "Classwork is written at the top of the page. Click it.", "short": "Click Classwork" },
-          { "normal": "Click the name of the homework you want to send.", "simple": "The teacher's work is in the list. Click the one you want to send.", "short": "Click the homework" },
+          { "normal": "Open Chrome, search Google for Google Classroom, and open it.", "simple": "Press the round colourful Chrome icon. Type Google Classroom, press Enter and press the first link.", "short": "Open Classroom" },
+          { "normal": "Press the box with your class name.", "simple": "You will see coloured boxes. Press the box with your class name on it.", "short": "Choose the class" },
+          { "normal": "Press Classwork at the top.", "simple": "Classwork is written at the top of the page. Press it.", "short": "Press Classwork" },
+          { "normal": "Press the name of the homework you want to send.", "simple": "The teacher's work is in the list. Press the one you want to send.", "short": "Press the homework" },
           { "normal": "On the right, in Your work, press Add or Create.", "simple": "On the right is a box saying Your work. Press Add or plus there.", "short": "Press Add" },
           { "normal": "In the list that opens, choose File.", "simple": "A small list opens. Choose the option that says File.", "short": "Choose File" },
-          { "normal": "Click your homework file.", "simple": "Find your homework file among the laptop's files and click it once.", "short": "Click the file" },
+          { "normal": "Press your homework file.", "simple": "Find your homework file among the laptop's files and press it once.", "short": "Press the file" },
           { "normal": "Press the Upload or Open button.", "simple": "Press the button that says Upload or Open at the bottom right.", "short": "Press Upload" },
           { "normal": "Press the button like Turn in.", "simple": "Press the button that says Turn in or Submit.", "short": "Press Turn in" },
           { "normal": "In the box that asks, press Turn in again to confirm.", "simple": "A box will ask if you are sure. Press Turn in there too.", "short": "Turn in again" }
@@ -322,10 +322,10 @@
           { "normal": "The video will play. Use the buttons on the side of the phone to change the volume.", "simple": "On the edge of the phone are long buttons. The upper one makes it louder, the lower one softer. To pause, tap the video once.", "short": "Side buttons for volume" }
         ],
         "laptop": [
-          { "normal": "Open Chrome, type YouTube in Google, and open it.", "simple": "Click the round colourful Chrome icon. Type YouTube at the top, press Enter, and click the first link.", "short": "Open YouTube" },
-          { "normal": "Click the search bar at the top middle.", "simple": "At the top middle of the page is a long white bar that says Search. Click it once.", "short": "Click the search bar" },
+          { "normal": "Open Chrome, type YouTube in Google, and open it.", "simple": "Press the round colourful Chrome icon. Type YouTube at the top, press Enter, and press the first link.", "short": "Open YouTube" },
+          { "normal": "Press the search bar at the top middle.", "simple": "At the top middle of the page is a long white bar that says Search. Press it once.", "short": "Press the search bar" },
           { "normal": "Type what you want to watch, for example Hanuman Chalisa, and press Enter.", "simple": "Type the name with the keyboard. Then press the big Enter key.", "short": "Type, press Enter" },
-          { "normal": "Click the picture of the video you like.", "simple": "Video pictures will appear in a list. Click once on the one you want.", "short": "Choose a video" },
+          { "normal": "Press the picture of the video you like.", "simple": "Video pictures will appear in a list. Press once on the one you want.", "short": "Choose a video" },
           { "normal": "The video will play. Space pauses and plays it. F makes it full screen.", "simple": "The longest key on the keyboard is Space; it pauses and plays the video. The F key makes it full screen, and Esc makes it small again.", "short": "Space to pause" }
         ]
       }
@@ -356,12 +356,12 @@
           { "normal": "Be careful: never open files sent by strangers, or APK files.", "simple": "If the file came from an unknown number, or its name ends in apk, do not open it. Ask your family first.", "short": "Don't open unknown files" }
         ],
         "laptop": [
-          { "normal": "Click the link or name of the file in the email or on the website.", "simple": "Where the file is, there is the file name or a Download button. Click it once with the mouse.", "short": "Click the file" },
+          { "normal": "Press the link or name of the file in the email or on the website.", "simple": "Where the file is, there is the file name or a Download button. Press it once with the mouse.", "short": "Press the file" },
           { "normal": "A download arrow will appear at the top right of Chrome. Let the file finish.", "simple": "In the top right corner of the screen, an arrow pointing down will appear. Wait until the circle next to it fills up.", "short": "Let it finish" },
-          { "normal": "Click the download arrow at the top right.", "simple": "In the top right corner there is a downward arrow. Click it; a small list opens.", "short": "Click the arrow" },
-          { "normal": "Click your file's name in the list.", "simple": "Your file's name is at the top. Click it and the file opens.", "short": "Click the file name" },
-          { "normal": "To find it later, open File Explorer.", "simple": "In the bottom bar there is a yellow folder icon. Click it.", "short": "Open File Explorer" },
-          { "normal": "Click Downloads on the left.", "simple": "In the list on the left, Downloads is written. Click it; all downloaded files are there.", "short": "Click Downloads" },
+          { "normal": "Press the download arrow at the top right.", "simple": "In the top right corner there is a downward arrow. Press it; a small list opens.", "short": "Press the arrow" },
+          { "normal": "Press your file's name in the list.", "simple": "Your file's name is at the top. Press it and the file opens.", "short": "Press the file name" },
+          { "normal": "To find it later, open File Explorer.", "simple": "In the bottom bar there is a yellow folder icon. Press it.", "short": "Open File Explorer" },
+          { "normal": "Press Downloads on the left.", "simple": "In the list on the left, Downloads is written. Press it; all downloaded files are there.", "short": "Press Downloads" },
           { "normal": "Be careful: never open files sent by strangers, or exe files.", "simple": "If the file came from an unknown place, or its name ends in exe, do not open it. Ask your family first.", "short": "Don't open unknown files" }
         ]
       }
@@ -432,7 +432,7 @@
         "phone": [
           { "normal": "Find the long button on the edge of the phone.", "simple": "Hold the phone in your hand. On the right or left edge there is a long button; both its top and bottom parts can be pressed.", "short": "Side buttons" },
           { "normal": "Press the top part to make it louder, the bottom part to make it softer.", "simple": "Press the top part once at a time — you will see a bar grow on the screen. Pressing the bottom part makes the bar smaller.", "short": "Top = louder" },
-          { "normal": "For ringtone and message sounds, tap the three dots or settings icon next to the bar on screen.", "simple": "Below or next to the bar there are three small dots or a wheel-like icon. Tap it, and you will see separate bars for different sounds.", "short": "Tap the three dots" },
+          { "normal": "For ringtone and message sounds, tap the three dots or gear-wheel icon next to the bar on screen.", "simple": "Below or next to the bar there are three small dots or a wheel-like icon. Tap it, and you will see separate bars for different sounds.", "short": "Tap the three dots" },
           { "normal": "Slide the ringtone and notification bar to the right so you can hear calls ringing.", "simple": "Put your finger on the bar that says Ring or Ringtone and move it right. If the phone was on silent, the sound will come back.", "short": "Turn up the ring bar" }
         ]
       }
@@ -464,8 +464,8 @@
       }
     },
     "settings_search": {
-      "name": "find any setting on your phone",
-      "label": "Find any setting",
+      "name": "change anything on your phone",
+      "label": "Change anything on your phone",
       "steps": {
         "phone": [
           { "normal": "Open Settings on your phone.", "simple": "Look for an icon like a gear wheel with Settings written under it. Tap it.", "short": "Open Settings" },
@@ -496,7 +496,7 @@
         "phone": [
           { "normal": "Open what you want to capture so it shows on the screen.", "simple": "For example a ticket or a message — keep it on the screen so all of it is visible.", "short": "Get the screen ready" },
           { "normal": "Press the power button and the volume-down button on the edge of the phone together.", "simple": "Put one finger on the power button and another on the lower part of the volume button. Press both at the same time and let go quickly.", "short": "Power + volume down" },
-          { "normal": "The screen will flash once and a small picture will show in the corner. The screenshot is taken.", "simple": "You will see a quick flash or hear a click, and a small picture appears in the corner. If nothing happens, press both buttons together again.", "short": "Look for the flash" },
+          { "normal": "The screen will flash once and a small picture will show in the corner. The screenshot is taken.", "simple": "You will see a quick flash or hear a press, and a small picture appears in the corner. If nothing happens, press both buttons together again.", "short": "Look for the flash" },
           { "normal": "You will find it in Gallery or Photos, in the Screenshots section.", "simple": "Open Gallery. There is a folder called Screenshots; the first picture in it is yours. You can also send it on WhatsApp.", "short": "It's in the Gallery" }
         ]
       }
@@ -553,10 +553,10 @@
           { "normal": "Be careful: never enter your OTP, PIN or bank details on any website.", "simple": "Don't give your money details to any website or number you found on Google. If in doubt, ask your family.", "short": "No bank details" }
         ],
         "laptop": [
-          { "normal": "Open Chrome on your laptop.", "simple": "Find the round colourful Chrome icon and click it.", "short": "Open Chrome" },
-          { "normal": "Click the long bar at the top.", "simple": "At the very top is a long white bar where website addresses are written. Click it once.", "short": "Click the top bar" },
+          { "normal": "Open Chrome on your laptop.", "simple": "Find the round colourful Chrome icon and press it.", "short": "Open Chrome" },
+          { "normal": "Press the long bar at the top.", "simple": "At the very top is a long white bar where website addresses are written. Press it once.", "short": "Press the top bar" },
           { "normal": "Type your question and press Enter: {topic}", "simple": "Type with the keyboard: {topic}. Then press the big Enter key.", "short": "Type: {topic}" },
-          { "normal": "Read the results below. If there is a video, click it to watch.", "simple": "The top results are usually the most useful. If an answer shows in big letters, read it.", "short": "Read the results" },
+          { "normal": "Read the results below. If there is a video, press it to watch.", "simple": "The top results are usually the most useful. If an answer shows in big letters, read it.", "short": "Read the results" },
           { "normal": "Be careful: never enter your OTP, PIN or bank details on any website.", "simple": "Don't give your money details to any website or number you found on Google. If in doubt, ask your family.", "short": "No bank details" }
         ]
       }
@@ -569,7 +569,7 @@
           { "normal": "Open WhatsApp on your phone.", "simple": "Look for a round green icon with a white phone inside it. Tap it once with your finger.", "short": "Open WhatsApp" },
           { "normal": "Tap the name of the person to send your location to.", "simple": "Find your son's or daughter's name in the list and tap it.", "short": "Tap the name" },
           { "normal": "Tap the pin or plus icon at the bottom.", "simple": "Next to where you type, tap the paperclip or plus (+) icon.", "short": "Pin or plus" },
-          { "normal": "Tap the Location option.", "simple": "Among the colourful icons, tap the green round one with a pin and Location under it. If it asks for permission, tap Allow.", "short": "Tap Location" },
+          { "normal": "Tap the Location option.", "simple": "Among the colourful icons, tap the green round one with a pin and Location under it. If a box asks, tap Allow.", "short": "Tap Location" },
           { "normal": "Tap the option to send your current location.", "simple": "A map opens. Tap the option at the bottom like Send your current location. This sends the place where you are right now.", "short": "Send current location" },
           { "normal": "When a map shows in the chat, your location has been sent.", "simple": "A small map will appear in the chat. Your family can tap it to reach you.", "short": "A map appears" }
         ]
