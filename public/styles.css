@@ -1005,3 +1005,24 @@ input::placeholder { color: var(--ink-2); opacity: 1; }
 .allsteps li.is-done { color: var(--ink-2); }
 .allsteps .tick { flex: none; width: 28px; height: 28px; margin-top: 4px; color: #1d7337; }
 .show-all-steps { margin: -8px 0 12px; }
+
+/* ===== Phone step layout: the whole instruction fits at 360x640 ===== */
+/* Volume hint: one slim line */
+.tip-inner { flex-wrap: nowrap; gap: 10px; padding-top: 4px; padding-bottom: 4px; font-size: 20px; }
+.tip-text { flex: 1 1 auto; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tip-inner .btn { min-height: 48px; padding: 4px 16px; font-size: 20px; white-space: nowrap; }
+@media (max-width: 600px) {
+  .tip-inner .icon { width: 24px; height: 24px; }
+  /* OTP/PIN banner: one slim line */
+  #screen-step .banner { margin-bottom: 6px; padding: 4px 10px; font-size: 20px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #screen-step .banner .icon { width: 22px; height: 22px; }
+  /* Less space above the instruction */
+  .main { padding-top: 10px; }
+  #screen-step .progress { height: 8px; margin-bottom: 8px; }
+  #screen-step .say { margin-bottom: 6px; }
+  #screen-step .say .avatar { width: 36px; height: 36px; }
+  .show-all-steps { margin: 0; min-height: 48px; padding: 2px 8px; font-size: 20px; }
+}
+@media (max-width: 600px) {
+  .instruction.is-long { font-size: 27px; line-height: 1.3; }
+}

@@ -161,6 +161,8 @@
     if (isSide(name) && !isSide(state.screen)) state.prevScreen = state.screen;
     state.screen = name;
     state.rerender = rerender || null;
+    // The volume hint belongs to Home only (never on step screens).
+    if (name !== 'home') $('volume-tip').hidden = true;
 
     if (hasVoice()) Voice.stopListening();
     // The floating window belongs to a task in progress; close it elsewhere.
@@ -245,7 +247,7 @@
   // "Awaaz nahi aa rahi? Phone ki awaaz badhaiye." - shown the first time only.
   const KEY_TIP = 'saathi.volumeTipSeen';
   function showVolumeTipOnce() {
-    if (load(KEY_TIP, false) || !$('volume-tip').hidden) return;
+    if (load(KEY_TIP, false) || !$('volume-tip').hidden || state.screen !== 'home') return;
     $('volume-tip').hidden = false;
   }
   function closeVolumeTip() {
@@ -683,6 +685,9 @@
     $('step-progress').textContent = t.stepOf(state.stepIndex + 1, steps.length);
     $('progress-bar').style.width = `${((state.stepIndex + 1) / steps.length) * 100}%`;
     $('step-text').textContent = text;
+    // Long instructions get slightly smaller letters on phones so the whole
+    // step fits on one screen without scrolling.
+    $('step-text').classList.toggle('is-long', text.length > 100);
 
     // Steps that use a website get a big "Open <official address>" button.
     const link = $('step-link');

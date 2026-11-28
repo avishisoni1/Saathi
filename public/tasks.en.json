@@ -372,7 +372,7 @@
       "intro": "Don't worry, you have come to the right place. We will do this together, calmly.",
       "steps": {
         "phone": [
-          { "normal": "First: never tell anyone your OTP, PIN, password or card number — even if they say they are from the bank, police or a government office. A real bank never asks for an OTP.", "simple": "If someone on the phone asks for any number that came in an SMS or is written on your card, do not tell them. Bank, police, anyone. It is the key to your money.", "short": "Tell them nothing" },
+          { "normal": "First: never tell anyone your OTP, PIN, password or card number, even if they say they are from the bank or police. A real bank never asks for an OTP.", "simple": "If someone on the phone asks for any number that came in an SMS or is written on your card, do not tell them. Bank, police, anyone. It is the key to your money.", "short": "Tell them nothing" },
           { "normal": "If the call is still going on, cut it without fear. You don't have to do anything they say.", "simple": "Press the red button to end the call — even if they scare you or rush you. Cutting the call is completely fine.", "short": "Cut the call" },
           { "normal": "Open the recent calls in the Phone app.", "simple": "Open the green Phone app. Tap the section that says Recent or Recents.", "short": "Open recent calls" },
           { "normal": "Press and hold that unknown number.", "simple": "Find the number that called you in the list. Keep your finger on it for a second or two.", "short": "Hold the number" },
