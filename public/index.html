@@ -6,6 +6,9 @@
   <meta name="description" content="Saathi - a calm voice guide that helps older people learn phone and laptop tasks at their own pace.">
   <title>Saathi · साथी</title>
   <link rel="icon" href="avatar.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#1e2a4a">
+  <link rel="apple-touch-icon" href="icons/app/icon-192.png">
   <link rel="preload" href="fonts/Hind-Regular.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="stylesheet" href="styles.css">
 </head>
@@ -66,6 +69,9 @@
             </button>
             <button type="button" id="btn-learned" data-nav="learned">
               <svg class="icon" aria-hidden="true"><use href="icons/sprite.svg#book-marked"></use></svg><span data-t="navLearned"></span>
+            </button>
+            <button type="button" id="btn-install">
+              <svg class="icon" aria-hidden="true"><use href="icons/sprite.svg#house-plus"></use></svg><span data-t="installBtn"></span>
             </button>
             <button type="button" id="btn-settings" data-nav="settings">
               <svg class="icon" aria-hidden="true"><use href="icons/sprite.svg#settings"></use></svg><span data-t="navSettings"></span>
@@ -300,12 +306,34 @@
       </button>
     </section>
 
+    <!-- ============ Kya yeh fraud hai? ============ -->
+    <section class="screen narrow" id="screen-fraud" hidden>
+      <button class="link-back" type="button" data-go="home"><svg class="icon" aria-hidden="true"><use href="icons/sprite.svg#arrow-left"></use></svg> <span data-t="back"></span></button>
+      <h1 class="page-title"><svg class="icon" aria-hidden="true"><use href="icons/sprite.svg#shield-alert"></use></svg> <span data-t="fraudTitle"></span></h1>
+      <div class="say-slot"></div>
+      <label class="legend" for="fraud-text" data-t="fraudTypeLabel"></label>
+      <textarea class="fraud-text" id="fraud-text" rows="3" data-t-ph="fraudPlaceholder"></textarea>
+      <button class="btn btn-done btn-wide" id="fraud-check" type="button"><svg class="icon" aria-hidden="true"><use href="icons/sprite.svg#search"></use></svg> <span data-t="fraudCheckBtn"></span></button>
+      <div class="mic-slot mic-compact"></div>
+      <div class="fraud-result" id="fraud-result" hidden>
+        <p class="fraud-head readable" id="fraud-head"></p>
+        <ul class="fraud-signs" id="fraud-signs"></ul>
+        <p class="fraud-advice readable" id="fraud-advice"></p>
+        <div class="btn-row">
+          <a class="btn btn-done" href="tel:1930"><svg class="icon" aria-hidden="true"><use href="icons/sprite.svg#phone-call"></use></svg> <span data-t="fraudCall1930"></span></a>
+          <a class="btn btn-soft" href="https://cybercrime.gov.in" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="icons/sprite.svg#external-link"></use></svg> <span data-t="fraudOpenSite"></span></a>
+          <button class="btn btn-soft" id="fraud-family" type="button"><svg class="icon" aria-hidden="true"><use href="icons/sprite.svg#phone-call"></use></svg> <span data-t="family"></span></button>
+        </div>
+      </div>
+    </section>
+
     <!-- ============ Done ============ -->
     <section class="screen narrow center" id="screen-done" hidden>
       <div class="dialog-icon trophy" id="done-trophy" aria-hidden="true"><svg class="icon"><use href="icons/sprite.svg#trophy"></use></svg></div>
       <div class="say-slot"></div>
       <p class="learned-badge readable" id="done-learned" hidden></p>
       <p class="done-count readable" id="done-count"></p>
+      <button class="btn btn-soft share-btn" id="share-btn" type="button"><svg class="icon" aria-hidden="true"><use href="icons/sprite.svg#share-2"></use></svg> <span data-t="shareBtn"></span></button>
       <div class="btn-row">
         <button class="btn btn-done" id="more-yes" type="button">
           <svg class="icon" aria-hidden="true"><use href="icons/sprite.svg#thumbs-up"></use></svg> <span data-t="moreYes"></span>
@@ -353,6 +381,25 @@
         <label class="choice"><input type="radio" name="sound" value="off"> <span data-t="soundOff"></span></label>
       </fieldset>
 
+      <fieldset class="field">
+        <legend data-t="textSize"></legend>
+        <label class="choice"><input type="radio" name="size" value="1"> A</label>
+        <label class="choice"><input type="radio" name="size" value="1.15"> A+</label>
+        <label class="choice"><input type="radio" name="size" value="1.3"> A++</label>
+      </fieldset>
+
+      <fieldset class="field">
+        <legend data-t="setPension"></legend>
+        <label class="choice"><input type="radio" name="pension" value="yes"> <span data-t="yes"></span></label>
+        <label class="choice"><input type="radio" name="pension" value="no"> <span data-t="no"></span></label>
+      </fieldset>
+
+      <div class="field">
+        <p class="legend" data-t="setPinned"></p>
+        <p class="note" data-t="setPinnedNote"></p>
+        <div class="pin-list" id="pin-list"></div>
+      </div>
+
       <div class="field">
         <label for="family-number" class="legend" data-t="setFamily"></label>
         <input id="family-number" type="tel" inputmode="tel" autocomplete="off" data-t-ph="familyPh">
@@ -392,6 +439,7 @@
   <script src="voice.js"></script>
   <script src="matcher.js"></script>
   <script src="journey.js"></script>
+  <script src="fraud.js"></script>
   <script src="float.js"></script>
   <script src="joy.js"></script>
   <script src="app.js"></script>

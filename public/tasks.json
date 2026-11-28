@@ -6,7 +6,7 @@
       "name": "Baat-cheet",
       "icon": "messages-square",
       "keywords": ["baat cheet", "baatcheet", "baat chit", "baatchit", "family", "parivaar", "parivar", "ghar walon se baat", "बातचीत", "बात चीत", "परिवार"],
-      "taskIds": ["whatsapp_video", "voice_note", "send_photo", "share_location"]
+      "taskIds": ["whatsapp_video", "voice_note", "send_photo", "share_location", "voice_typing", "missed_call_back"]
     },
     {
       "id": "paise",
@@ -34,7 +34,7 @@
       "name": "Safar",
       "icon": "train-front",
       "keywords": ["safar", "yatra", "travel", "सफर", "यात्रा"],
-      "taskIds": ["train_ticket", "maps_directions"]
+      "taskIds": ["train_ticket", "maps_directions", "book_cab"]
     },
     {
       "id": "seekhna",
@@ -48,14 +48,14 @@
       "name": "Phone",
       "icon": "smartphone",
       "keywords": ["phone ki madad", "phone help", "phone ka kaam", "mobile ki madad", "फोन की मदद", "मोबाइल की मदद", "phone settings", "phone setting", "phone ki setting", "phone ki settings", "mobile ki setting", "फोन सेटिंग", "फोन सेटिंग्स", "फोन की सेटिंग"],
-      "taskIds": ["wifi_connect", "mobile_data", "brightness", "volume", "ringtone", "flashlight", "bigger_text", "settings_search", "save_contact", "screenshot", "free_space", "install_app", "update_apps", "download_file", "ask_google"]
+      "taskIds": ["wifi_connect", "mobile_data", "brightness", "volume", "ringtone", "flashlight", "bigger_text", "settings_search", "save_contact", "screenshot", "free_space", "install_app", "update_apps", "download_file", "ask_google", "silent_mode"]
     },
     {
       "id": "suraksha",
       "name": "Suraksha",
       "icon": "shield-check",
       "keywords": ["suraksha", "safety", "security", "bachav", "bachaav", "सुरक्षा"],
-      "taskIds": ["fraud_call"]
+      "taskIds": ["fraud_check", "fraud_call", "block_spam"]
     }
   ],
   "tasks": [
@@ -600,7 +600,7 @@
       "label": "Awaaz kam-zyada",
       "icon": "volume-2",
       "isMoney": false,
-      "keywords": ["volume", "awaaz kam", "awaaz zyada", "awaaz badhani", "awaaz badhana", "awaaz kam karni", "sunai nahi deta", "sunai nahi deti", "dheemi awaaz", "silent", "वॉल्यूम", "आवाज कम", "आवाज बढ़ानी", "आवाज बढ़ाना", "साइलेंट", "सुनाई नहीं देता"],
+      "keywords": ["volume", "awaaz kam", "awaaz zyada", "awaaz badhani", "awaaz badhana", "awaaz kam karni", "sunai nahi deta", "sunai nahi deti", "dheemi awaaz", "वॉल्यूम", "आवाज कम", "आवाज बढ़ानी", "आवाज बढ़ाना", "सुनाई नहीं देता"],
       "generic": ["awaaz", "आवाज"],
       "steps": {
         "phone": [
@@ -869,6 +869,122 @@
           { "normal": "Upar se chuniye ki gaadi, bus ya paidal jaana hai.", "simple": "Upar chhote nishaan hain: gaadi, bus, aur chalta hua insaan. Jaise jaana hai us par dabaiye. Kitna samay lagega woh bhi dikhega.", "short": "Kaise jaana hai chuniye" },
           { "normal": "Start dabaiye. Phone bolkar rasta batayega.", "simple": "Neeche Start button dabaiye. Phone mod aane pe bolega. Chalte samay phone haath mein sambhaal kar rakhiye.", "short": "Start dabaiye" }
         ]
+      }
+    },
+    {
+      "id": "voice_typing",
+      "category": "baatcheet",
+      "name": "WhatsApp pe bolkar likhna",
+      "label": "Bolkar likhna",
+      "icon": "mic",
+      "isMoney": false,
+      "keywords": ["bolkar likhna", "bol kar likhna", "bolke likhna", "bol ke likhna", "voice typing", "voice type", "awaaz se likhna", "bina type kiye", "likhne ki jagah bolna", "बोलकर लिखना", "बोल कर लिखना", "आवाज से लिखना", "वॉइस टाइपिंग"],
+      "generic": ["likhna", "type", "typing", "message", "whatsapp", "लिखना", "व्हाट्सएप"],
+      "steps": {
+        "phone": [
+          { "normal": "Phone pe WhatsApp kholiye.", "simple": "Screen pe ek hara gol nishaan dhoondhiye, jiske andar safed phone bana hai. Us par ek baar dabaiye.", "short": "WhatsApp kholiye" },
+          { "normal": "Jinko message bhejna hai, unka naam dabaiye.", "simple": "Naamon ki list mein ungli upar neeche khiskaakar naam dhoondhiye aur us par dabaiye.", "short": "Naam pe dabaiye" },
+          { "normal": "Neeche likhne wali patti pe dabaiye.", "simple": "Sabse neeche lambi safed patti hai jahan 'Message' likha hota hai. Us par dabaiye, keyboard khul jaayega.", "short": "Likhne ki patti dabaiye" },
+          { "normal": "Keyboard pe chhota mic ka nishaan dabaiye.", "simple": "Keyboard ke upar ya kone mein ek chhota mic bana hota hai. Yeh WhatsApp ke bade hare mic se alag hai. Us par dabaiye.", "short": "Keyboard ka mic dabaiye" },
+          { "normal": "Aaram se boliye. Aapki baat apne aap likhi jaayegi.", "simple": "Phone ko muh ke paas rakhiye aur dheere boliye. Aapke shabd patti mein dikhne lagenge.", "short": "Boliye, likh jaayega" },
+          { "normal": "Patti mein likha hua ek baar padh lijiye.", "simple": "Dekh lijiye ki shabd sahi likhe gaye hain. Kuch badalna ho to us shabd pe dabaakar theek kar sakte hain.", "short": "Padh lijiye" },
+          { "normal": "Hara bhejne wala teer dabaiye.", "simple": "Patti ke daayein taraf hara gol button hai jismein teer bana hai. Use dabaiye, message chala jaayega.", "short": "Hara teer dabaiye" }
+        ]
+      }
+    },
+    {
+      "id": "silent_mode",
+      "category": "phone",
+      "name": "phone ko silent se hatana",
+      "label": "Ghanti nahi baj rahi",
+      "icon": "bell-off",
+      "isMoney": false,
+      "keywords": ["ghanti nahi baj rahi", "ghanti nahi bajti", "ghanti nahi bajti hai", "phone silent", "silent ho gaya", "silent hai", "silent mode", "vibrate", "vibration", "call ki ghanti nahi", "ring nahi hota", "घंटी नहीं बज रही", "घंटी नहीं बजती", "साइलेंट", "साइलेंट हो गया", "वाइब्रेट"],
+      "generic": ["ghanti", "silent", "awaaz", "घंटी", "आवाज"],
+      "steps": {
+        "phone": [
+          { "normal": "Screen ke sabse upar se ungli neeche ki taraf khiskaiye.", "simple": "Ungli screen ke bilkul upar wale kinaare pe rakhiye aur dheere se neeche kheenchiye. Chhote chhote gol button wala ek parda khulega.", "short": "Upar se neeche khiskaiye" },
+          { "normal": "Ghanti ya awaaz wala nishaan dhoondhiye.", "simple": "Gol buttonon mein ek ghanti jaisa nishaan hota hai. Agar us pe kaat ka nishaan hai, ya Silent ya Vibrate likha hai, to phone chup hai.", "short": "Ghanti nishaan dhoondhiye" },
+          { "normal": "Us nishaan ko tab tak dabaiye jab tak ghanti wala nishaan na aa jaaye.", "simple": "Har baar dabaane par yeh badalta hai: ghanti, kaanpta phone (Vibrate), aur kati ghanti (Silent). Saaf ghanti aane tak dabaiye.", "short": "Ghanti aane tak dabaiye" },
+          { "normal": "Phone ke kinaare ka upar wala button dabaakar awaaz badhaiye.", "simple": "Phone ke kinaare pe lamba button hota hai. Uska upar wala hissa kuch baar dabaiye, screen pe patti badhti dikhegi.", "short": "Awaaz badhaiye" },
+          { "normal": "Ghar walon se ek baar call karwa kar dekh lijiye.", "simple": "Kisi ko kahiye ki aapko ek call kare. Ghanti sunai de to sab theek hai.", "short": "Call karwa kar dekhiye" }
+        ]
+      }
+    },
+    {
+      "id": "missed_call_back",
+      "category": "baatcheet",
+      "name": "chhooti hui call pe wapas phone karna",
+      "label": "Missed call pe call",
+      "icon": "phone-missed",
+      "isMoney": false,
+      "keywords": ["missed call", "miss call", "mis call", "missed kol", "chhooti call", "chhooti hui call", "chuti hui call", "wapas call", "wapas phone", "call back", "callback", "kisne call kiya tha", "kiska call tha", "मिस्ड कॉल", "मिस कॉल", "वापस कॉल", "छूटी हुई कॉल"],
+      "generic": ["call", "कॉल"],
+      "steps": {
+        "phone": [
+          { "normal": "Hara phone wala app kholiye.", "simple": "Hare rang ka phone jaisa nishaan dhoondh kar us par dabaiye.", "short": "Phone app kholiye" },
+          { "normal": "Recent ya haal ki calls wala hissa dabaiye.", "simple": "Neeche ya upar Recents likha hota hai, ya ghadi jaisa nishaan. Us par dabaiye.", "short": "Recent dabaiye" },
+          { "normal": "Laal rang mein likha naam ya number dhoondhiye. Woh chhooti hui call hai.", "simple": "Jo call aapne nahi uthaai, woh aksar laal akshar mein ya toote teer ke nishaan ke saath dikhti hai.", "short": "Laal naam dhoondhiye" },
+          { "normal": "Number pehchaan ka na ho to wapas call mat kijiye.", "simple": "Anjaan number pe wapas call karne se pehle ghar walon se poochh lijiye. Pehchaan ka ho to aage badhiye.", "short": "Pehchaan ka hai na?" },
+          { "normal": "Us naam ke paas wale phone ke nishaan ko dabaiye.", "simple": "Naam ke daayein taraf chhota phone ka nishaan hota hai. Us par dabaiye, call lag jaayegi.", "short": "Phone nishaan dabaiye" },
+          { "normal": "Ghanti jaane dijiye aur baat kijiye.", "simple": "Phone ko kaan se lagaiye aur aaram se baat kijiye. Baat khatam ho to laal button dabaiye.", "short": "Baat kijiye" }
+        ]
+      }
+    },
+    {
+      "id": "block_spam",
+      "category": "suraksha",
+      "name": "faltu call wala number block karna",
+      "label": "Number block karna",
+      "icon": "ban",
+      "isMoney": false,
+      "keywords": ["block", "block karna", "number block", "block kaise", "spam", "spam call", "faltu call", "pareshan karne wala", "baar baar call", "tang kar raha", "ब्लॉक", "स्पैम", "फालतू कॉल", "नंबर ब्लॉक"],
+      "generic": ["call", "number", "कॉल", "नंबर"],
+      "steps": {
+        "phone": [
+          { "normal": "Hara phone wala app kholiye.", "simple": "Hare rang ka phone jaisa nishaan dhoondh kar us par dabaiye.", "short": "Phone app kholiye" },
+          { "normal": "Recent ya haal ki calls wala hissa dabaiye.", "simple": "Neeche ya upar Recents likha hota hai, ya ghadi jaisa nishaan. Us par dabaiye.", "short": "Recent dabaiye" },
+          { "normal": "Us number pe ungli dabaakar rakhiye.", "simple": "List mein woh number dhoondhiye jo pareshan kar raha hai. Us par ungli rakh kar ek-do second dabaaye rakhiye.", "short": "Number dabaaye rakhiye" },
+          { "normal": "Block ya Block number chuniye.", "simple": "Ek list khulegi. Usmein Block likha option dabaiye.", "short": "Block chuniye" },
+          { "normal": "Pakka karne ke liye phir Block dabaiye.", "simple": "Ek dabba poochhega ki pakka block karna hai. Wahan bhi Block dabaiye.", "short": "Phir Block" },
+          { "normal": "Ab is number se call nahi aayegi.", "simple": "Kabhi wapas chahiye ho to Recent mein us number pe dabaakar Unblock chun sakte hain.", "short": "Block ho gaya" }
+        ]
+      }
+    },
+    {
+      "id": "book_cab",
+      "category": "safar",
+      "name": "Ola, Uber ya Rapido se gaadi bulana",
+      "label": "Cab bulana",
+      "icon": "car",
+      "isMoney": false,
+      "keywords": ["cab", "taxi", "gaadi bulana", "gaadi bulani", "gadi bulani", "auto bulana", "auto bulani", "ola", "uber", "rapido", "cab book", "taxi book", "कैब", "टैक्सी", "ओला", "उबर", "रैपिडो", "गाड़ी बुलानी", "ऑटो बुलाना"],
+      "generic": ["book", "booking", "jaana", "auto", "बुक", "जाना"],
+      "steps": {
+        "phone": [
+          { "normal": "Ola, Uber ya Rapido mein se jo app hai, use kholiye.", "simple": "Jis cab app ka nishaan aapke phone pe hai, us par dabaiye. Na ho to ghar walon se ek baar daalne ko kahiye.", "short": "Cab app kholiye" },
+          { "normal": "'Kahan jaana hai' wali patti mein jagah ka naam likhiye.", "simple": "Upar ek patti hoti hai jismein Where to ya Kahan jaana hai likha hota hai. Us par dabaakar jagah likhiye, ya mic se boliye.", "short": "Jagah likhiye" },
+          { "normal": "Neeche aayi list mein sahi jagah dabaiye.", "simple": "Naam ke saath pata bhi likha hota hai. Milaa kar sahi jagah pe dabaiye.", "short": "Jagah chuniye" },
+          { "normal": "Gaadi ka prakaar chuniye, jaise Auto ya Cab.", "simple": "Alag alag gaadiyon ke naam aur kiraya likha hota hai. Jo theek lage us par dabaiye.", "short": "Gaadi chuniye" },
+          { "normal": "Book ya Confirm jaisa bada button dabaiye.", "simple": "Neeche ek bada button hota hai jismein Book ya Confirm likha hota hai. Use dabaiye.", "short": "Book dabaiye" },
+          { "normal": "Driver aane tak intezaar kijiye.", "simple": "Screen pe driver ka naam, gaadi ka number aur kitni der mein aayega, likha hoga.", "short": "Driver ka intezaar" },
+          { "normal": "Gaadi ka number screen se milaa kar hi baithiye.", "simple": "Gaadi ke peeche likha number aur app mein likha number ek jaisa ho, tabhi baithiye.", "short": "Number milaiye" },
+          { "normal": "Driver poochhe to app mein likha Ride PIN bataiye.", "simple": "Yeh sirf safar shuru karne ka chhota number hai, bank ka OTP nahi. Bank ka OTP ya PIN kabhi kisi ko mat bataiye.", "short": "Ride PIN bataiye" }
+        ]
+      }
+    },
+    {
+      "id": "fraud_check",
+      "category": "suraksha",
+      "name": "jaanchna ki call ya message fraud hai ya nahi",
+      "label": "Kya yeh fraud hai?",
+      "icon": "shield-alert",
+      "isMoney": false,
+      "special": "fraudcheck",
+      "keywords": ["kya yeh fraud hai", "kya ye fraud hai", "fraud hai kya", "fraud check", "fraud jaanch", "jaanch karo", "asli hai ya nakli", "yeh asli hai kya", "is this a scam", "is this fraud", "is it fraud", "scam check", "क्या यह फ्रॉड है", "फ्रॉड है क्या", "असली है या नकली"],
+      "generic": ["fraud", "scam", "shak", "message", "call", "फ्रॉड", "कॉल"],
+      "steps": {
+
       }
     }
   ]

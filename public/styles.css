@@ -881,3 +881,18 @@ input::placeholder { color: var(--ink-2); opacity: 1; }
 .checklist { margin: 0 0 24px; padding-left: 40px; font-size: 28px; font-weight: 600; }
 .checklist li { padding: 8px 0; border-bottom: 1px solid var(--line); cursor: pointer; }
 .show-full { margin: 0 0 16px; border: 1px solid var(--line); background: var(--surface); }
+
+/* ===== Part 4: share, family setup, fraud check ===== */
+.share-btn { margin: 0 auto 16px; }
+.pin-list { display: flex; flex-direction: column; gap: 8px; }
+.pin-cat { margin: 12px 0 4px; font-size: 22px; font-weight: 700; color: var(--ink-2); }
+.pin-list .choice { min-height: 56px; }
+.pin-list .choice + .choice { margin-top: 0; }
+.pin-list input[type="checkbox"] { width: 28px; height: 28px; accent-color: var(--ink); }
+.fraud-text { width: 100%; min-height: 120px; margin: 6px 0 16px; padding: 12px 16px; border: 2px solid var(--line); border-radius: var(--radius-sm); background: var(--surface); font: inherit; font-size: 24px; color: var(--ink); }
+.fraud-text:focus { border-color: var(--ink-2); outline: none; }
+.fraud-result { margin-top: 24px; padding: 20px 22px; border-radius: var(--radius); background: var(--surface); border-left: 8px solid #5243c2; box-shadow: 0 6px 18px rgba(30, 42, 74, 0.08); }
+.fraud-head { margin: 0 0 12px; font-size: 28px; font-weight: 700; }
+.fraud-signs { margin: 0 0 12px; padding-left: 28px; font-size: 24px; }
+.fraud-signs li { margin: 6px 0; cursor: pointer; }
+.fraud-advice { margin: 0 0 18px; font-size: 24px; }

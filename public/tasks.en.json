@@ -616,6 +616,85 @@
           { "normal": "Tap Start. The phone will speak the way.", "simple": "Tap the Start button at the bottom. The phone will speak at each turn. Hold the phone safely while walking.", "short": "Tap Start" }
         ]
       }
+    },
+    "voice_typing": {
+      "name": "type a WhatsApp message by speaking",
+      "label": "Type by speaking",
+      "steps": {
+        "phone": [
+          { "normal": "Open WhatsApp on your phone.", "simple": "Look for a round green icon with a white phone inside it. Tap it once.", "short": "Open WhatsApp" },
+          { "normal": "Tap the name of the person you want to message.", "simple": "Slide through the list of names, find the person and tap the name.", "short": "Tap the name" },
+          { "normal": "Tap the typing bar at the bottom.", "simple": "At the very bottom there is a long white bar that says 'Message'. Tap it and the keyboard opens.", "short": "Tap the typing bar" },
+          { "normal": "Tap the small mic on the keyboard.", "simple": "There is a small mic at the top or corner of the keyboard. It is different from WhatsApp's big green mic. Tap it.", "short": "Tap the keyboard mic" },
+          { "normal": "Speak calmly. Your words will be typed by themselves.", "simple": "Hold the phone near your mouth and speak slowly. Your words will appear in the bar.", "short": "Speak, it types" },
+          { "normal": "Read what was typed once.", "simple": "Check that the words came out right. To change something, tap that word and fix it.", "short": "Read it once" },
+          { "normal": "Tap the green send arrow.", "simple": "To the right of the bar there is a green round button with an arrow. Tap it and the message is sent.", "short": "Tap the green arrow" }
+        ]
+      }
+    },
+    "silent_mode": {
+      "name": "take the phone off silent",
+      "label": "Phone not ringing",
+      "steps": {
+        "phone": [
+          { "normal": "Slide your finger down from the very top of the screen.", "simple": "Put your finger on the very top edge of the screen and pull down slowly. A panel with small round buttons will open.", "short": "Swipe down from the top" },
+          { "normal": "Find the bell or sound icon.", "simple": "Among the round buttons there is a bell-like icon. If it has a line through it, or says Silent or Vibrate, the phone is quiet.", "short": "Find the bell icon" },
+          { "normal": "Tap that icon until the plain bell shows.", "simple": "Each tap changes it: bell, shaking phone (Vibrate), and crossed bell (Silent). Keep tapping until the plain bell shows.", "short": "Tap until the bell shows" },
+          { "normal": "Press the upper side button to turn the volume up.", "simple": "There is a long button on the edge of the phone. Press its upper part a few times; you will see a bar grow on the screen.", "short": "Turn the volume up" },
+          { "normal": "Ask your family to call you once to check.", "simple": "Ask someone to give you a call. If you hear it ring, all is well.", "short": "Ask for a test call" }
+        ]
+      }
+    },
+    "missed_call_back": {
+      "name": "call back a missed call",
+      "label": "Call back a missed call",
+      "steps": {
+        "phone": [
+          { "normal": "Open the green Phone app.", "simple": "Find the green phone-shaped icon and tap it.", "short": "Open the Phone app" },
+          { "normal": "Tap the Recents section.", "simple": "Recents is written at the bottom or top, or there is a clock-like icon. Tap it.", "short": "Tap Recents" },
+          { "normal": "Find the name or number written in red. That is the missed call.", "simple": "A call you did not pick up usually shows in red letters or with a broken-arrow sign.", "short": "Find the red name" },
+          { "normal": "If you do not know the number, do not call back.", "simple": "Before calling an unknown number back, ask your family. If you know it, carry on.", "short": "Do you know them?" },
+          { "normal": "Tap the phone icon next to that name.", "simple": "To the right of the name there is a small phone icon. Tap it and the call starts.", "short": "Tap the phone icon" },
+          { "normal": "Let it ring and talk.", "simple": "Hold the phone to your ear and talk calmly. When you finish, tap the red button.", "short": "Talk" }
+        ]
+      }
+    },
+    "block_spam": {
+      "name": "block a spam number",
+      "label": "Block a number",
+      "steps": {
+        "phone": [
+          { "normal": "Open the green Phone app.", "simple": "Find the green phone-shaped icon and tap it.", "short": "Open the Phone app" },
+          { "normal": "Tap the Recents section.", "simple": "Recents is written at the bottom or top, or there is a clock-like icon. Tap it.", "short": "Tap Recents" },
+          { "normal": "Press and hold that number.", "simple": "Find the number that keeps bothering you in the list. Keep your finger on it for a second or two.", "short": "Hold the number" },
+          { "normal": "Choose Block or Block number.", "simple": "A list opens. Tap the option that says Block.", "short": "Choose Block" },
+          { "normal": "Tap Block again to confirm.", "simple": "A box will ask if you are sure. Tap Block there too.", "short": "Block again" },
+          { "normal": "Calls from this number will not come now.", "simple": "If you ever want it back, tap the number in Recents and choose Unblock.", "short": "Blocked" }
+        ]
+      }
+    },
+    "book_cab": {
+      "name": "book a cab with Ola, Uber or Rapido",
+      "label": "Book a cab",
+      "steps": {
+        "phone": [
+          { "normal": "Open whichever app you have: Ola, Uber or Rapido.", "simple": "Tap the cab app icon on your phone. If you have none, ask your family to install one once.", "short": "Open the cab app" },
+          { "normal": "Type the place in the 'Where to' bar.", "simple": "At the top there is a bar that says Where to. Tap it and type the place, or speak using the mic.", "short": "Type the place" },
+          { "normal": "Tap the right place in the list.", "simple": "The address is written with the name. Check it and tap the right place.", "short": "Choose the place" },
+          { "normal": "Choose the type of vehicle, such as Auto or Cab.", "simple": "Different vehicles are listed with their fare. Tap the one that suits you.", "short": "Choose the vehicle" },
+          { "normal": "Tap the big button like Book or Confirm.", "simple": "At the bottom there is a big button that says Book or Confirm. Tap it.", "short": "Tap Book" },
+          { "normal": "Wait for the driver to arrive.", "simple": "The screen shows the driver's name, the vehicle number and how long it will take.", "short": "Wait for the driver" },
+          { "normal": "Only get in after matching the vehicle number with the screen.", "simple": "Get in only if the number on the vehicle matches the number in the app.", "short": "Match the number" },
+          { "normal": "If the driver asks, tell them the Ride PIN shown in the app.", "simple": "It is only a short number to start the ride, not a bank OTP. Never share a bank OTP or PIN with anyone.", "short": "Tell the Ride PIN" }
+        ]
+      }
+    },
+    "fraud_check": {
+      "name": "check whether a call or message is fraud",
+      "label": "Is this fraud?",
+      "steps": {
+
+      }
     }
   }
 }

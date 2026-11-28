@@ -485,6 +485,7 @@
   function startTask(taskId) {
     resetTask();
     state.task = TASKS[taskId];
+    if (state.task.special === 'fraudcheck') return showFraudCheck();
     clearResume();                                   // a new start replaces any unfinished task
     const rec = updateRecord(taskId, (r) => Journey.opened(r));
     state.startStage = Journey.stage(rec);
@@ -660,6 +661,64 @@
     return renderStep('', 'normal');
   }
 
+  // =====================================================================
+  //  "Kya yeh fraud hai?" - describe a call or message, get calm advice.
+  // =====================================================================
+  function showFraudCheck() {
+    showScreen('fraud', showFraudCheck);
+    $('fraud-text').value = '';
+    $('fraud-result').hidden = true;
+    state.expect = 'fraud';
+    return ask(T().fraudAsk);
+  }
+  function analyzeFraud(text) {
+    const t = T();
+    const signs = Fraud.check(text);
+    const head = signs.length ? t.fraudYes : t.fraudNo;
+    $('fraud-head').textContent = head;
+    const list = $('fraud-signs');
+    list.innerHTML = '';
+    signs.forEach((id) => {
+      const li = document.createElement('li');
+      li.className = 'readable';
+      li.textContent = t.fraudSigns[id];
+      list.appendChild(li);
+    });
+    $('fraud-advice').textContent = signs.length ? t.fraudAdvice : t.fraudNoAdvice;
+    $('fraud-result').hidden = false;
+    $('fraud-result').scrollIntoView({ block: 'nearest' });
+    const spoken = [head].concat(signs.map((id) => t.fraudSigns[id]), signs.length ? t.fraudAdvice : t.fraudNoAdvice).join(' ');
+    return say(spoken, '');
+  }
+  function fraudFamily() {
+    if (!settings.familyNumber) return say(T().noFamily);
+    const url = `https://wa.me/${settings.familyNumber}?text=${encodeURIComponent(T().fraudFamilyMsg)}`;
+    window.open(url, '_blank', 'noopener');
+  }
+
+  // Done screen: "Ghar walon ko batayein" - a proud WhatsApp message.
+  function shareWithFamily() {
+    const label = state.lastTaskLabel || '';
+    const text = encodeURIComponent(T().shareMsg(label));
+    const url = settings.familyNumber ? `https://wa.me/${settings.familyNumber}?text=${text}` : `https://wa.me/?text=${text}`;
+    window.open(url, '_blank', 'noopener');
+  }
+
+  // "Saathi ko home screen pe jodein": the browser's install box if it offers
+  // one, otherwise simple spoken steps.
+  let installPrompt = null;
+  window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); installPrompt = e; });
+  async function installApp() {
+    closeMenu();
+    if (installPrompt) {
+      installPrompt.prompt();
+      try { await installPrompt.userChoice; } catch (e) { /* ignore */ }
+      installPrompt = null;
+      return;
+    }
+    return say(T().installSteps);
+  }
+
   // "Ruko": stop talking and listening until the user is ready.
   function pauseStep() {
     if (hasVoice()) { Voice.stopListening(); Voice.stopSpeaking(); }
@@ -748,6 +807,7 @@
     $('done-count').textContent = n ? t.doneCount(n) : '';
     // Became "Seekh liya" just now: celebrate once, with a badge.
     const label = state.task ? taskText(state.task, 'label') : '';
+    state.lastTaskLabel = label;
     $('done-learned').hidden = !state.justLearned;
     if (state.justLearned) setIconText($('done-learned'), 'star', t.learnedBadge + ': ' + label);
     if (window.Joy) setTimeout(() => Joy.burst($('done-trophy'), true), 150);
@@ -854,6 +914,9 @@
     const texts = alternatives.map((a) => a.transcript).filter(Boolean);
     const best = texts[0] || '';
     showHeard(best);
+
+    // On the fraud check screen, whatever they say is the description to check.
+    if (expect === 'fraud') return analyzeFraud(texts.join(' '));
 
     // "Emergency", "madad", "ambulance", "police", "112", "आपातकाल" -
     // at any moment, even if unclear: go straight to the 112 button.
@@ -1173,8 +1236,40 @@
     document.querySelectorAll('input[name="lang"]').forEach((r) => { r.checked = r.value === state.lang; });
     document.querySelectorAll('input[name="speed"]').forEach((r) => { r.checked = r.value === settings.speed; });
     document.querySelectorAll('input[name="sound"]').forEach((r) => { r.checked = r.value === settings.sound; });
+    document.querySelectorAll('input[name="size"]').forEach((r) => { r.checked = Number(r.value) === Number(settings.textSize); });
+    document.querySelectorAll('input[name="pension"]').forEach((r) => { r.checked = r.value === settings.pension; });
+    fillPinList();
     $('family-number').value = settings.familyNumber ? '+' + settings.familyNumber : '';
     $('settings-msg').textContent = '';
+  }
+
+  // Pin up to 4 tasks for "Aapke kaam" on Home.
+  const MAX_PINS = 4;
+  function fillPinList() {
+    const box = $('pin-list');
+    box.innerHTML = '';
+    const pinned = settings.pinned || [];
+    DATA.categories.forEach((cat) => {
+      const h = document.createElement('p');
+      h.className = 'pin-cat';
+      h.textContent = categoryName(cat);
+      box.appendChild(h);
+      cat.taskIds.forEach((id) => {
+        const task = TASKS[id];
+        if (!task || task.special) return;
+        const label = document.createElement('label');
+        label.className = 'choice';
+        label.innerHTML = '<input type="checkbox" name="pin"> <span></span>';
+        label.querySelector('input').value = id;
+        label.querySelector('input').checked = pinned.includes(id);
+        label.querySelector('span').textContent = taskText(task, 'label');
+        label.querySelector('input').addEventListener('change', (e) => {
+          const count = box.querySelectorAll('input[name="pin"]:checked').length;
+          if (count > MAX_PINS) { e.target.checked = false; $('settings-msg').textContent = T().pinMax; say(T().pinMax, T().pinMax); }
+        });
+        box.appendChild(label);
+      });
+    });
   }
 
   // Keep digits only; a 10-digit Indian number gets 91 in front (wa.me needs the country code).
@@ -1196,6 +1291,10 @@
     }
     settings.speed = speed;
     settings.sound = (document.querySelector('input[name="sound"]:checked') || {}).value || 'on';
+    settings.pension = (document.querySelector('input[name="pension"]:checked') || {}).value || '';
+    settings.pinned = Array.from(document.querySelectorAll('input[name="pin"]:checked')).map((c) => c.value).slice(0, MAX_PINS);
+    const size = document.querySelector('input[name="size"]:checked');
+    if (size) applyTextSize(Number(size.value));
     settings.familyNumber = number;
     save(KEY_SETTINGS, settings);
     applyVoiceSettings();
@@ -1310,6 +1409,10 @@
 
     $('more-yes').addEventListener('click', () => goHome(true));
     $('resume-yes').addEventListener('click', resumeTask);
+    $('share-btn').addEventListener('click', shareWithFamily);
+    $('btn-install').addEventListener('click', installApp);
+    $('fraud-check').addEventListener('click', () => analyzeFraud($('fraud-text').value));
+    $('fraud-family').addEventListener('click', fraudFamily);
     $('resume-no').addEventListener('click', startFresh);
     $('season-go').addEventListener('click', () => startTask('life_certificate'));
     $('all-btn').addEventListener('click', showAll);
@@ -1365,6 +1468,7 @@
     applyTextSize(Number(settings.textSize) || 1);
     if (!hasVoice() || !Voice.canListen) enterTapOnly(false);
     checkMicPermission();
+    if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => { /* optional */ });
 
     try {
       const [base, hi, en] = await Promise.all([

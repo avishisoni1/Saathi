@@ -37,7 +37,7 @@ npm test           # matcher self-test (108 checks)
 
 ### Ask for anything
 
-The 34 tasks in 8 categories are only a shortcut. You can **say anything**:
+The 40 tasks in 8 categories are only a shortcut. You can **say anything**:
 - If it matches a task ("phone ki ghanti badalni hai"), Saathi guides you step by step.
 - If it is a phone setting that is not in the list ("dark mode chalu karna hai"), Saathi guides you through your phone's own **Settings search** and tells you exactly what to type ("dark mode").
 - For anything else ("aaj mausam kaisa rahega"), Saathi offers two general guides: **search in Settings**, or **ask Google by voice** with your own question.
@@ -57,6 +57,22 @@ A **112** button sits in the top bar on every screen. Saying *emergency, madad, 
 ### Official websites
 
 Steps that use a website say "Type <official address> at the top and press Enter" and show a big **Open <address>** button: irctc.co.in, esanjeevani.mohfw.gov.in, jeevanpramaan.gov.in, cybercrime.gov.in.
+
+### Learning journey
+
+Each task moves through three stages: **Seekh rahe hain** (learning), **Abhyaas** (practising) and **Seekh liya** (learned, after doing it alone without "samajh nahi aaya"). Learned tasks start with "Sirf yaad dilao" (a short checklist) and go back to full steps after 90 days or if the user gets confused. Home shows an unfinished task first ("Wahin se shuru karein?"), then pinned and recent tasks. In November, pensioners see a Jeevan Pramaan card.
+
+### Kya yeh fraud hai?
+
+In **Suraksha**, describe a call or message by voice or typing. Saathi looks for common fraud signs (OTP/PIN asked, KYC threat, electricity cut, prize, parcel held, "police" video call, screen-sharing app, unknown link) and gives calm advice with **1930** and **cybercrime.gov.in**. It never says a call is "safe".
+
+### Family setup and sharing
+
+**Menu → Parents ke liye set up karein**: language, text size, speech speed, family WhatsApp number, pension yes/no and up to 4 pinned tasks. After a task, **Ghar walon ko batayein** sends a proud WhatsApp message.
+
+### Add to home screen
+
+**Menu → Saathi ko home screen pe jodein** installs Saathi like an app (web app manifest + a small service worker that keeps the app shell available offline). If the browser has no install box, Saathi speaks the steps.
 
 ### Text size
 
@@ -87,9 +103,12 @@ Space = mic on a laptop. After the 3rd *"samajh nahi aaya"* on the same step, a 
 | `public/fonts/`, `public/icons/sprite.svg`, `public/avatar.svg` | Hind font (OFL, self-hosted), Lucide line icons (ISC, bundled locally), and Saathi's original avatar. No external requests. |
 | `public/joy.js` | Small celebrations: colourful confetti and a soft chime (Web Audio, no files) on every step done. Chime can be turned off in Settings; confetti is skipped for reduced-motion users. |
 | `public/float.js` | The floating always-on-top step window (Document Picture-in-Picture on laptop, video Picture-in-Picture on phone) |
-| `public/tasks.json` | 34 tasks in 8 categories: keywords + Hinglish steps (normal / simple / short wording), incl. two general guides for anything not listed |
+| `public/journey.js`, `public/fraud.js` | Learning stages / reminders, and fraud-sign checks (both tested in Node) |
+| `public/manifest.webmanifest`, `public/sw.js`, `public/icons/app/` | Install as an app, offline app shell, app icons |
+| `public/tasks.json` | 40 tasks in 8 categories: keywords + Hinglish steps (normal / simple / short wording), incl. two general guides for anything not listed |
 | `public/tasks.hi.json`, `tasks.en.json` | The same steps in हिन्दी and English |
-| `matcher.test.js` | 108 checks across all categories, Hinglish, English, Devanagari, ambiguous, not-in-the-list and emergency phrases |
+| `journey.test.js`, `fraud.test.js` | 24 learning-journey checks and 20 fraud-sign checks (`npm test` runs all three) |
+| `matcher.test.js` | 121 checks across all categories, Hinglish, English, Devanagari, ambiguous, not-in-the-list and emergency phrases |
 
 ## Tech (all free, all in the browser)
 
