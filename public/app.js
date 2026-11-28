@@ -50,6 +50,16 @@
   const $ = (id) => document.getElementById(id);
   const hasVoice = () => typeof window.Voice !== 'undefined';
 
+  // A Lucide line icon from the local sprite (icons/sprite.svg).
+  function icon(name, cls) {
+    return `<svg class="icon ${cls || ''}" aria-hidden="true" focusable="false"><use href="icons/sprite.svg#${name}"></use></svg>`;
+  }
+  // An icon followed by plain text (text is escaped by the browser via a text node).
+  function setIconText(el, name, text) {
+    el.innerHTML = icon(name);
+    el.appendChild(document.createTextNode(' ' + text));
+  }
+
   // =====================================================================
   //  Language helpers
   // =====================================================================
@@ -141,7 +151,8 @@
     if (name !== 'step' && name !== 'done' && window.FloatGuide && FloatGuide.isOpen()) FloatGuide.close();
 
     document.querySelectorAll('.screen').forEach((s) => { s.hidden = s.id !== 'screen-' + name; });
-    document.querySelectorAll('.nav-link').forEach((b) => b.classList.toggle('active', b.dataset.nav === name));
+    document.querySelectorAll('.menu [data-nav]').forEach((b) => b.classList.toggle('active', b.dataset.nav === name));
+    closeMenu();
 
     const screenEl = $('screen-' + name);
     moveInto(screenEl.querySelector('.say-slot'), $('say'));
@@ -181,7 +192,13 @@
     if (!hasVoice()) return Promise.resolve({ spoken: false });
     Voice.stopListening();          // never listen to ourselves
     if (!Voice.canSpeak) return Promise.resolve({ spoken: false });
-    return Voice.speak(text);
+    // The avatar gently pulses while Saathi is speaking.
+    const myGen = sayGen;
+    document.body.classList.add('is-speaking');
+    return Voice.speak(text).then((res) => {
+      if (myGen === sayGen) document.body.classList.remove('is-speaking');
+      return res;
+    });
   }
 
   // Say a question, then start listening for the answer automatically
@@ -191,7 +208,7 @@
     return say(text, display).then((res) => {
       if (myGen !== sayGen || (res && res.interrupted)) return;
       // With the floating window open the user is busy in another app:
-      // don't open the mic by itself - they tap 🎤 in the window when ready.
+      // don't open the mic by itself.
       if (window.FloatGuide && FloatGuide.isOpen()) return;
       startListening();
     });
@@ -201,6 +218,9 @@
   function setMicState(micState) {
     const t = T();
     $('mic').dataset.state = micState;
+    $('mic-panel').dataset.state = micState;
+    document.body.classList.toggle('is-listening', micState === 'listening');
+    if (micState === 'listening') document.body.classList.remove('is-speaking');
     let text = t.micIdle;
     if (micState === 'listening') text = t.micListening;
     else if (micState === 'thinking') text = t.micThinking;
@@ -221,9 +241,7 @@
     const b = document.createElement('button');
     b.type = 'button';
     b.className = 'cat-tile';
-    b.innerHTML = '<span class="cat-ic" aria-hidden="true"></span><span><span class="cat-name"></span><span class="cat-count"></span></span>';
-    b.querySelector('.cat-ic').textContent = cat.icon;
-    b.querySelector('.cat-ic').classList.add('tone-' + (index % 8));
+    b.innerHTML = icon(cat.icon) + '<span class="cat-name"></span><span class="cat-count"></span>';
     b.querySelector('.cat-name').textContent = categoryName(cat);
     b.querySelector('.cat-count').textContent = T().tasksCount(cat.taskIds.length);
     b.addEventListener('click', onClick);
@@ -235,8 +253,7 @@
     const b = document.createElement('button');
     b.type = 'button';
     b.className = 'task-btn';
-    b.innerHTML = '<span class="task-ic" aria-hidden="true"></span><span class="task-label"></span><span class="chev" aria-hidden="true">›</span>';
-    b.querySelector('.task-ic').textContent = task.icon;
+    b.innerHTML = icon(task.icon) + '<span class="task-label"></span>' + icon('chevron-right', 'chev');
     b.querySelector('.task-label').textContent = taskText(task, 'label');
     b.addEventListener('click', onClick);
     return b;
@@ -273,7 +290,7 @@
     const cat = CATS[catId];
     if (!cat) return goHome();
     showScreen('category', () => openCategory(catId));
-    $('category-title').textContent = `${cat.icon} ${categoryName(cat)}`;
+    setIconText($('category-title'), cat.icon, categoryName(cat));
     const list = $('category-tasks');
     list.innerHTML = '';
     cat.taskIds.forEach((id) => {
@@ -289,7 +306,7 @@
     const task = TASKS[taskId];
     state.task = task;
     showScreen('confirm', () => askConfirm(taskId));
-    $('confirm-icon').textContent = task.icon;
+    $('confirm-icon').innerHTML = icon(task.icon);
     state.expect = 'confirm';
     return ask(T().confirm(taskText(task, 'name')));
   }
@@ -338,7 +355,7 @@
   // Learned before: short hint or full steps?
   function askMode() {
     showScreen('mode', askMode);
-    $('mode-icon').textContent = state.task.icon;
+    $('mode-icon').innerHTML = icon(state.task.icon);
     state.expect = 'mode';
     return ask(T().learnedBefore);
   }
@@ -353,7 +370,7 @@
     const devices = Object.keys(state.task.steps);
     if (devices.length === 1) return beginSteps(devices[0]);
     showScreen('device', chooseDevice);
-    $('device-icon').textContent = state.task.icon;
+    $('device-icon').innerHTML = icon(state.task.icon);
     state.expect = 'device';
     return ask(T().device);
   }
@@ -389,8 +406,8 @@
     const text = stepText(task, state.device, state.stepIndex, useShort ? 'short' : state.variant);
 
     showScreen('step', () => renderStep('', state.variant));
-    $('step-task').textContent = `${task.icon} ${taskText(task, 'label')}`;
-    $('step-device').textContent = state.device === 'laptop' ? `💻 ${t.onLaptop}` : `📱 ${t.onPhone}`;
+    setIconText($('step-task'), task.icon, taskText(task, 'label'));
+    setIconText($('step-device'), state.device === 'laptop' ? 'laptop' : 'smartphone', state.device === 'laptop' ? t.onLaptop : t.onPhone);
     $('step-progress').textContent = t.stepOf(state.stepIndex + 1, steps.length);
     $('progress-bar').style.width = `${((state.stepIndex + 1) / steps.length) * 100}%`;
     $('step-text').textContent = text;
@@ -400,7 +417,7 @@
     link.hidden = !step.link;
     if (step.link) {
       link.href = step.link.url;
-      link.textContent = '↗ ' + t.openSite(step.link.site);
+      setIconText(link, 'external-link', t.openSite(step.link.site));
     }
 
     // Yellow safety banner for money tasks; stronger at the payment step.
@@ -518,7 +535,7 @@
       lock: step.paymentStep ? t.floatLock : '',   // the only safety line in the card
       labels: { done: t.stepDone, repeat: t.stepRepeat, simple: t.stepSimple, expand: t.floatExpand, shrink: t.floatShrink },
       // Used by the phone's floating video window:
-      title: `${state.task.icon} ${taskText(state.task, 'label')}`,
+      title: taskText(state.task, 'label'),
       pct: ((state.stepIndex + 1) / steps.length) * 100,
       text: full,
       banner: step.paymentStep ? t.floatLock : '',
@@ -780,7 +797,7 @@
     const done = DATA.tasks.filter((task) => learned[task.id]);
     if (!done.length) {
       const empty = document.createElement('p');
-      empty.className = 'card learned-empty';
+      empty.className = 'learned-empty';
       empty.textContent = t.learnedEmpty;
       list.appendChild(empty);
       return;
@@ -788,9 +805,8 @@
     done.forEach((task) => {
       const info = learned[task.id];
       const row = document.createElement('div');
-      row.className = 'card learned-item';
-      row.innerHTML = '<span class="task-ic" aria-hidden="true"></span><div><strong></strong><div class="meta"></div></div>';
-      row.querySelector('.task-ic').textContent = task.icon;
+      row.className = 'learned-item';
+      row.innerHTML = icon('award') + '<div><strong></strong><div class="meta"></div></div>';
       row.querySelector('strong').textContent = taskText(task, 'label');
       row.querySelector('.meta').textContent = t.learnedMeta(info.count, formatDate(info.lastDate));
       list.appendChild(row);
@@ -828,7 +844,7 @@
     settings.familyNumber = number;
     save(KEY_SETTINGS, settings);
     applyVoiceSettings();
-    $('settings-msg').textContent = '✅ ' + T().saved;
+    $('settings-msg').textContent = T().saved;
     say(T().saved, '');
   }
 
@@ -858,7 +874,21 @@
   //  Wiring
   // =====================================================================
 
+  // The header menu ("Maine seekha", Settings, Home)
+  function closeMenu() {
+    $('menu').hidden = true;
+    $('btn-menu').setAttribute('aria-expanded', 'false');
+  }
+  function toggleMenu() {
+    const open = $('menu').hidden;
+    $('menu').hidden = !open;
+    $('btn-menu').setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+
   function wireButtons() {
+    $('btn-menu').addEventListener('click', (e) => { e.stopPropagation(); toggleMenu(); });
+    document.addEventListener('click', (e) => { if (!e.target.closest('.menu-wrap')) closeMenu(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeMenu(); });
     $('btn-logo').addEventListener('click', () => goHome());
     $('btn-home').addEventListener('click', () => goHome());
     $('btn-learned').addEventListener('click', showLearned);

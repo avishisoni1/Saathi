@@ -36,11 +36,15 @@
   let last = null;            // last data shown, so a new window starts filled in
   let redrawTimer = null;     // keeps the video PiP picture fresh
 
+  // Same warm palette as the main app: off-white, deep indigo, one marigold accent.
   const COLORS = {
-    bg: '#f6f2e9', ink: '#1d2a39', ink2: '#344456', primary: '#2c6862',
-    soft: '#e1eeeb', go: '#2b7a4b', warn: '#fff4cc', warnLine: '#e3c160', line: '#e2dccf',
+    bg: '#fbf7f0', ink: '#1e2a4a', ink2: '#44506b', primary: '#1e2a4a',
+    soft: '#fcebcb', go: '#e8a33d', warn: '#fcebcb', warnLine: '#e8a33d', line: '#e8dfd0',
   };
-  const FONT = '"Segoe UI", "Nirmala UI", "Noto Sans", "Noto Sans Devanagari", system-ui, sans-serif';
+  const FONT = '"Hind", "Nirmala UI", "Noto Sans Devanagari", system-ui, sans-serif';
+  // The mini window is a separate document: load the font and icons by full address.
+  const ORIGIN = root.location.origin;
+  const ICON = (name) => `<svg class="ic" aria-hidden="true"><use href="${ORIGIN}/icons/sprite.svg#${name}"></use></svg>`;
 
   // ---------------------------------------------------------------
   //  1. Laptop: Document Picture-in-Picture
@@ -53,7 +57,10 @@
   const DOC_H_EXPANDED = 340;
 
   const DOC_CSS = `
+    @font-face { font-family: "Hind"; src: url("${ORIGIN}/fonts/Hind-SemiBold.ttf") format("truetype"); font-weight: 600; }
+    @font-face { font-family: "Hind"; src: url("${ORIGIN}/fonts/Hind-Bold.ttf") format("truetype"); font-weight: 700; }
     * { box-sizing: border-box; }
+    .ic { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; vertical-align: -3px; }
     html, body { height: 100%; }
     body { margin: 0; font-family: ${FONT}; background: ${COLORS.bg}; color: ${COLORS.ink};
            display: flex; flex-direction: column; padding: 10px 12px; gap: 6px; }
@@ -69,7 +76,7 @@
     button { font: inherit; font-size: 16px; font-weight: 700; min-height: 46px; padding: 2px 6px; border-radius: 12px;
              border: 2px solid ${COLORS.line}; background: #fff; color: ${COLORS.ink}; cursor: pointer; line-height: 1.15; }
     button:focus-visible { outline: 3px solid #e0a63a; outline-offset: 2px; }
-    .go { background: ${COLORS.go}; border-color: ${COLORS.go}; color: #fff; font-size: 18px; }
+    .go { background: ${COLORS.go}; border-color: ${COLORS.go}; color: ${COLORS.ink}; font-size: 18px; }
     [hidden] { display: none !important; }
   `;
 
@@ -126,13 +133,15 @@
     d.documentElement.lang = data.lang || 'hi';
     d.getElementById('f-progress').textContent = data.progress || '';
     const lock = d.getElementById('f-lock');
-    lock.textContent = data.lock || '';
+    lock.innerHTML = data.lock ? ICON('lock') : '';
+    if (data.lock) lock.appendChild(d.createTextNode(' ' + data.lock));
     lock.hidden = !data.lock;
     const text = d.getElementById('f-text');
     text.textContent = expanded ? (data.full || data.short || '') : (data.short || data.full || '');
     text.className = 'text ' + (expanded ? 'full' : 'clamp');
     const exp = d.getElementById('f-expand');
-    exp.textContent = expanded ? '⤡ ' + (labels.shrink || '') : '⤢ ' + (labels.expand || '');
+    exp.innerHTML = ICON(expanded ? 'minimize-2' : 'maximize-2');
+    exp.appendChild(d.createTextNode(' ' + (expanded ? labels.shrink || '' : labels.expand || '')));
     exp.setAttribute('aria-expanded', expanded ? 'true' : 'false');
     d.getElementById('f-done').textContent = labels.done || '';
     d.getElementById('f-repeat').textContent = labels.repeat || '';
@@ -230,7 +239,7 @@
     ctx.fillText(data.progress || '', pad, 72);
     ctx.fillStyle = 'rgba(255,255,255,0.3)';
     ctx.fillRect(pad, 118, W - pad * 2, 12);
-    ctx.fillStyle = '#fff';
+    ctx.fillStyle = COLORS.go;   // marigold progress
     ctx.fillRect(pad, 118, ((W - pad * 2) * (data.pct || 0)) / 100, 12);
 
     let y = 176;
@@ -266,7 +275,7 @@
     // How to use the floating window
     ctx.fillStyle = COLORS.soft;
     ctx.fillRect(0, H - bottomArea + 10, W, bottomArea);
-    ctx.fillStyle = COLORS.primary;
+    ctx.fillStyle = COLORS.ink;
     ctx.font = `700 30px ${FONT}`;
     wrap(data.hint || '', W - pad * 2).slice(0, 2).forEach((l, i) => ctx.fillText(l, pad, H - bottomArea + 24 + i * 36));
   }

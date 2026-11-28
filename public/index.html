@@ -5,47 +5,57 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Saathi - a calm voice guide that helps older people learn phone and laptop tasks at their own pace.">
   <title>Saathi · साथी</title>
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🙏</text></svg>">
+  <link rel="icon" href="avatar.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/Hind-Regular.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <!-- ============ Header: logo, navigation, language switch ============ -->
+  <!-- Icons: <svg class="icon"><use href="icons/sprite.svg#name"></use></svg> (Lucide, bundled locally) -->
+
+  <!-- ============ Header: logo, 112, language, text size, menu ============ -->
   <header class="site-header">
     <div class="container header-inner">
       <button class="logo" id="btn-logo" type="button" aria-label="Saathi home">
-        <span class="logo-mark" aria-hidden="true">🙏</span>
-        <span class="logo-text">
-          <span class="logo-name">Saathi <span class="logo-dev">साथी</span></span>
-          <span class="logo-tag" data-t="tagline"></span>
-        </span>
+        <span class="avatar avatar-sm"><img src="avatar.svg" alt=""></span>
+        <span class="logo-name">Saathi</span>
       </button>
 
-      <nav class="nav" aria-label="Main">
-        <button class="nav-link" id="btn-home" type="button" data-nav="home">
-          <span class="nav-ic" aria-hidden="true">🏠</span><span class="nav-label" data-t="navHome"></span>
-        </button>
-        <button class="nav-link" id="btn-learned" type="button" data-nav="learned">
-          <span class="nav-ic" aria-hidden="true">📒</span><span class="nav-label" data-t="navLearned"></span>
-        </button>
-        <button class="nav-link" id="btn-settings" type="button" data-nav="settings">
-          <span class="nav-ic" aria-hidden="true">⚙️</span><span class="nav-label" data-t="navSettings"></span>
-        </button>
-      </nav>
-
-      <!-- Emergency: always one tap away, on every screen -->
-      <button class="btn-112" id="btn-112" type="button"><span aria-hidden="true">🚨</span> 112</button>
-
       <div class="header-tools">
+        <!-- Emergency: always one tap away, on every screen -->
+        <button class="btn-112" id="btn-112" type="button">
+          <svg class="icon" aria-hidden="true"><use href="icons/sprite.svg#phone-call"></use></svg> 112
+        </button>
+
         <div class="lang-switch" role="group" aria-label="भाषा / Language">
+          <button type="button" data-lang="hinglish" lang="en">Hinglish</button>
           <button type="button" data-lang="hi" lang="hi">हिन्दी</button>
           <button type="button" data-lang="en" lang="en">English</button>
-          <button type="button" data-lang="hinglish" lang="en">Hinglish</button>
         </div>
+
         <!-- Text size, like the A / A+ / A++ on government websites -->
         <div class="size-switch" id="text-size" role="group">
           <button type="button" data-size="1" class="sz-1">A</button>
           <button type="button" data-size="1.15" class="sz-2">A+</button>
           <button type="button" data-size="1.3" class="sz-3">A++</button>
+        </div>
+
+        <!-- "What I learned" and Settings live in a simple menu -->
+        <div class="menu-wrap">
+          <button class="menu-btn" id="btn-menu" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="menu">
+            <svg class="icon" aria-hidden="true"><use href="icons/sprite.svg#menu"></use></svg>
+            <span data-t="menu"></span>
+          </button>
+          <div class="menu" id="menu" hidden>
+            <button type="button" id="btn-home" data-nav="home">
+              <svg class="icon" aria-hidden="true"><use href="icons/sprite.svg#house"></use></svg><span data-t="navHome"></span>
+            </button>
+            <button type="button" id="btn-learned" data-nav="learned">
+              <svg class="icon" aria-hidden="true"><use href="icons/sprite.svg#book-marked"></use></svg><span data-t="navLearned"></span>
+            </button>
+            <button type="button" id="btn-settings" data-nav="settings">
+              <svg class="icon" aria-hidden="true"><use href="icons/sprite.svg#settings"></use></svg><span data-t="navSettings"></span>
+            </button>
+          </div>
         </div>
       </div>
     </div>
@@ -54,217 +64,231 @@
   <main class="container main">
     <!-- Shared pieces: app.js moves these into the .say-slot / .mic-slot of the current screen. -->
     <div class="say" id="say" aria-live="polite" hidden>
-      <span class="say-avatar" aria-hidden="true">🙏</span>
+      <span class="avatar"><img src="avatar.svg" alt=""></span>
       <p class="say-text" id="say-text"></p>
     </div>
 
-    <div class="mic-panel" id="mic-panel">
+    <div class="mic-panel" id="mic-panel" data-state="idle">
       <button class="mic" id="mic" type="button" data-state="idle">
-        <span class="mic-icon" aria-hidden="true">🎤</span>
+        <svg class="icon mic-icon" aria-hidden="true"><use href="icons/sprite.svg#mic"></use></svg>
       </button>
       <p class="mic-status" id="mic-status"></p>
       <p class="heard" id="heard" hidden><span data-t="heard"></span> <strong id="heard-text"></strong></p>
       <p class="taponly" id="taponly" hidden data-t="tapOnlyBox"></p>
     </div>
 
-    <!-- ============ Home ============ -->
+    <!-- ============ Home: the mic is the hero ============ -->
     <section class="screen" id="screen-home" hidden>
-      <div class="home-grid">
-        <div class="card hero">
-          <h1 class="hero-title" data-t="homeTitle"></h1>
-          <div class="say-slot"></div>
-          <div class="mic-slot"></div>
-          <p class="hint" data-t="homeHint"></p>
-        </div>
-        <div class="home-cats">
-          <h2 class="section-title" data-t="orPick"></h2>
-          <div class="cat-grid" id="home-categories"></div>
-        </div>
+      <div class="home-hero">
+        <div class="say-slot say-hero"></div>
+        <div class="mic-slot mic-hero"></div>
+        <p class="hero-caption" data-t="heroCaption"></p>
+        <p class="hint" data-t="homeHint"></p>
       </div>
+      <section class="home-cats" aria-labelledby="cats-title">
+        <h2 class="section-title" id="cats-title" data-t="orPick"></h2>
+        <div class="cat-grid" id="home-categories"></div>
+      </section>
     </section>
 
     <!-- ============ Category: its tasks ============ -->
-    <section class="screen" id="screen-category" hidden>
-      <div class="page-head">
-        <button class="link-back" type="button" data-go="home">← <span data-t="back"></span></button>
-        <h1 class="page-title" id="category-title"></h1>
-      </div>
-      <div class="two-col">
-        <div class="card side">
-          <div class="say-slot"></div>
-          <div class="mic-slot"></div>
-        </div>
-        <div class="task-list" id="category-tasks"></div>
-      </div>
+    <section class="screen narrow" id="screen-category" hidden>
+      <button class="link-back" type="button" data-go="home">
+        <svg class="icon" aria-hidden="true"><use href="icons/sprite.svg#arrow-left"></use></svg> <span data-t="back"></span>
+      </button>
+      <h1 class="page-title" id="category-title"></h1>
+      <div class="say-slot"></div>
+      <div class="task-list" id="category-tasks"></div>
+      <div class="mic-slot mic-compact"></div>
     </section>
 
     <!-- ============ Confirm what we understood ============ -->
-    <section class="screen screen-center" id="screen-confirm" hidden>
-      <div class="card dialog">
-        <div class="dialog-icon" id="confirm-icon" aria-hidden="true"></div>
-        <div class="say-slot"></div>
-        <div class="btn-row">
-          <button class="btn btn-go" id="confirm-yes" type="button">👍 <span data-t="yes"></span></button>
-          <button class="btn btn-soft" id="confirm-no" type="button">✋ <span data-t="no"></span></button>
-        </div>
-        <div class="mic-slot"></div>
+    <section class="screen narrow center" id="screen-confirm" hidden>
+      <div class="dialog-icon" id="confirm-icon" aria-hidden="true"></div>
+      <div class="say-slot"></div>
+      <div class="btn-row">
+        <button class="btn btn-done" id="confirm-yes" type="button">
+          <svg class="icon" aria-hidden="true"><use href="icons/sprite.svg#thumbs-up"></use></svg> <span data-t="yes"></span>
+        </button>
+        <button class="btn btn-soft" id="confirm-no" type="button">
+          <svg class="icon" aria-hidden="true"><use href="icons/sprite.svg#x"></use></svg> <span data-t="no"></span>
+        </button>
       </div>
+      <div class="mic-slot mic-compact"></div>
     </section>
 
     <!-- ============ Choose: ambiguous request or nothing matched ============ -->
-    <section class="screen" id="screen-choose" hidden>
-      <div class="two-col">
-        <div class="card side">
-          <div class="say-slot"></div>
-          <div class="mic-slot"></div>
-        </div>
-        <div>
-          <div class="task-list" id="choose-options"></div>
-          <div class="cat-grid" id="choose-categories"></div>
-        </div>
-      </div>
+    <section class="screen narrow" id="screen-choose" hidden>
+      <div class="say-slot"></div>
+      <div class="task-list" id="choose-options"></div>
+      <div class="cat-grid" id="choose-categories"></div>
+      <div class="mic-slot mic-compact"></div>
     </section>
 
     <!-- ============ Learned before: short hint or full steps? ============ -->
-    <section class="screen screen-center" id="screen-mode" hidden>
-      <div class="card dialog">
-        <div class="dialog-icon" id="mode-icon" aria-hidden="true"></div>
-        <div class="say-slot"></div>
-        <div class="btn-row">
-          <button class="btn btn-go" id="mode-short" type="button">💡 <span data-t="modeShort"></span></button>
-          <button class="btn btn-soft" id="mode-full" type="button">📋 <span data-t="modeFull"></span></button>
-        </div>
-        <div class="mic-slot"></div>
+    <section class="screen narrow center" id="screen-mode" hidden>
+      <div class="dialog-icon" id="mode-icon" aria-hidden="true"></div>
+      <div class="say-slot"></div>
+      <div class="btn-row">
+        <button class="btn btn-done" id="mode-short" type="button">
+          <svg class="icon" aria-hidden="true"><use href="icons/sprite.svg#lightbulb"></use></svg> <span data-t="modeShort"></span>
+        </button>
+        <button class="btn btn-soft" id="mode-full" type="button">
+          <svg class="icon" aria-hidden="true"><use href="icons/sprite.svg#list-ordered"></use></svg> <span data-t="modeFull"></span>
+        </button>
       </div>
+      <div class="mic-slot mic-compact"></div>
     </section>
 
     <!-- ============ Which device? ============ -->
-    <section class="screen screen-center" id="screen-device" hidden>
-      <div class="card dialog">
-        <div class="dialog-icon" id="device-icon" aria-hidden="true"></div>
-        <div class="say-slot"></div>
-        <div class="btn-row">
-          <button class="btn btn-soft btn-device" id="device-phone" type="button"><span class="big-emoji" aria-hidden="true">📱</span><span data-t="phone"></span></button>
-          <button class="btn btn-soft btn-device" id="device-laptop" type="button"><span class="big-emoji" aria-hidden="true">💻</span><span data-t="laptop"></span></button>
-        </div>
-        <div class="mic-slot"></div>
+    <section class="screen narrow center" id="screen-device" hidden>
+      <div class="dialog-icon" id="device-icon" aria-hidden="true"></div>
+      <div class="say-slot"></div>
+      <div class="btn-row">
+        <button class="btn btn-soft btn-device" id="device-phone" type="button">
+          <svg class="icon icon-xl" aria-hidden="true"><use href="icons/sprite.svg#smartphone"></use></svg><span data-t="phone"></span>
+        </button>
+        <button class="btn btn-soft btn-device" id="device-laptop" type="button">
+          <svg class="icon icon-xl" aria-hidden="true"><use href="icons/sprite.svg#laptop"></use></svg><span data-t="laptop"></span>
+        </button>
       </div>
+      <div class="mic-slot mic-compact"></div>
     </section>
 
     <!-- ============ One step at a time ============ -->
-    <section class="screen" id="screen-step" hidden>
-      <div class="step-head">
-        <div class="step-meta">
-          <span class="step-task" id="step-task"></span>
-          <span class="chip" id="step-device"></span>
-        </div>
-        <p class="step-progress" id="step-progress"></p>
-        <div class="progress" aria-hidden="true"><div class="progress-bar" id="progress-bar"></div></div>
-      </div>
-
-      <!-- Keep the steps floating on top of other apps / tabs -->
-      <div class="float-box" id="float-box" hidden>
-        <button class="btn btn-float" id="float-btn" type="button"><span aria-hidden="true">🪟</span> <span data-t="floatBtn"></span></button>
-        <p class="note" data-t="floatNote"></p>
-      </div>
-
+    <section class="screen narrow" id="screen-step" hidden>
       <div class="banner" id="money-banner" hidden>
-        <span aria-hidden="true">🔒</span> <span id="money-banner-text"></span>
+        <svg class="icon" aria-hidden="true"><use href="icons/sprite.svg#lock"></use></svg> <span id="money-banner-text"></span>
       </div>
 
-      <div class="step-grid">
-        <div class="card step-card">
-          <div class="say-slot"></div>
-          <p class="instruction" id="step-text"></p>
-          <!-- Official website for this step (only on steps that use one) -->
-          <a class="btn btn-site" id="step-link" target="_blank" rel="noopener" hidden></a>
-          <div class="help-box" id="help-box" hidden>
-            <button class="btn btn-family" id="family-btn" type="button">📞 <span data-t="family"></span></button>
-            <p class="note" id="help-note"></p>
-          </div>
+      <div class="step-top">
+        <span class="step-task" id="step-task"></span>
+        <span class="chip" id="step-device"></span>
+      </div>
+      <p class="step-progress" id="step-progress"></p>
+      <div class="progress" aria-hidden="true"><div class="progress-bar" id="progress-bar"></div></div>
+
+      <div class="say-slot"></div>
+      <p class="instruction" id="step-text"></p>
+
+      <!-- Official website for this step (only on steps that use one) -->
+      <a class="btn btn-site" id="step-link" target="_blank" rel="noopener" hidden></a>
+
+      <!-- ONE main action -->
+      <button class="btn btn-done btn-wide" id="step-done" type="button">
+        <svg class="icon" aria-hidden="true"><use href="icons/sprite.svg#check"></use></svg> <span data-t="stepDone"></span>
+      </button>
+
+      <!-- Quiet secondary actions -->
+      <div class="quiet-row">
+        <button class="quiet" id="step-repeat" type="button">
+          <svg class="icon" aria-hidden="true"><use href="icons/sprite.svg#rotate-ccw"></use></svg> <span data-t="stepRepeat"></span>
+        </button>
+        <span class="sep" aria-hidden="true">·</span>
+        <button class="quiet" id="step-simple" type="button">
+          <svg class="icon" aria-hidden="true"><use href="icons/sprite.svg#circle-help"></use></svg> <span data-t="stepSimple"></span>
+        </button>
+        <span class="sep" aria-hidden="true">·</span>
+        <button class="quiet" id="step-back" type="button">
+          <svg class="icon" aria-hidden="true"><use href="icons/sprite.svg#arrow-left"></use></svg> <span data-t="stepBack"></span>
+        </button>
+      </div>
+
+      <div class="help-box" id="help-box" hidden>
+        <button class="btn btn-soft" id="family-btn" type="button">
+          <svg class="icon" aria-hidden="true"><use href="icons/sprite.svg#phone-call"></use></svg> <span data-t="family"></span>
+        </button>
+        <p class="note" id="help-note"></p>
+      </div>
+
+      <div class="step-foot">
+        <div class="mic-slot mic-compact"></div>
+        <div class="float-box" id="float-box" hidden>
+          <button class="quiet" id="float-btn" type="button">
+            <svg class="icon" aria-hidden="true"><use href="icons/sprite.svg#picture-in-picture-2"></use></svg> <span data-t="floatBtn"></span>
+          </button>
+          <p class="note" data-t="floatNote"></p>
         </div>
-
-        <aside class="card actions">
-          <button class="btn btn-go btn-tall" id="step-done" type="button">✅ <span data-t="stepDone"></span></button>
-          <button class="btn btn-soft" id="step-repeat" type="button">🔁 <span data-t="stepRepeat"></span></button>
-          <button class="btn btn-soft" id="step-simple" type="button">🤔 <span data-t="stepSimple"></span></button>
-          <button class="btn btn-ghost" id="step-back" type="button">← <span data-t="stepBack"></span></button>
-          <div class="mic-slot mic-compact"></div>
-          <p class="keys" data-t="keys"></p>
-        </aside>
       </div>
+      <p class="keys" data-t="keys"></p>
     </section>
 
     <!-- ============ Emergency: one huge Call 112 button ============ -->
-    <section class="screen screen-center" id="screen-emergency" hidden>
-      <div class="emergency">
-        <div class="say-slot"></div>
-        <a class="call-112" id="call-112" href="tel:112"><span aria-hidden="true">📞</span> <span data-t="emCall"></span></a>
-        <p class="note" data-t="emNote"></p>
-        <button class="link-back" type="button" data-go="home">← <span data-t="emBack"></span></button>
-      </div>
+    <section class="screen narrow center" id="screen-emergency" hidden>
+      <div class="say-slot"></div>
+      <a class="call-112" id="call-112" href="tel:112">
+        <svg class="icon icon-xl" aria-hidden="true"><use href="icons/sprite.svg#phone-call"></use></svg> <span data-t="emCall"></span>
+      </a>
+      <p class="note" data-t="emNote"></p>
+      <button class="link-back" type="button" data-go="home">
+        <svg class="icon" aria-hidden="true"><use href="icons/sprite.svg#arrow-left"></use></svg> <span data-t="emBack"></span>
+      </button>
     </section>
 
     <!-- ============ Done ============ -->
-    <section class="screen screen-center" id="screen-done" hidden>
-      <div class="card dialog dialog-done">
-        <div class="dialog-icon" aria-hidden="true">🎉</div>
-        <div class="say-slot"></div>
-        <div class="btn-row">
-          <button class="btn btn-go" id="more-yes" type="button">👍 <span data-t="moreYes"></span></button>
-          <button class="btn btn-soft" id="more-no" type="button">🙏 <span data-t="moreNo"></span></button>
-        </div>
-        <div class="mic-slot"></div>
+    <section class="screen narrow center" id="screen-done" hidden>
+      <div class="dialog-icon success" aria-hidden="true"><svg class="icon"><use href="icons/sprite.svg#party-popper"></use></svg></div>
+      <div class="say-slot"></div>
+      <div class="btn-row">
+        <button class="btn btn-done" id="more-yes" type="button">
+          <svg class="icon" aria-hidden="true"><use href="icons/sprite.svg#thumbs-up"></use></svg> <span data-t="moreYes"></span>
+        </button>
+        <button class="btn btn-soft" id="more-no" type="button">
+          <svg class="icon" aria-hidden="true"><use href="icons/sprite.svg#house"></use></svg> <span data-t="moreNo"></span>
+        </button>
       </div>
+      <div class="mic-slot mic-compact"></div>
     </section>
 
     <!-- ============ What I learned ============ -->
-    <section class="screen" id="screen-learned" hidden>
-      <div class="page-head">
-        <button class="link-back" type="button" data-go="back">← <span data-t="back"></span></button>
-        <h1 class="page-title">📒 <span data-t="learnedTitle"></span></h1>
-      </div>
+    <section class="screen narrow" id="screen-learned" hidden>
+      <button class="link-back" type="button" data-go="back">
+        <svg class="icon" aria-hidden="true"><use href="icons/sprite.svg#arrow-left"></use></svg> <span data-t="back"></span>
+      </button>
+      <h1 class="page-title"><svg class="icon" aria-hidden="true"><use href="icons/sprite.svg#book-marked"></use></svg> <span data-t="learnedTitle"></span></h1>
       <div class="say-slot"></div>
-      <div class="learned-grid" id="learned-list"></div>
+      <div class="learned-list" id="learned-list"></div>
     </section>
 
     <!-- ============ Settings ============ -->
-    <section class="screen" id="screen-settings" hidden>
-      <div class="page-head">
-        <button class="link-back" type="button" data-go="back">← <span data-t="back"></span></button>
-        <h1 class="page-title">⚙️ <span data-t="settingsTitle"></span></h1>
-      </div>
+    <section class="screen narrow" id="screen-settings" hidden>
+      <button class="link-back" type="button" data-go="back">
+        <svg class="icon" aria-hidden="true"><use href="icons/sprite.svg#arrow-left"></use></svg> <span data-t="back"></span>
+      </button>
+      <h1 class="page-title"><svg class="icon" aria-hidden="true"><use href="icons/sprite.svg#settings"></use></svg> <span data-t="settingsTitle"></span></h1>
 
-      <div class="settings-grid">
-        <fieldset class="card field">
-          <legend data-t="setLang"></legend>
-          <label class="choice"><input type="radio" name="lang" value="hi"> <span lang="hi">हिन्दी</span></label>
-          <label class="choice"><input type="radio" name="lang" value="en"> English</label>
-          <label class="choice"><input type="radio" name="lang" value="hinglish"> Hinglish</label>
-        </fieldset>
+      <fieldset class="field">
+        <legend data-t="setLang"></legend>
+        <label class="choice"><input type="radio" name="lang" value="hinglish"> Hinglish</label>
+        <label class="choice"><input type="radio" name="lang" value="hi"> <span lang="hi">हिन्दी</span></label>
+        <label class="choice"><input type="radio" name="lang" value="en"> English</label>
+      </fieldset>
 
-        <fieldset class="card field">
-          <legend data-t="setSpeed"></legend>
-          <label class="choice"><input type="radio" name="speed" value="slow"> <span data-t="slow"></span></label>
-          <label class="choice"><input type="radio" name="speed" value="normal"> <span data-t="normal"></span></label>
-        </fieldset>
+      <fieldset class="field">
+        <legend data-t="setSpeed"></legend>
+        <label class="choice"><input type="radio" name="speed" value="slow"> <span data-t="slow"></span></label>
+        <label class="choice"><input type="radio" name="speed" value="normal"> <span data-t="normal"></span></label>
+      </fieldset>
 
-        <div class="card field field-wide">
-          <label for="family-number" class="legend" data-t="setFamily"></label>
-          <input id="family-number" type="tel" inputmode="tel" autocomplete="off" data-t-ph="familyPh">
-          <p class="note" data-t="familyNote"></p>
-        </div>
+      <div class="field">
+        <label for="family-number" class="legend" data-t="setFamily"></label>
+        <input id="family-number" type="tel" inputmode="tel" autocomplete="off" data-t-ph="familyPh">
+        <p class="note" data-t="familyNote"></p>
       </div>
 
       <div class="settings-actions">
-        <button class="btn btn-go" id="settings-save" type="button">💾 <span data-t="save"></span></button>
+        <button class="btn btn-done" id="settings-save" type="button">
+          <svg class="icon" aria-hidden="true"><use href="icons/sprite.svg#save"></use></svg> <span data-t="save"></span>
+        </button>
         <p class="note" id="settings-msg" aria-live="polite"></p>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
-    <div class="container"><span aria-hidden="true">🔒</span> <span data-t="footer"></span></div>
+    <div class="container">
+      <svg class="icon" aria-hidden="true"><use href="icons/sprite.svg#lock"></use></svg> <span data-t="footer"></span>
+    </div>
   </footer>
 
   <script src="i18n.js"></script>
