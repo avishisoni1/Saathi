@@ -2,7 +2,7 @@
 
 **Saathi** is a calm voice guide that helps older people (60+) in India learn everyday phone and laptop tasks at their own pace: WhatsApp video calls, UPI payments, bills, medicine alarms, eSanjeevani, Jeevan Pramaan, train tickets, online classes, YouTube, bigger text and staying safe from fraud calls.
 
-On the first visit you choose a language: **हिन्दी** (Devanagari), **English** or **Hinglish** (Hindi in Roman letters). You can switch at any time from the top bar, even in the middle of a task.
+Saathi starts in **Hinglish** (Hindi in Roman letters). The switch in the top bar changes it to **हिन्दी** (Devanagari) or **English** at any time, even in the middle of a task.
 
 Saathi **never does the task for you**. It says one step in your language, waits while you do it with your own hands, and moves on only when you say *"ho gaya"*. No timers, no rushing, never "galat".
 

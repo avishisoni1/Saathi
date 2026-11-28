@@ -102,7 +102,7 @@
     $('mic').setAttribute('aria-label', t.micAria);
     $('text-size').setAttribute('aria-label', t.textSize);
     document.querySelectorAll('.lang-switch [data-lang]').forEach((b) => {
-      const on = !!settings.language && b.dataset.lang === state.lang;
+      const on = b.dataset.lang === state.lang;
       b.classList.toggle('active', on);
       b.setAttribute('aria-pressed', on ? 'true' : 'false');
     });
@@ -113,13 +113,12 @@
   // Change language: save it, update every word, and redraw the current screen.
   function setLanguage(lang) {
     if (!LANGS.includes(lang)) return;
-    const firstTime = !settings.language;
     state.lang = lang;
     settings.language = lang;
     save(KEY_SETTINGS, settings);
     if (hasVoice()) Voice.setLang(lang);
     applyStaticText();
-    if (firstTime || state.screen === 'language' || !state.rerender) return goHome();
+    if (!state.rerender) return goHome();
     state.rerender();
   }
 
@@ -257,12 +256,6 @@
   // =====================================================================
   //  Screens
   // =====================================================================
-
-  // First visit: pick a language (no speech yet - the browser needs a tap first).
-  function showLanguagePicker() {
-    showScreen('language');
-    state.expect = null;
-  }
 
   // Step 1 - Home. The user taps the mic (or presses Space) to speak.
   // `listenAfter` = start listening right away (after "Nahi" or "Kuch aur seekhna hai? Haan").
@@ -730,7 +723,8 @@
     try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) { /* not saved, app still works */ }
   }
 
-  let settings = Object.assign({ language: '', speed: 'slow', familyNumber: '', textSize: 1 }, load(KEY_SETTINGS, {}));
+  // Hinglish is the default; the switch in the top bar changes it any time.
+  let settings = Object.assign({ language: 'hinglish', speed: 'slow', familyNumber: '', textSize: 1 }, load(KEY_SETTINGS, {}));
 
   // Text size: A / A+ / A++ (like on government websites). Scales the page.
   const TEXT_SIZES = [1, 1.15, 1.3];
@@ -852,7 +846,7 @@
   function goBack() {
     const target = state.prevScreen;
     if (target === 'step' && state.task && state.device) return renderStep('', state.variant);
-    if (!state.task || ['home', 'learned', 'settings', 'language', null].includes(target)) return goHome();
+    if (!state.task || ['home', 'learned', 'settings', null].includes(target)) return goHome();
     if (target === 'confirm') return askConfirm(state.task.id);
     if (target === 'mode') return askMode();
     if (target === 'device') return chooseDevice();
@@ -865,8 +859,8 @@
   // =====================================================================
 
   function wireButtons() {
-    $('btn-logo').addEventListener('click', () => (settings.language ? goHome() : showLanguagePicker()));
-    $('btn-home').addEventListener('click', () => (settings.language ? goHome() : showLanguagePicker()));
+    $('btn-logo').addEventListener('click', () => goHome());
+    $('btn-home').addEventListener('click', () => goHome());
     $('btn-learned').addEventListener('click', showLearned);
     $('btn-settings').addEventListener('click', showSettings);
     $('btn-112').addEventListener('click', showEmergency);
@@ -966,8 +960,7 @@
     Matcher.init(DATA);
     applyStaticText();
 
-    if (settings.language) goHome();
-    else showLanguagePicker();
+    goHome();
   }
 
   init();

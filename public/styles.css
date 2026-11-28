@@ -367,51 +367,6 @@ input:focus-visible {
 .mic-compact .mic-status { flex: 1 1 180px; margin: 0; text-align: left; font-size: 20px; }
 .mic-compact .heard { flex-basis: 100%; }
 
-/* ================= Language picker (first visit) ================= */
-.lang-hero { max-width: 980px; margin: 12px auto 0; text-align: center; }
-.lang-logo {
-  display: inline-grid;
-  place-items: center;
-  width: 96px;
-  height: 96px;
-  border-radius: 28px;
-  background: var(--surface);
-  box-shadow: var(--shadow);
-  font-size: 56px;
-}
-.lang-title { margin: 18px 0 6px; font-size: 48px; color: var(--primary); }
-.lang-lead { margin: 0 0 32px; font-size: 26px; color: var(--ink-2); }
-.lang-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
-.lang-card {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 8px;
-  padding: 32px 20px;
-  background: var(--surface);
-  border: 2px solid var(--line);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow);
-  font-size: 22px;
-  color: var(--ink-2);
-  cursor: pointer;
-  transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s;
-}
-.lang-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-hover); border-color: var(--primary-2); }
-.lang-card strong { font-size: 32px; color: var(--ink); }
-.lang-glyph {
-  display: grid;
-  place-items: center;
-  width: 84px;
-  height: 84px;
-  border-radius: 50%;
-  background: var(--primary-soft);
-  color: var(--primary);
-  font-size: 40px;
-  font-weight: 800;
-}
-.lang-note { margin-top: 28px; font-size: 20px; color: var(--ink-2); }
-
 /* ================= Home ================= */
 .home-grid {
   display: grid;
@@ -670,7 +625,7 @@ input[type="tel"]:focus { border-color: var(--primary-2); }
   .size-switch button { min-width: 40px; padding: 4px 6px; }
   .main { padding-top: 20px; }
   .card, .dialog, .step-card { padding: 22px; }
-  .learned-grid, .settings-grid, .lang-cards { grid-template-columns: 1fr; }
+  .learned-grid, .settings-grid { grid-template-columns: 1fr; }
   .cat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
   .cat-tile { min-height: 150px; }
   .cat-name { font-size: 22px; }
