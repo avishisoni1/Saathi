@@ -253,17 +253,25 @@
     save(KEY_TIP, true);
   }
 
-  // Say a question, then start listening for the answer automatically
-  // (unless something else happened meanwhile, or we are in tap-only mode).
+  // Say something and wait for the user.
+  // Only on a task step does the mic open by itself: 2 seconds after Saathi
+  // finishes speaking, for up to 10 seconds, listening only for step commands.
+  // Everywhere else (Home, questions, describing a problem) the mic opens
+  // only when the user taps it or presses Space.
+  const AUTO_LISTEN_DELAY_MS = 2000;
+  const AUTO_LISTEN_WINDOW_MS = 10000;
   function ask(text, display) {
     const myGen = sayGen + 1;
     return say(text, display).then((res) => {
       if (myGen !== sayGen || (res && res.interrupted)) return;
-      // With the floating window open the user is busy in another app:
-      // don't open the mic by itself.
-      if (window.FloatGuide && FloatGuide.isOpen()) return;
+      if (state.expect !== 'step') return;
+      if (settings.autoListen === 'off') return;                // turned off in Settings
       if (state.mic !== 'granted') return;   // never pop up the permission box unasked
-      startListening();
+      if (window.FloatGuide && FloatGuide.isOpen()) return;    // busy in another app
+      setTimeout(() => {
+        if (myGen !== sayGen || state.expect !== 'step' || Voice.isListening()) return;
+        startListening(false, true);
+      }, AUTO_LISTEN_DELAY_MS);
     });
   }
 
@@ -286,7 +294,7 @@
     let text = t.micIdle;
     if (micState === 'listening') text = t.micListening;
     else if (micState === 'thinking') text = t.micThinking;
-    else if (state.screen === 'step') text = t.micStepIdle;
+    else if (state.screen === 'step') text = state.mic === 'granted' ? t.micStepIdle : t.micIdle;
     $('mic-status').textContent = text;
     pushFloat();
   }
@@ -954,7 +962,7 @@
   function micTapped() {
     if (state.mic === 'denied') return showMicBlocked();
     if (state.tapOnly || !hasVoice()) return;
-    if (Voice.isListening()) {          // second tap = stop listening
+    if (Voice.isListening() && !state.autoListening) {   // second tap = stop listening
       Voice.stopListening();
       setMicState('idle');
       return;
@@ -972,7 +980,8 @@
 
   // `userAsked` = the user tapped the mic. Without it, Saathi only listens by
   // itself when the mic permission is already granted.
-  async function startListening(userAsked) {
+  let listenGen = 0;   // changes every time a new listening session starts
+  async function startListening(userAsked, auto) {
     if (state.tapOnly || !hasVoice() || !Voice.canListen || !state.expect) return;
     if (!userAsked && state.mic !== 'granted') return;
     // A hidden tab cannot use the mic.
@@ -983,7 +992,9 @@
     Voice.stopSpeaking();
     document.body.classList.remove('is-speaking');
     const expect = state.expect;
+    listenGen++;
     setMicState('listening');
+    if (auto) return autoListenStep(expect);
 
     const res = await Voice.listen({ onInterim: showHeard });
 
@@ -999,6 +1010,47 @@
     if (!res.ok) return handleListenError(res.reason, expect);
     markMicAllowed();                              // heard something: the mic works
     handleHeard(res.alternatives, expect);
+  }
+
+  // Automatic listening during a step: react ONLY to the five step commands
+  // (ho gaya, phir se, samajh nahi aaya, ruko, peeche) said as a short phrase.
+  // Everything else - TV, other people talking, silence - is ignored without
+  // a word or a sound, and the mic quietly closes after 10 seconds.
+  const AUTO_COMMANDS = ['done', 'repeat', 'simple', 'stop', 'back'];
+  const isShort = (x) => x.split(/\s+/).length <= 4;
+  async function autoListenStep(expect) {
+    const until = Date.now() + AUTO_LISTEN_WINDOW_MS;
+    const myListen = listenGen;
+    state.autoListening = true;
+    try {
+      await autoListenLoop(expect, until);
+    } finally {
+      state.autoListening = false;
+      // Back to idle - unless a mic tap already started a new session.
+      if (myListen === listenGen && Voice.isListening() === false) setMicState('idle');
+    }
+  }
+  async function autoListenLoop(expect, until) {
+    while (Date.now() < until - 500) {
+      const res = await Voice.listen({ continuous: true, timeoutMs: until - Date.now() });
+      if (state.expect !== expect) return;                       // screen changed meanwhile
+      if (!res.ok) {
+        if (res.reason === 'aborted') return;   // a tap or a new screen took over
+        if (res.reason === 'denied') { state.mic = 'denied'; break; }
+        if (res.reason !== 'no-speech') break;                    // network etc.: stop quietly
+        continue;
+      }
+      const texts = res.alternatives.map((a) => a.transcript).filter(Boolean).filter(isShort);
+      const cmd = texts.length ? Matcher.detectCommand(texts) : null;
+      if (cmd && AUTO_COMMANDS.includes(cmd)) {
+        setMicState('idle');
+        showHeard(texts[0]);
+        markMicAllowed();
+        return runStepCommand(cmd);
+      }
+      // Not a step command: ignore it and keep listening for the rest of the window.
+    }
+    setMicState('idle');
   }
 
   // Nothing heard, mic blocked, browser without speech, ...
@@ -1088,12 +1140,7 @@
 
       case 'step': {
         const cmd = Matcher.detectCommand(texts);
-        if (cmd === 'done') return nextStep();
-        if (cmd === 'repeat') return repeatStep();
-        if (cmd === 'simple') return simplerStep();
-        if (cmd === 'stop') return pauseStep();
-        if (cmd === 'back') return prevStep();
-        if (cmd === 'quit') return quitTask();
+        if (cmd) return runStepCommand(cmd);
         return say(t.unknownCmd);
       }
 
@@ -1113,6 +1160,17 @@
       default:
         return handleRequest(texts);
     }
+  }
+
+  // One step command, from the mic (tapped or automatic).
+  function runStepCommand(cmd) {
+    if (cmd === 'done') return nextStep();
+    if (cmd === 'repeat') return repeatStep();
+    if (cmd === 'simple') return simplerStep();
+    if (cmd === 'stop') return pauseStep();
+    if (cmd === 'back') return prevStep();
+    if (cmd === 'quit') return quitTask();
+    return null;
   }
 
   // Understand a request: one task, a choice, a category, or something not
@@ -1210,7 +1268,7 @@
   }
 
   // Hinglish is the default; the switch in the top bar changes it any time.
-  let settings = Object.assign({ language: 'hinglish', speed: 'slow', familyNumber: '', textSize: 1, sound: 'on', pension: '', pinned: [] }, load(KEY_SETTINGS, {}));
+  let settings = Object.assign({ language: 'hinglish', speed: 'slow', familyNumber: '', textSize: 1, sound: 'on', autoListen: 'on', pension: '', pinned: [] }, load(KEY_SETTINGS, {}));
 
   // Text size: A / A+ / A++ (like on government websites). Scales the page.
   const TEXT_SIZES = [1, 1.15, 1.3];
@@ -1358,6 +1416,7 @@
     document.querySelectorAll('input[name="lang"]').forEach((r) => { r.checked = r.value === state.lang; });
     document.querySelectorAll('input[name="speed"]').forEach((r) => { r.checked = r.value === settings.speed; });
     document.querySelectorAll('input[name="sound"]').forEach((r) => { r.checked = r.value === settings.sound; });
+    document.querySelectorAll('input[name="autolisten"]').forEach((r) => { r.checked = r.value === (settings.autoListen || 'on'); });
     document.querySelectorAll('input[name="size"]').forEach((r) => { r.checked = Number(r.value) === Number(settings.textSize); });
     document.querySelectorAll('input[name="pension"]').forEach((r) => { r.checked = r.value === settings.pension; });
     fillPinList();
@@ -1413,6 +1472,7 @@
     }
     settings.speed = speed;
     settings.sound = (document.querySelector('input[name="sound"]:checked') || {}).value || 'on';
+    settings.autoListen = (document.querySelector('input[name="autolisten"]:checked') || {}).value || 'on';
     settings.pension = (document.querySelector('input[name="pension"]:checked') || {}).value || '';
     settings.pinned = Array.from(document.querySelectorAll('input[name="pin"]:checked')).map((c) => c.value).slice(0, MAX_PINS);
     const size = document.querySelector('input[name="size"]:checked');

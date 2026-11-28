@@ -127,7 +127,9 @@
     return new Promise((resolve) => {
       const rec = new Recognition();
       rec.lang = recognitionLang();
-      rec.continuous = false;
+      // Automatic listening during a step keeps the mic open for its whole
+      // window (up to 10 s); a tapped mic stops after the first sentence.
+      rec.continuous = !!opts.continuous;
       rec.interimResults = true;
       rec.maxAlternatives = 3;
 
@@ -152,7 +154,7 @@
         } else {
           finish({ ok: false, reason: 'no-speech' });
         }
-      }, NO_RESULT_MS);
+      }, opts.timeoutMs || NO_RESULT_MS);
 
       rec.onresult = (event) => {
         for (let i = event.resultIndex; i < event.results.length; i++) {
