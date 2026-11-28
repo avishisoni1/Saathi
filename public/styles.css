@@ -506,30 +506,12 @@ input[type="tel"]:focus { border-color: var(--ink-2); }
 .site-footer { padding: 18px 0; border-top: 1px solid var(--line); font-size: 20px; color: var(--ink-2); }
 
 /* ============================ Smaller screens ============================ */
-@media (max-width: 1100px) {
-  .lang-switch button { padding: 4px 10px; font-size: 18px; }
-  .menu-btn span { display: none; }
-}
 @media (max-width: 860px) {
-  .header-inner { flex-wrap: wrap; gap: 8px 12px; padding: 8px 0; }
-  .header-tools { display: contents; }
-  .btn-112 { margin-left: auto; }
-  .menu-wrap { order: 2; }
-  .lang-switch { order: 3; flex: 1; }
-  .lang-switch button { flex: 1; }
-  .size-switch { order: 4; }
   .cat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 560px) {
   .container { padding: 0 16px; }
   .main { padding-top: 20px; }
-  /* Language + text size share one row under the logo */
-  .header-inner { gap: 8px; }
-  .lang-switch button { padding: 4px 6px; font-size: 16px; min-height: 44px; }
-  .size-switch button { min-width: 34px; padding: 2px 4px; min-height: 44px; }
-  .size-switch .sz-1 { font-size: 15px; }
-  .size-switch .sz-2 { font-size: 17px; }
-  .size-switch .sz-3 { font-size: 19px; }
   .logo-name { font-size: 26px; }
   .mic { width: 156px; height: 156px; }
   .mic-icon { width: 64px; height: 64px; }
@@ -724,4 +706,134 @@ body.is-listening .say-hero .avatar { box-shadow: 0 0 0 6px #fff, 0 0 0 10px var
 
 @media (prefers-reduced-motion: reduce) {
   .confetti-layer { display: none; }
+}
+
+/* =====================================================================
+   Usability layer: big enough, far enough apart, readable everywhere.
+   - every button at least 56px tall, at least 16px between buttons
+   - no text smaller than 20px; grey text meets WCAG AA
+   - phones: one-row header, step buttons in a bar fixed at the bottom
+   ===================================================================== */
+
+/* Logo: solid indigo */
+.logo-name { background: none; -webkit-background-clip: border-box; background-clip: border-box; color: var(--ink); }
+
+/* Header controls: 56px, separate buttons 16px apart */
+.header-tools { gap: 16px; }
+.btn-112, .menu-btn, .link-back { min-height: 56px; }
+.lang-switch, .size-switch { gap: 16px; padding: 0; border: 0; background: none; }
+.lang-switch button, .size-switch button {
+  min-height: 56px;
+  padding: 6px 16px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  font-size: 20px;
+}
+.size-switch button { min-width: 56px; }
+.size-switch .sz-1 { font-size: 20px; }
+.size-switch .sz-2 { font-size: 22px; }
+.size-switch .sz-3 { font-size: 24px; }
+
+/* The menu: items 56px+, 16px apart; language and size only on smaller screens */
+.menu { display: flex; flex-direction: column; gap: 16px; min-width: 300px; padding: 16px; }
+.menu[hidden] { display: none !important; }
+.menu button { min-height: 56px; }
+.menu-extra { display: none; }
+.menu-label { margin: 0 0 8px; font-size: 20px; font-weight: 700; color: var(--ink-2); }
+.menu-extra .lang-switch, .menu-extra .size-switch { flex-wrap: wrap; margin-bottom: 16px; }
+.menu-extra .lang-switch button, .menu-extra .size-switch button { width: auto; justify-content: center; }
+@media (max-width: 1099px) {
+  .header-tools > .lang-switch, .header-tools > .size-switch { display: none; }
+  .menu-extra { display: block; }
+}
+
+/* Minimum 20px text */
+.chip, .cat-count, .keys, .float-box .note, .mic-status, .note, .heard, .learned-item .meta { font-size: max(20px, 1em); }
+.chip, .cat-count, .keys, .float-box .note { font-size: 20px; }
+#screen-step .say-text { font-size: 22px; }
+input::placeholder { color: var(--ink-2); opacity: 1; }
+
+/* Gaps between buttons */
+.cat-grid { gap: 16px; }
+.btn-row { gap: 16px; }
+.task-list { gap: 16px; border-top: 0; }
+.task-btn { border: 0; border-radius: 16px; padding: 10px 14px; background: var(--surface); }
+.choice + .choice { margin-top: 16px; }
+
+/* Tap any message, card or step text to hear it again */
+.readable, #say-text { cursor: pointer; }
+
+/* Step actions block (laptop: inline) */
+.step-meta-row { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 4px 16px; }
+.step-meta-row .step-progress { margin: 8px 0 10px; }
+.step-meta-row .steps-left { margin: 0; }
+.banner-short { display: none; }
+.step-heard { margin: -16px 0 18px; }
+.step-actions { display: flex; flex-direction: column; gap: 16px; }
+.done-row { display: flex; align-items: center; gap: 16px; }
+.done-row .btn-done { flex: 1; }
+.quiet-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; }
+.quiet-grid .quiet { min-height: 56px; border: 1px solid var(--line); background: var(--surface); padding: 6px 16px; }
+.mic-label { display: none; margin: 0; font-size: 20px; font-weight: 700; }
+.mic-bar .mic-panel { flex-direction: column; gap: 4px; margin: 0; }
+.mic-bar .mic { width: 76px; height: 76px; animation: none; box-shadow: 0 6px 16px rgba(242, 140, 40, 0.3); }
+.mic-bar .mic[data-state="listening"] { animation: ripple 1.5s ease-out infinite; }
+.mic-bar .mic-icon { width: 36px; height: 36px; }
+.mic-bar .mic-label { display: block; }
+.mic-bar .mic-status, .mic-bar .heard, .mic-bar .taponly, .mic-bar .mic-blocked { display: none !important; }
+.step-foot { margin-top: 20px; }
+
+/* "Leave this task?" dialog */
+.modal { position: fixed; inset: 0; z-index: 60; display: grid; place-items: center; padding: 16px; background: rgba(30, 42, 74, 0.45); }
+.modal-card { width: 100%; max-width: 560px; padding: 28px; border-radius: var(--radius); background: var(--surface); text-align: center; box-shadow: 0 20px 50px rgba(30, 42, 74, 0.25); }
+.modal-q { margin: 0 0 22px; font-size: 28px; font-weight: 700; }
+
+/* First-time volume tip */
+.tip { background: #fff3d6; border-bottom: 1px solid var(--line); }
+.tip-inner { display: flex; align-items: center; flex-wrap: wrap; gap: 12px 16px; padding-top: 10px; padding-bottom: 10px; font-size: 22px; font-weight: 600; }
+.tip-inner .icon { width: 30px; height: 30px; color: #9a5200; }
+.tip-text { flex: 1 1 220px; }
+.tip-inner .btn { min-height: 56px; padding: 8px 22px; font-size: 22px; }
+
+/* ---------- Phones: one-row header, bottom bar for step buttons ---------- */
+@media (max-width: 600px) {
+  .header-inner { gap: 12px; min-height: 68px; }
+  .header-tools { gap: 12px; }
+  .btn-112 { padding: 6px 14px; }
+  .menu-btn { padding: 6px 14px; }
+  .menu { position: fixed; left: 12px; right: 12px; top: 74px; min-width: 0; max-height: calc(100vh - 90px); overflow: auto; }
+
+  /* Step screen: less spacing, same text sizes */
+  body.has-bar .main { padding-top: 10px; padding-bottom: 260px; }
+  body.has-bar .site-footer { display: none; }
+  #screen-step .step-top { display: none; }
+  #screen-step .banner { margin-bottom: 10px; padding: 8px 12px; font-size: 20px; }
+  #screen-step .banner-long { display: none; }
+  #screen-step .banner-short { display: inline; }
+  .step-meta-row .step-progress { margin: 0 0 6px; font-size: 24px; }
+  .step-meta-row .steps-left { font-size: 20px; }
+  #screen-step .progress { height: 10px; margin-bottom: 12px; }
+  #screen-step .say { margin-bottom: 8px; gap: 10px; }
+  #screen-step .say .avatar { width: 36px; height: 36px; }
+  #screen-step .say-text { padding: 6px 12px; font-size: 20px; }
+  .instruction { font-size: 32px; line-height: 1.35; margin-bottom: 12px; }
+  .step-heard { margin: 0 0 8px; }
+  .btn-site { margin: 0 0 10px; min-height: 56px; font-size: 22px; }
+  .keys { display: none; }
+
+  .phone-bar {
+    position: fixed;
+    left: 0; right: 0; bottom: 0;
+    z-index: 30;
+    padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+    background: var(--bg);
+    border-top: 1px solid var(--line);
+    box-shadow: 0 -8px 20px rgba(30, 42, 74, 0.10);
+  }
+  .phone-bar .btn-done { min-height: 64px; font-size: 26px; padding: 8px 16px; }
+  .phone-bar .mic-bar .mic { width: 64px; height: 64px; }
+  .phone-bar .mic-bar .mic-icon { width: 30px; height: 30px; }
+  .phone-bar .quiet-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .phone-bar .quiet { justify-content: center; padding: 4px 8px; font-size: 20px; line-height: 1.15; text-align: center; }
+  .phone-bar .quiet .icon { width: 24px; height: 24px; }
 }

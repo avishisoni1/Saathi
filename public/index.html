@@ -46,6 +46,21 @@
             <span data-t="menu"></span>
           </button>
           <div class="menu" id="menu" hidden>
+            <!-- On phones the language and text size live here (on laptops they are in the header) -->
+            <div class="menu-extra">
+              <p class="menu-label" data-t="setLang"></p>
+              <div class="lang-switch" role="group" aria-label="भाषा / Language">
+                <button type="button" data-lang="hinglish" lang="en">Hinglish</button>
+                <button type="button" data-lang="hi" lang="hi">हिन्दी</button>
+                <button type="button" data-lang="en" lang="en">English</button>
+              </div>
+              <p class="menu-label" data-t="textSize"></p>
+              <div class="size-switch" role="group">
+                <button type="button" data-size="1" class="sz-1">A</button>
+                <button type="button" data-size="1.15" class="sz-2">A+</button>
+                <button type="button" data-size="1.3" class="sz-3">A++</button>
+              </div>
+            </div>
             <button type="button" id="btn-home" data-nav="home">
               <svg class="icon" aria-hidden="true"><use href="icons/sprite.svg#house"></use></svg><span data-t="navHome"></span>
             </button>
@@ -61,6 +76,13 @@
     </div>
   </header>
 
+  <div class="tip" id="volume-tip" hidden>
+    <div class="container tip-inner">
+      <svg class="icon" aria-hidden="true"><use href="icons/sprite.svg#volume-2"></use></svg> <span class="tip-text readable" data-t="volumeTip"></span>
+      <button class="btn btn-soft" id="volume-tip-ok" type="button"><span data-t="ok"></span></button>
+    </div>
+  </div>
+
   <main class="container main">
     <!-- Shared pieces: app.js moves these into the .say-slot / .mic-slot of the current screen. -->
     <div class="say" id="say" aria-live="polite" hidden>
@@ -72,6 +94,7 @@
       <button class="mic" id="mic" type="button" data-state="idle">
         <svg class="icon mic-icon" aria-hidden="true"><use href="icons/sprite.svg#mic"></use></svg>
       </button>
+      <p class="mic-label" id="mic-label"></p>
       <p class="mic-status" id="mic-status"></p>
       <p class="heard" id="heard" hidden><span data-t="heard"></span> <strong id="heard-text"></strong></p>
       <p class="taponly" id="taponly" hidden data-t="tapOnlyBox"></p>
@@ -87,7 +110,7 @@
         <div class="say-slot say-hero"></div>
         <div class="mic-slot mic-hero"></div>
         <p class="hero-caption" data-t="heroCaption"></p>
-        <p class="hint" data-t="homeHint"></p>
+        <p class="hint readable" data-t="homeHint"></p>
         <p class="learned-pill" id="learned-pill" hidden></p>
       </div>
       <section class="home-cats" aria-labelledby="cats-title">
@@ -162,53 +185,48 @@
 
     <!-- ============ One step at a time ============ -->
     <section class="screen narrow" id="screen-step" hidden>
-      <div class="banner" id="money-banner" hidden>
-        <svg class="icon" aria-hidden="true"><use href="icons/sprite.svg#lock"></use></svg> <span id="money-banner-text"></span>
+      <div class="banner readable" id="money-banner" hidden>
+        <svg class="icon" aria-hidden="true"><use href="icons/sprite.svg#lock"></use></svg> <span class="banner-long" id="money-banner-text"></span><span class="banner-short" data-t="floatLock"></span>
       </div>
 
       <div class="step-top">
         <span class="step-task" id="step-task"></span>
         <span class="chip" id="step-device"></span>
       </div>
-      <p class="step-progress" id="step-progress"></p>
+      <div class="step-meta-row">
+        <p class="step-progress" id="step-progress"></p>
+        <p class="steps-left" id="steps-left"></p>
+      </div>
       <div class="progress" aria-hidden="true"><div class="progress-bar" id="progress-bar"></div></div>
-      <p class="steps-left" id="steps-left"></p>
 
       <div class="say-slot"></div>
-      <p class="instruction" id="step-text"></p>
+      <p class="instruction readable" id="step-text"></p>
+      <p class="heard step-heard" id="step-heard" hidden></p>
 
       <!-- Official website for this step (only on steps that use one) -->
       <a class="btn btn-site" id="step-link" target="_blank" rel="noopener" hidden></a>
 
-      <!-- ONE main action -->
-      <button class="btn btn-done btn-wide" id="step-done" type="button">
-        <svg class="icon" aria-hidden="true"><use href="icons/sprite.svg#check"></use></svg> <span data-t="stepDone"></span>
-      </button>
-
-      <!-- Quiet secondary actions -->
-      <div class="quiet-row">
-        <button class="quiet" id="step-repeat" type="button">
-          <svg class="icon" aria-hidden="true"><use href="icons/sprite.svg#rotate-ccw"></use></svg> <span data-t="stepRepeat"></span>
-        </button>
-        <span class="sep" aria-hidden="true">·</span>
-        <button class="quiet" id="step-simple" type="button">
-          <svg class="icon" aria-hidden="true"><use href="icons/sprite.svg#circle-help"></use></svg> <span data-t="stepSimple"></span>
-        </button>
-        <span class="sep" aria-hidden="true">·</span>
-        <button class="quiet" id="step-back" type="button">
-          <svg class="icon" aria-hidden="true"><use href="icons/sprite.svg#arrow-left"></use></svg> <span data-t="stepBack"></span>
-        </button>
-      </div>
-
-      <div class="help-box" id="help-box" hidden>
-        <button class="btn btn-soft" id="family-btn" type="button">
-          <svg class="icon" aria-hidden="true"><use href="icons/sprite.svg#phone-call"></use></svg> <span data-t="family"></span>
-        </button>
-        <p class="note" id="help-note"></p>
+      <!-- The actions block. On laptops it sits here; on phones app.js moves it
+           into a bar fixed at the bottom of the screen, so "Ho gaya" and the
+           help buttons are always visible without scrolling. -->
+      <div class="actions-slot" id="actions-slot">
+        <div class="step-actions" id="step-actions">
+          <div class="done-row">
+            <button class="btn btn-done btn-wide" id="step-done" type="button">
+              <svg class="icon" aria-hidden="true"><use href="icons/sprite.svg#check"></use></svg> <span data-t="stepDone"></span>
+            </button>
+            <div class="mic-slot mic-bar"></div>
+          </div>
+          <div class="quiet-grid">
+            <button class="quiet" id="step-repeat" type="button"><svg class="icon" aria-hidden="true"><use href="icons/sprite.svg#rotate-ccw"></use></svg> <span data-t="stepRepeat"></span></button>
+            <button class="quiet" id="step-simple" type="button"><svg class="icon" aria-hidden="true"><use href="icons/sprite.svg#circle-help"></use></svg> <span data-t="stepSimple"></span></button>
+            <button class="quiet" id="step-back" type="button"><svg class="icon" aria-hidden="true"><use href="icons/sprite.svg#arrow-left"></use></svg> <span data-t="stepBack"></span></button>
+            <button class="quiet" id="family-btn" type="button"><svg class="icon" aria-hidden="true"><use href="icons/sprite.svg#phone-call"></use></svg> <span data-t="family"></span></button>
+          </div>
+        </div>
       </div>
 
       <div class="step-foot">
-        <div class="mic-slot mic-compact"></div>
         <div class="float-box" id="float-box" hidden>
           <button class="quiet" id="float-btn" type="button">
             <svg class="icon" aria-hidden="true"><use href="icons/sprite.svg#picture-in-picture-2"></use></svg> <span data-t="floatBtn"></span>
@@ -225,7 +243,7 @@
       <a class="call-112" id="call-112" href="tel:112">
         <svg class="icon icon-xl" aria-hidden="true"><use href="icons/sprite.svg#phone-call"></use></svg> <span data-t="emCall"></span>
       </a>
-      <p class="note" data-t="emNote"></p>
+      <p class="note readable" data-t="emNote"></p>
       <button class="link-back" type="button" data-go="home">
         <svg class="icon" aria-hidden="true"><use href="icons/sprite.svg#arrow-left"></use></svg> <span data-t="emBack"></span>
       </button>
@@ -235,7 +253,7 @@
     <section class="screen narrow center" id="screen-done" hidden>
       <div class="dialog-icon trophy" id="done-trophy" aria-hidden="true"><svg class="icon"><use href="icons/sprite.svg#trophy"></use></svg></div>
       <div class="say-slot"></div>
-      <p class="done-count" id="done-count"></p>
+      <p class="done-count readable" id="done-count"></p>
       <div class="btn-row">
         <button class="btn btn-done" id="more-yes" type="button">
           <svg class="icon" aria-hidden="true"><use href="icons/sprite.svg#thumbs-up"></use></svg> <span data-t="moreYes"></span>
@@ -297,6 +315,20 @@
       </div>
     </section>
   </main>
+
+  <!-- Phone only: fixed bar at the bottom for the step buttons -->
+  <div class="phone-bar" id="phone-bar" hidden></div>
+
+  <!-- "Leave this task?" -->
+  <div class="modal" id="leave-dialog" hidden role="dialog" aria-modal="true" aria-labelledby="leave-q">
+    <div class="modal-card">
+      <p class="modal-q readable" id="leave-q" data-t="leaveQ"></p>
+      <div class="btn-row">
+        <button class="btn btn-done" id="leave-yes" type="button"><svg class="icon" aria-hidden="true"><use href="icons/sprite.svg#check"></use></svg> <span data-t="leaveYes"></span></button>
+        <button class="btn btn-soft" id="leave-no" type="button"><svg class="icon" aria-hidden="true"><use href="icons/sprite.svg#x"></use></svg> <span data-t="leaveNo"></span></button>
+      </div>
+    </div>
+  </div>
 
   <footer class="site-footer">
     <div class="container">

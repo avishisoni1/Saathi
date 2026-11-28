@@ -76,9 +76,24 @@
     } catch (e) { /* sound is a bonus, never a problem */ }
   }
 
+  // Listening cues: a soft rising "ding" when the mic opens,
+  // a soft falling one when it closes.
+  function cue(kind) {
+    if (!soundOn) return;
+    try {
+      const Ctx = root.AudioContext || root.webkitAudioContext;
+      if (!Ctx) return;
+      audio = audio || new Ctx();
+      if (audio.state === 'suspended') audio.resume();
+      if (kind === 'open') { note(audio, 587.33, 0, 0.18, 0.08); note(audio, 880, 0.08, 0.22, 0.07); }
+      else { note(audio, 880, 0, 0.16, 0.06); note(audio, 587.33, 0.08, 0.2, 0.05); }
+    } catch (e) { /* sound is a bonus */ }
+  }
+
   root.Joy = {
     burst,
     chime,
+    cue,
     setSound: (on) => { soundOn = !!on; },
   };
 })(window);

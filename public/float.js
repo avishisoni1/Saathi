@@ -52,9 +52,9 @@
 
   // A compact card (about 360 x 200): "Step X of Y", the step's short text
   // (2 lines max), and one row of buttons. "⤢" shows the full step text.
-  const DOC_W = 360;
-  const DOC_H = 200;
-  const DOC_H_EXPANDED = 340;
+  const DOC_W = 380;
+  const DOC_H = 250;
+  const DOC_H_EXPANDED = 400;
 
   const DOC_CSS = `
     @font-face { font-family: "Hind"; src: url("${ORIGIN}/fonts/Hind-SemiBold.ttf") format("truetype"); font-weight: 600; }

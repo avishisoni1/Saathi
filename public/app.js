@@ -49,6 +49,7 @@
     // For requests not in the list: what the user asked, used inside the
     // general guides ("Settings mein likhiye: dark mode", "Google se poochhiye: ...")
     topics: { setting: '', question: '' },
+    run: { confused: 0, familyCalled: false },   // this run: for "done without help"
   };
 
   let sayGen = 0;            // increases with every new line, so old "listen after" calls are dropped
@@ -162,11 +163,25 @@
 
     const screenEl = $('screen-' + name);
     moveInto(screenEl.querySelector('.say-slot'), $('say'));
-    moveInto(screenEl.querySelector('.mic-slot'), $('mic-panel'));
+    const micSlot = name === 'step' ? $('step-actions').querySelector('.mic-slot') : screenEl.querySelector('.mic-slot');
+    moveInto(micSlot, $('mic-panel'));
+    placeStepActions();
     setMicState('idle');
     setSay('');
     if (isSide(name) && hasVoice()) Voice.stopSpeaking();
     window.scrollTo(0, 0);
+  }
+
+  // Phones: the step buttons go into a bar fixed at the bottom of the screen,
+  // so "Ho gaya", "Phir se", "Samajh nahi aaya" and "Ghar walon ko bulao" are
+  // always visible without scrolling. Laptops: they stay under the step.
+  const phoneMQ = window.matchMedia('(max-width: 600px)');
+  function placeStepActions() {
+    const toBar = phoneMQ.matches && state.screen === 'step';
+    const target = toBar ? $('phone-bar') : $('actions-slot');
+    if ($('step-actions').parentElement !== target) target.appendChild($('step-actions'));
+    $('phone-bar').hidden = !toBar;
+    document.body.classList.toggle('has-bar', toBar);
   }
 
   // Put a shared element into a slot, or hide it if the screen has no slot.
@@ -198,6 +213,7 @@
     if (!hasVoice()) return Promise.resolve({ spoken: false });
     Voice.stopListening();          // never listen to ourselves
     if (!Voice.canSpeak) return Promise.resolve({ spoken: false });
+    showVolumeTipOnce();
     // The avatar gently pulses while Saathi is speaking.
     const myGen = sayGen;
     document.body.classList.add('is-speaking');
@@ -205,6 +221,27 @@
       if (myGen === sayGen) document.body.classList.remove('is-speaking');
       return res;
     });
+  }
+
+  // Read something aloud again without changing the screen (tap to hear).
+  function speakAgain(text) {
+    if (!text || !hasVoice() || !Voice.canSpeak) return;
+    Voice.stopListening();
+    sayGen++;
+    const myGen = sayGen;
+    document.body.classList.add('is-speaking');
+    Voice.speak(text).then(() => { if (myGen === sayGen) document.body.classList.remove('is-speaking'); });
+  }
+
+  // "Awaaz nahi aa rahi? Phone ki awaaz badhaiye." - shown the first time only.
+  const KEY_TIP = 'saathi.volumeTipSeen';
+  function showVolumeTipOnce() {
+    if (load(KEY_TIP, false) || !$('volume-tip').hidden) return;
+    $('volume-tip').hidden = false;
+  }
+  function closeVolumeTip() {
+    $('volume-tip').hidden = true;
+    save(KEY_TIP, true);
   }
 
   // Say a question, then start listening for the answer automatically
@@ -222,8 +259,16 @@
   }
 
   // Mic look: idle / listening (pulsing) / thinking
+  let lastMicState = 'idle';
   function setMicState(micState) {
     const t = T();
+    // A soft sound when the mic opens, a different one when it closes.
+    if (window.Joy && micState !== lastMicState) {
+      if (micState === 'listening') Joy.cue('open');
+      else if (lastMicState === 'listening') Joy.cue('close');
+    }
+    lastMicState = micState;
+    $('mic-label').textContent = micState === 'listening' ? t.micListening : t.micShort;
     $('mic').dataset.state = micState;
     $('mic-panel').dataset.state = micState;
     document.body.classList.toggle('is-listening', micState === 'listening');
@@ -240,6 +285,9 @@
   function showHeard(text) {
     $('heard').hidden = !text;
     $('heard-text').textContent = text || '';
+    const stepHeard = $('step-heard');
+    stepHeard.hidden = !text || state.screen !== 'step';
+    stepHeard.textContent = text ? T().heard + ' ' + text : '';
     pushFloat();
   }
 
@@ -458,10 +506,7 @@
     banner.classList.toggle('strong', !!step.paymentStep);
     $('money-banner-text').textContent = step.paymentStep ? t.bannerPay : t.bannerNormal;
 
-    // Family help appears after the 3rd "samajh nahi aaya" on this step.
-    const stuck = (state.confused[state.stepIndex] || 0) >= 3;
-    $('help-box').hidden = !stuck;
-    $('help-note').textContent = '';
+    $('step-heard').hidden = true;
     updateFloatButton();
 
     // Safety lines are spoken; on screen they live only in the yellow banner.
@@ -507,6 +552,7 @@
   function simplerStep() {
     const i = state.stepIndex;
     state.confused[i] = (state.confused[i] || 0) + 1;
+    state.run.confused += 1;
     const prefix = state.confused[i] >= 3 ? T().stuck : T().simpler;
     return renderStep(prefix, 'simple');
   }
@@ -608,6 +654,7 @@
     state.variant = 'normal';
     state.confused = {};
     state.choices = [];
+    state.run = { confused: 0, familyCalled: false };
   }
 
   // =====================================================================
@@ -640,6 +687,11 @@
     if (!userAsked && state.mic !== 'granted') return;
     // A hidden tab cannot use the mic.
     if (document.hidden) return;
+    // Recognition needs the internet. Without it, carry on with buttons.
+    if (navigator.onLine === false) return showOffline();
+    // Never listen while Saathi is speaking.
+    Voice.stopSpeaking();
+    document.body.classList.remove('is-speaking');
     const expect = state.expect;
     setMicState('listening');
 
@@ -672,7 +724,7 @@
       enterTapOnly(true);
       return;
     }
-    if (reason === 'network') return say(T().network);
+    if (reason === 'network') return showOffline();
     // Nothing heard. During a step the user may still be busy doing it,
     // so we stay quiet and only show a gentle hint - no rushing.
     if (expect === 'step') {
@@ -739,6 +791,12 @@
         return say(t.unknownCmd);
       }
 
+      case 'leave': {
+        const yn = Matcher.detectYesNo(texts);
+        if (yn) return answerLeave(yn === 'yes');
+        return say(t.yesNoAgain);
+      }
+
       case 'more': {
         const yn = Matcher.detectYesNo(texts);
         if (yn === 'yes') return goHome(true);
@@ -771,6 +829,16 @@
     return showNoMatch();
   }
 
+  // No internet: say it once, then everything works with buttons.
+  let offlineTold = false;
+  function showOffline() {
+    setMicState('idle');
+    if (offlineTold) { setSay(T().offline); return; }
+    offlineTold = true;
+    return say(T().offline);
+  }
+  window.addEventListener('online', () => { offlineTold = false; });
+
   // Microphone permission, checked without opening any box.
   const KEY_MIC_OK = 'saathi.micOk';
   async function checkMicPermission() {
@@ -797,7 +865,9 @@
     const list = $('mic-blocked-steps');
     list.innerHTML = '';
     t.micBlockedSteps.forEach((s) => { const li = document.createElement('li'); li.textContent = s; list.appendChild(li); });
-    return say(t.micBlockedTitle + ' ' + t.micBlockedSteps.join(' '), t.micBlockedSay);
+    const inBar = !!$('mic-panel').closest('.mic-bar');
+    const all = t.micBlockedTitle + ' ' + t.micBlockedSteps.map((s, i) => (i + 1) + '. ' + s).join(' ');
+    return say(t.micBlockedTitle + ' ' + t.micBlockedSteps.join(' '), inBar ? all : t.micBlockedSay);
   }
 
   // No mic (denied, missing, or browser without speech recognition):
@@ -841,7 +911,7 @@
     if (!TEXT_SIZES.includes(size)) size = 1;
     settings.textSize = size;
     document.documentElement.style.setProperty('--zoom', String(size));
-    document.querySelectorAll('#text-size [data-size]').forEach((b) => {
+    document.querySelectorAll('[data-size]').forEach((b) => {
       const on = Number(b.dataset.size) === size;
       b.classList.toggle('active', on);
       b.setAttribute('aria-pressed', on ? 'true' : 'false');
@@ -947,10 +1017,8 @@
 
   // "Ghar walon ko bulao": open WhatsApp with a ready message to family.
   function callFamily() {
-    if (!settings.familyNumber) {
-      $('help-note').textContent = T().noFamily;
-      return say(T().noFamily, '');
-    }
+    if (!settings.familyNumber) return say(T().noFamily);
+    state.run.familyCalled = true;
     const message = T().familyMsg(taskText(state.task, 'label'), state.stepIndex + 1);
     const url = `https://wa.me/${settings.familyNumber}?text=${encodeURIComponent(message)}`;
     window.open(url, '_blank', 'noopener');
@@ -971,6 +1039,29 @@
   //  Wiring
   // =====================================================================
 
+  // Leaving a task midway: "Kya aap yeh kaam chhodna chahte hain?"
+  let pendingLeave = null;
+  let expectBeforeLeave = null;
+  function guardLeave(go) {
+    return () => {
+      if (state.screen !== 'step' || !state.task) return go();
+      pendingLeave = go;
+      expectBeforeLeave = state.expect;
+      closeMenu();
+      $('leave-dialog').hidden = false;
+      state.expect = 'leave';
+      ask(T().leaveQ, '');
+    };
+  }
+  function answerLeave(yes) {
+    $('leave-dialog').hidden = true;
+    const go = pendingLeave;
+    pendingLeave = null;
+    if (yes && go) return go();
+    state.expect = expectBeforeLeave || 'step';
+    if (hasVoice()) Voice.stopSpeaking();
+  }
+
   // The header menu ("Maine seekha", Settings, Home)
   function closeMenu() {
     $('menu').hidden = true;
@@ -986,10 +1077,20 @@
     $('btn-menu').addEventListener('click', (e) => { e.stopPropagation(); toggleMenu(); });
     document.addEventListener('click', (e) => { if (!e.target.closest('.menu-wrap')) closeMenu(); });
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeMenu(); });
-    $('btn-logo').addEventListener('click', () => goHome());
-    $('btn-home').addEventListener('click', () => goHome());
-    $('btn-learned').addEventListener('click', showLearned);
-    $('btn-settings').addEventListener('click', showSettings);
+    $('btn-logo').addEventListener('click', guardLeave(() => goHome()));
+    $('btn-home').addEventListener('click', guardLeave(() => goHome()));
+    $('btn-learned').addEventListener('click', guardLeave(showLearned));
+    $('btn-settings').addEventListener('click', guardLeave(showSettings));
+    $('leave-yes').addEventListener('click', () => answerLeave(true));
+    $('leave-no').addEventListener('click', () => answerLeave(false));
+    $('volume-tip-ok').addEventListener('click', closeVolumeTip);
+
+    // Tap any step text, card or Saathi message to hear it again.
+    document.addEventListener('click', (e) => {
+      const el = e.target.closest('#say-text, .readable');
+      if (!el || e.target.closest('button, a')) return;
+      speakAgain(el.textContent.trim());
+    });
     $('btn-112').addEventListener('click', showEmergency);
     $('mic').addEventListener('click', micTapped);
 
@@ -1026,7 +1127,7 @@
     $('settings-save').addEventListener('click', saveSettings);
     $('float-btn').addEventListener('click', openFloat);
 
-    document.querySelectorAll('#text-size [data-size]').forEach((b) => {
+    document.querySelectorAll('[data-size]').forEach((b) => {
       b.addEventListener('click', () => {
         applyTextSize(Number(b.dataset.size));
         save(KEY_SETTINGS, settings);
@@ -1047,7 +1148,7 @@
         micTapped();
         return;
       }
-      if (state.screen !== 'step') return;
+      if (state.screen !== 'step' || !$('leave-dialog').hidden) return;
       if (e.key === 'Enter') { e.preventDefault(); nextStep(); }
       else if (e.key === 'r' || e.key === 'R') { e.preventDefault(); repeatStep(); }
     });
@@ -1058,6 +1159,8 @@
     if (!res.ok) throw new Error(url + ' ' + res.status);
     return res.json();
   }
+
+  phoneMQ.addEventListener('change', placeStepActions);
 
   async function init() {
     if (LANGS.includes(settings.language)) state.lang = settings.language;
