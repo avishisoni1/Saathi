@@ -101,6 +101,13 @@ const requests = [
   ['kya yeh fraud hai', task('fraud_check')],
   ['is this a scam', task('fraud_check')],
   ['fraud call aaya tha', task('fraud_call')],
+  // Zoom as Chrome often hears it, and screen sharing
+  ['मुझे जम में स्क्रीन शेयर करना सीखना है', task('zoom')],
+  ['mujhe zoom me screen share karna hai', task('zoom')],
+  ['google meet pe screen share karni hai', task('meet')],
+  ['screen share karna hai', { type: 'ambiguous', taskIds: ['zoom', 'meet'] }],
+  ['स्क्रीन की फोटो लेनी है', task('screenshot')],
+  ['zoom class seekhna hai', task('zoom')],
   // Ambiguous
   ['class join karni hai', { type: 'ambiguous', taskIds: ['zoom', 'meet'] }],
   ['video', { type: 'ambiguous', taskIds: ['whatsapp_video', 'zoom', 'youtube'] }],

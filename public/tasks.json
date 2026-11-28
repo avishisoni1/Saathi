@@ -40,7 +40,7 @@
       "id": "seekhna",
       "name": "Seekhna",
       "icon": "book-open",
-      "keywords": ["seekhna", "sikhna", "padhai", "learning", "सीखना", "पढ़ाई"],
+      "keywords": ["padhai", "पढ़ाई", "online padhai", "ऑनलाइन पढ़ाई"],
       "taskIds": ["zoom", "meet", "classroom", "youtube"]
     },
     {
@@ -349,7 +349,7 @@
       "label": "Zoom class",
       "icon": "monitor-play",
       "isMoney": false,
-      "keywords": ["zoom", "zum", "joom", "jhoom", "zoom class", "zoom meeting", "zoom call", "zoom link", "ज़ूम", "जूम", "ज़ूम क्लास"],
+      "keywords": ["zoom", "zum", "joom", "jhoom", "zoom class", "zoom meeting", "zoom call", "zoom link", "ज़ूम", "जूम", "ज़ूम क्लास", "जम", "ज़म", "जुम", "ज़ुम", "zoom app", "ज़ूम ऐप", "screen share", "screen sharing", "share screen", "screen shayar", "स्क्रीन शेयर", "स्क्रीन शेयरिंग"],
       "generic": ["class", "online class", "join", "meeting", "link", "video", "क्लास", "मीटिंग", "जॉइन", "लिंक", "वीडियो"],
       "steps": {
         "phone": [
@@ -381,7 +381,7 @@
       "label": "Google Meet class",
       "icon": "users",
       "isMoney": false,
-      "keywords": ["meet", "google meet", "gmeet", "g meet", "gogle meet", "meet class", "meet link", "meet wali class", "मीट", "गूगल मीट"],
+      "keywords": ["meet", "google meet", "gmeet", "g meet", "gogle meet", "meet class", "meet link", "meet wali class", "मीट", "गूगल मीट", "screen share", "screen sharing", "share screen", "screen shayar", "स्क्रीन शेयर", "स्क्रीन शेयरिंग"],
       "generic": ["class", "online class", "join", "meeting", "link", "क्लास", "मीटिंग", "जॉइन", "लिंक"],
       "steps": {
         "phone": [
