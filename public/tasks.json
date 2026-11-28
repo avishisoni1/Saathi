@@ -44,18 +44,11 @@
       "taskIds": ["zoom", "meet", "classroom", "youtube"]
     },
     {
-      "id": "phone_settings",
-      "name": "Phone settings",
-      "icon": "🔧",
-      "keywords": ["phone settings", "phone setting", "phone ki setting", "phone ki settings", "mobile ki setting", "फोन सेटिंग", "फोन सेटिंग्स", "फोन की सेटिंग"],
-      "taskIds": ["wifi_connect", "mobile_data", "brightness", "volume", "ringtone", "flashlight", "bigger_text", "settings_search"]
-    },
-    {
       "id": "phone",
-      "name": "Phone ki madad",
+      "name": "Phone",
       "icon": "📱",
-      "keywords": ["phone ki madad", "phone help", "phone ka kaam", "mobile ki madad", "फोन की मदद", "मोबाइल की मदद"],
-      "taskIds": ["save_contact", "screenshot", "free_space", "install_app", "update_apps", "download_file", "ask_google"]
+      "keywords": ["phone ki madad", "phone help", "phone ka kaam", "mobile ki madad", "फोन की मदद", "मोबाइल की मदद", "phone settings", "phone setting", "phone ki setting", "phone ki settings", "mobile ki setting", "फोन सेटिंग", "फोन सेटिंग्स", "फोन की सेटिंग"],
+      "taskIds": ["wifi_connect", "mobile_data", "brightness", "volume", "ringtone", "flashlight", "bigger_text", "settings_search", "save_contact", "screenshot", "free_space", "install_app", "update_apps", "download_file", "ask_google"]
     },
     {
       "id": "suraksha",
@@ -471,7 +464,7 @@
     },
     {
       "id": "bigger_text",
-      "category": "phone_settings",
+      "category": "phone",
       "name": "phone pe akshar bade karna",
       "label": "Akshar bade karna",
       "icon": "🔠",
@@ -544,7 +537,7 @@
     },
     {
       "id": "wifi_connect",
-      "category": "phone_settings",
+      "category": "phone",
       "name": "Wi-Fi se judna",
       "label": "Wi-Fi chalu karna",
       "icon": "📶",
@@ -565,7 +558,7 @@
     },
     {
       "id": "mobile_data",
-      "category": "phone_settings",
+      "category": "phone",
       "name": "mobile data chalu ya band karna",
       "label": "Mobile data",
       "icon": "📡",
@@ -583,7 +576,7 @@
     },
     {
       "id": "brightness",
-      "category": "phone_settings",
+      "category": "phone",
       "name": "screen ki roshni kam-zyada karna",
       "label": "Screen ki roshni",
       "icon": "☀️",
@@ -602,7 +595,7 @@
     },
     {
       "id": "volume",
-      "category": "phone_settings",
+      "category": "phone",
       "name": "phone ki awaaz kam-zyada karna",
       "label": "Awaaz kam-zyada",
       "icon": "🔊",
@@ -620,7 +613,7 @@
     },
     {
       "id": "ringtone",
-      "category": "phone_settings",
+      "category": "phone",
       "name": "phone ki ghanti badalna",
       "label": "Ringtone badalna",
       "icon": "🔔",
@@ -640,7 +633,7 @@
     },
     {
       "id": "flashlight",
-      "category": "phone_settings",
+      "category": "phone",
       "name": "torch jalana ya bujhana",
       "label": "Torch",
       "icon": "🔦",
@@ -658,7 +651,7 @@
     },
     {
       "id": "settings_search",
-      "category": "phone_settings",
+      "category": "phone",
       "name": "phone ki koi bhi setting dhoondhna",
       "label": "Koi bhi setting dhoondhein",
       "icon": "🔍",

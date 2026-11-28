@@ -95,6 +95,8 @@ const requests = [
   ['paise wala kaam', { type: 'category', categoryId: 'paise' }],
   ['sarkari kaam', { type: 'category', categoryId: 'sarkari' }],
   ['सेहत', { type: 'category', categoryId: 'sehat' }],
+  ['phone ki madad', { type: 'category', categoryId: 'phone' }],
+  ['mujhe phone mein dark mode chalu karna hai', { type: 'none' }],
   // Nothing matched
   ['aaj mausam kaisa hai', { type: 'none' }],
   ['', { type: 'none' }],

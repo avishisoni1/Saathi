@@ -93,7 +93,7 @@
     });
     categories = data.categories.map((c) => ({
       id: c.id,
-      phrases: (c.keywords || []).concat([c.name]).map(fold).filter(Boolean),
+      phrases: (c.keywords || []).map(fold).filter(Boolean),   // names are listed in keywords
     }));
   }
 
