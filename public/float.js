@@ -293,14 +293,17 @@
 
   // Open the floating window. Must be called from a tap/click.
   // Resolves to 'doc', 'video', or null if not possible.
-  async function open(h, closedCallback) {
+  // options.video === false: never use the phone's floating video window
+  // (it is a test option, off unless turned on in Settings).
+  async function open(h, closedCallback, options) {
+    const allowVideo = !options || options.video !== false;
     handlers = h || {};
     onClosed = closedCallback || null;
     if (mode) return mode;
     if (hasDocPip) {
       try { await openDoc(); update(last); return mode; } catch (e) { cleanup(); }
     }
-    if (hasVideoPip) {
+    if (hasVideoPip && allowVideo) {
       try { await openVideo(); update(last); return mode; } catch (e) { cleanup(); }
     }
     return null;

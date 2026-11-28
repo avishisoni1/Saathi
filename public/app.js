@@ -267,7 +267,6 @@
       if (state.expect !== 'step') return;
       if (settings.autoListen === 'off') return;                // turned off in Settings
       if (state.mic !== 'granted') return;   // never pop up the permission box unasked
-      if (window.FloatGuide && FloatGuide.isOpen()) return;    // busy in another app
       setTimeout(() => {
         if (myGen !== sayGen || state.expect !== 'step' || Voice.isListening()) return;
         startListening(false, true);
@@ -650,6 +649,7 @@
     state.device = device;
     state.stepIndex = 0;
     state.confused = {};
+    openFloatWithStart();
     if (state.checklist) return showChecklist();
     const introText = taskText(state.task, 'intro');      // e.g. fraud_call: "Ghabraiye mat..."
     // Money tasks: the OTP warning is spoken at the start (on screen it is
@@ -874,19 +874,39 @@
   //  Floating window ("Chhoti khidki mein upar rakhein")
   // =====================================================================
 
+  // Laptop: the small always-on-top window (Document Picture-in-Picture).
+  // Phone: the floating video window is only a test option, off by default.
+  function floatKind() {
+    const k = window.FloatGuide && FloatGuide.kind();
+    if (k === 'doc') return 'doc';
+    if (k === 'video' && settings.floatPhone === 'on') return 'video';
+    return null;
+  }
   function updateFloatButton() {
-    const supported = window.FloatGuide && FloatGuide.supported();
-    $('float-box').hidden = !supported || FloatGuide.isOpen();
+    const open = !!(window.FloatGuide && FloatGuide.isOpen());
+    $('float-box').hidden = !floatKind() && !open;
+    $('float-btn').hidden = open;
+    $('float-close').hidden = !open;
+  }
+  const floatHandlers = () => ({ next: nextStep, back: prevStep, repeat: repeatStep, simple: simplerStep });
+  const floatOptions = () => ({ video: settings.floatPhone === 'on' });
+
+  // Laptop: the click that starts the steps also opens the small window.
+  // Browsers only allow this inside a click; if it cannot open, carry on.
+  function openFloatWithStart() {
+    if (floatKind() !== 'doc' || FloatGuide.isOpen()) return;
+    FloatGuide.open(floatHandlers(), onFloatClosed, { video: false })
+      .then((kind) => { if (kind) { updateFloatButton(); pushFloat(); } })
+      .catch(() => { /* not allowed here: continue normally */ });
+  }
+  function closeFloat() {
+    if (window.FloatGuide && FloatGuide.isOpen()) FloatGuide.close();
+    updateFloatButton();
   }
 
   // Open the always-on-top mini window (needs a tap, browsers require it).
   async function openFloat() {
-    const kind = await FloatGuide.open({
-      next: nextStep,
-      back: prevStep,
-      repeat: repeatStep,
-      simple: simplerStep,
-    }, onFloatClosed);
+    const kind = await FloatGuide.open(floatHandlers(), onFloatClosed, floatOptions());
     if (!kind) return say(T().floatUnsupported);
     updateFloatButton();
     pushFloat();
@@ -1162,6 +1182,39 @@
     }
   }
 
+  // Coming back from another app or tab during a task: show the current
+  // step and gently ask about it. The step itself is never lost (it is also
+  // saved for a reload: Home then offers "Wahin se shuru karein?").
+  let hiddenAt = 0;
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) { hiddenAt = Date.now(); return; }
+    if (!hiddenAt || Date.now() - hiddenAt < 2000) return;
+    hiddenAt = 0;
+    if (state.screen !== 'step' || !state.task) return;
+    window.scrollTo(0, 0);
+    ask(T().welcomeBack, T().welcomeBack);
+  });
+
+  // "Sab steps ek saath dekhein": every step as a numbered list, the current
+  // one highlighted and the finished ones ticked.
+  function showAllSteps() {
+    const t = T();
+    const task = state.task;
+    showScreen('allsteps', showAllSteps);
+    setIconText($('allsteps-title'), task.icon, taskText(task, 'label'));
+    const list = $('allsteps-list');
+    list.innerHTML = '';
+    currentSteps().forEach((s, i) => {
+      const li = document.createElement('li');
+      li.className = 'readable' + (i === state.stepIndex ? ' is-current' : '') + (i < state.stepIndex ? ' is-done' : '');
+      li.innerHTML = (i < state.stepIndex ? icon('check', 'tick') : '') + '<span></span>';
+      li.querySelector('span').textContent = stepText(task, state.device, i, 'normal');
+      list.appendChild(li);
+    });
+    state.expect = 'step';
+    return say(t.allStepsSay(state.stepIndex + 1));
+  }
+
   // One step command, from the mic (tapped or automatic).
   function runStepCommand(cmd) {
     if (cmd === 'done') return nextStep();
@@ -1268,7 +1321,7 @@
   }
 
   // Hinglish is the default; the switch in the top bar changes it any time.
-  let settings = Object.assign({ language: 'hinglish', speed: 'slow', familyNumber: '', textSize: 1, sound: 'on', autoListen: 'on', pension: '', pinned: [] }, load(KEY_SETTINGS, {}));
+  let settings = Object.assign({ language: 'hinglish', speed: 'slow', familyNumber: '', textSize: 1, sound: 'on', autoListen: 'on', floatPhone: 'off', pension: '', pinned: [] }, load(KEY_SETTINGS, {}));
 
   // Text size: A / A+ / A++ (like on government websites). Scales the page.
   const TEXT_SIZES = [1, 1.15, 1.3];
@@ -1417,6 +1470,9 @@
     document.querySelectorAll('input[name="speed"]').forEach((r) => { r.checked = r.value === settings.speed; });
     document.querySelectorAll('input[name="sound"]').forEach((r) => { r.checked = r.value === settings.sound; });
     document.querySelectorAll('input[name="autolisten"]').forEach((r) => { r.checked = r.value === (settings.autoListen || 'on'); });
+    // The phone's floating video window: shown only where it can work.
+    $('float-phone-field').hidden = !(window.FloatGuide && FloatGuide.kind() === 'video');
+    document.querySelectorAll('input[name="floatphone"]').forEach((r) => { r.checked = r.value === (settings.floatPhone || 'off'); });
     document.querySelectorAll('input[name="size"]').forEach((r) => { r.checked = Number(r.value) === Number(settings.textSize); });
     document.querySelectorAll('input[name="pension"]').forEach((r) => { r.checked = r.value === settings.pension; });
     fillPinList();
@@ -1473,6 +1529,7 @@
     settings.speed = speed;
     settings.sound = (document.querySelector('input[name="sound"]:checked') || {}).value || 'on';
     settings.autoListen = (document.querySelector('input[name="autolisten"]:checked') || {}).value || 'on';
+    settings.floatPhone = (document.querySelector('input[name="floatphone"]:checked') || {}).value || 'off';
     settings.pension = (document.querySelector('input[name="pension"]:checked') || {}).value || '';
     settings.pinned = Array.from(document.querySelectorAll('input[name="pin"]:checked')).map((c) => c.value).slice(0, MAX_PINS);
     const size = document.querySelector('input[name="size"]:checked');
@@ -1621,6 +1678,9 @@
     $('family-btn').addEventListener('click', callFamily);
     $('settings-save').addEventListener('click', saveSettings);
     $('float-btn').addEventListener('click', openFloat);
+    $('float-close').addEventListener('click', closeFloat);
+    $('step-allsteps').addEventListener('click', showAllSteps);
+    $('allsteps-back').addEventListener('click', () => renderStep('', state.variant));
 
     document.querySelectorAll('[data-size]').forEach((b) => {
       b.addEventListener('click', () => {

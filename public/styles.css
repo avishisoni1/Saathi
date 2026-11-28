@@ -998,3 +998,10 @@ input::placeholder { color: var(--ink-2); opacity: 1; }
   .mic-icon { width: 44px; height: 44px; }
   .home-hero { margin-bottom: 24px; }
 }
+
+/* ===== All steps at once ===== */
+.allsteps li { display: flex; gap: 10px; align-items: flex-start; padding: 12px 10px; border-radius: 12px; }
+.allsteps li.is-current { background: #fff3d6; outline: 3px solid var(--accent); }
+.allsteps li.is-done { color: var(--ink-2); }
+.allsteps .tick { flex: none; width: 28px; height: 28px; margin-top: 4px; color: #1d7337; }
+.show-all-steps { margin: -8px 0 12px; }

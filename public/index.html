@@ -173,6 +173,14 @@
     </section>
 
     <!-- ============ Learned task: all short hints on one screen ============ -->
+    <!-- ============ All steps of the task at once ============ -->
+    <section class="screen narrow" id="screen-allsteps" hidden>
+      <h1 class="page-title" id="allsteps-title"></h1>
+      <div class="say-slot"></div>
+      <ol class="checklist allsteps" id="allsteps-list"></ol>
+      <button class="btn btn-done btn-wide" id="allsteps-back" type="button"><svg class="icon" aria-hidden="true"><use href="icons/sprite.svg#arrow-left"></use></svg> <span data-t="backToStep"></span></button>
+    </section>
+
     <section class="screen narrow" id="screen-checklist" hidden>
       <h1 class="page-title" id="checklist-title"></h1>
       <div class="say-slot"></div>
@@ -275,6 +283,7 @@
       <div class="say-slot"></div>
       <p class="instruction readable" id="step-text"></p>
       <p class="heard step-heard" id="step-heard" hidden></p>
+      <button class="quiet show-all-steps" id="step-allsteps" type="button"><svg class="icon" aria-hidden="true"><use href="icons/sprite.svg#list-ordered"></use></svg> <span data-t="allStepsBtn"></span></button>
       <button class="quiet show-full" id="step-fullsteps" type="button" hidden><svg class="icon" aria-hidden="true"><use href="icons/sprite.svg#list-ordered"></use></svg> <span data-t="showFull"></span></button>
 
       <!-- Official website for this step (only on steps that use one) -->
@@ -304,6 +313,9 @@
         <div class="float-box" id="float-box" hidden>
           <button class="quiet" id="float-btn" type="button">
             <svg class="icon" aria-hidden="true"><use href="icons/sprite.svg#picture-in-picture-2"></use></svg> <span data-t="floatBtn"></span>
+          </button>
+          <button class="quiet" id="float-close" type="button" hidden>
+            <svg class="icon" aria-hidden="true"><use href="icons/sprite.svg#x"></use></svg> <span data-t="floatClose"></span>
           </button>
           <p class="note" data-t="floatNote"></p>
         </div>
@@ -396,6 +408,13 @@
         <legend data-t="setSound"></legend>
         <label class="choice"><input type="radio" name="sound" value="on"> <span data-t="soundOn"></span></label>
         <label class="choice"><input type="radio" name="sound" value="off"> <span data-t="soundOff"></span></label>
+      </fieldset>
+
+      <fieldset class="field" id="float-phone-field" hidden>
+        <legend data-t="setFloatPhone"></legend>
+        <label class="choice"><input type="radio" name="floatphone" value="on"> <span data-t="soundOn"></span></label>
+        <label class="choice"><input type="radio" name="floatphone" value="off"> <span data-t="soundOff"></span></label>
+        <p class="note" data-t="setFloatPhoneNote"></p>
       </fieldset>
 
       <fieldset class="field">
