@@ -287,8 +287,21 @@
     return kept.slice(0, maxWords || 4).join(' ');
   }
 
+  // ---------------------------------------------------------------
+  //  Emergency
+  // ---------------------------------------------------------------
+
+  const EMERGENCY = f(['emergency', 'emergancy', 'emerjency', 'madad', 'ambulance', 'embulance', 'ambulence', 'police', 'polis',
+    '112', 'one one two', 'ek ek do', 'आपातकाल', 'आपात', 'इमरजेंसी', 'एमरजेंसी', 'मदद', 'एम्बुलेंस', 'एंबुलेंस', 'पुलिस']);
+
+  // True when the user asks for urgent help. Checked before anything else.
+  function isEmergency(input) {
+    return hasAny(toTexts(input), EMERGENCY);
+  }
+
   return {
     init,
+    isEmergency,
     isSettingsIntent,
     extractTopic,
     normalize,

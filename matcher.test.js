@@ -150,5 +150,11 @@ check('topic (Hindi): भाषा', Matcher.extractTopic('मुझे फ़�
 check('topic (English): keyboard language', Matcher.extractTopic('how do I change my keyboard language'), 'keyboard language');
 check('aaj mausam kaisa hai -> not a setting', Matcher.isSettingsIntent('aaj mausam kaisa hai'), false);
 
+// ---- Emergency (skips every question) ---------------------------------
+console.log('\n--- Emergency ---');
+['emergency hai', 'madad karo', 'ambulance bulao', 'police ko bulao', '112', 'आपातकाल', 'मदद चाहिए', 'I need an ambulance']
+  .forEach((p) => check(`emergency: ${p}`, Matcher.isEmergency(p), true));
+['ho gaya', 'zoom class join karni hai', 'bijli ka bill'].forEach((p) => check(`not emergency: ${p}`, Matcher.isEmergency(p), false));
+
 console.log(`\n${passed} passed, ${failed} failed (${passed + failed} checks)`);
 process.exit(failed ? 1 : 0);

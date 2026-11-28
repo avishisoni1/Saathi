@@ -116,6 +116,43 @@ input:focus-visible {
 .site-header .container { max-width: 1360px; }
 .header-tools { display: flex; align-items: center; gap: 12px; }
 
+/* Permanent 112 button in the header */
+.btn-112 {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 52px;
+  padding: 6px 16px;
+  border: 3px solid #c98a1f;
+  border-radius: 999px;
+  background: #fff6e0;
+  color: var(--ink);
+  font-size: 22px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.btn-112:hover { background: #ffedc2; }
+
+/* Emergency screen: one huge button */
+.emergency { width: 100%; max-width: 720px; display: flex; flex-direction: column; align-items: center; gap: 22px; text-align: center; }
+.emergency .say { justify-content: center; }
+.call-112 {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  width: 100%;
+  min-height: 160px;
+  border-radius: 32px;
+  background: var(--go);
+  color: #fff;
+  font-size: 48px;
+  font-weight: 800;
+  text-decoration: none;
+  box-shadow: 0 8px 28px rgba(43, 122, 75, 0.35);
+}
+.call-112:hover { background: var(--go-2); }
+
 /* Text size switch: A / A+ / A++ */
 .size-switch {
   display: flex;

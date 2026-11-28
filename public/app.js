@@ -465,6 +465,14 @@
     return say(state.tapOnly ? T().pauseTap : T().pause);
   }
 
+  // Emergency: skip every question and show one huge "Call 112" button.
+  function showEmergency() {
+    resetTask();
+    showScreen('emergency', showEmergency);
+    state.expect = null;               // no listening here: the only action is the call
+    return say(T().emSay);
+  }
+
   // Step 7 - done
   function finishTask() {
     markLearned(state.task, state.device);
@@ -606,6 +614,10 @@
     const texts = alternatives.map((a) => a.transcript).filter(Boolean);
     const best = texts[0] || '';
     showHeard(best);
+
+    // "Emergency", "madad", "ambulance", "police", "112", "आपातकाल" -
+    // at any moment, even if unclear: go straight to the 112 button.
+    if (Matcher.isEmergency(texts)) return showEmergency();
 
     // Noise / unclear: too short, or the browser is not confident.
     const confidence = Math.max(0, ...alternatives.map((a) => a.confidence || 0));
@@ -857,6 +869,7 @@
     $('btn-home').addEventListener('click', () => (settings.language ? goHome() : showLanguagePicker()));
     $('btn-learned').addEventListener('click', showLearned);
     $('btn-settings').addEventListener('click', showSettings);
+    $('btn-112').addEventListener('click', showEmergency);
     $('mic').addEventListener('click', micTapped);
 
     // Language: header switch, first-visit cards, and the Settings radios

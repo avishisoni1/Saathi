@@ -32,6 +32,9 @@
         </button>
       </nav>
 
+      <!-- Emergency: always one tap away, on every screen -->
+      <button class="btn-112" id="btn-112" type="button"><span aria-hidden="true">🚨</span> 112</button>
+
       <div class="header-tools">
         <div class="lang-switch" role="group" aria-label="भाषा / Language">
           <button type="button" data-lang="hi" lang="hi">हिन्दी</button>
@@ -216,6 +219,16 @@
           <div class="mic-slot mic-compact"></div>
           <p class="keys" data-t="keys"></p>
         </aside>
+      </div>
+    </section>
+
+    <!-- ============ Emergency: one huge Call 112 button ============ -->
+    <section class="screen screen-center" id="screen-emergency" hidden>
+      <div class="emergency">
+        <div class="say-slot"></div>
+        <a class="call-112" id="call-112" href="tel:112"><span aria-hidden="true">📞</span> <span data-t="emCall"></span></a>
+        <p class="note" data-t="emNote"></p>
+        <button class="link-back" type="button" data-go="home">← <span data-t="emBack"></span></button>
       </div>
     </section>
 
