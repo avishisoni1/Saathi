@@ -40,6 +40,12 @@
     confused: {},            // step index -> how many times "samajh nahi aaya"
     choices: [],             // task ids offered on the choose / category screen
     tapOnly: false,          // true when the mic cannot be used
+    // Microphone permission: 'granted' | 'prompt' | 'denied' | 'unknown'.
+    // Saathi never opens the mic (and the browser's permission box) by itself
+    // until permission is granted; the first time, the user taps the mic and
+    // is told what box will appear.
+    mic: 'unknown',
+    micWarned: false,
     // For requests not in the list: what the user asked, used inside the
     // general guides ("Settings mein likhiye: dark mode", "Google se poochhiye: ...")
     topics: { setting: '', question: '' },
@@ -210,6 +216,7 @@
       // With the floating window open the user is busy in another app:
       // don't open the mic by itself.
       if (window.FloatGuide && FloatGuide.isOpen()) return;
+      if (state.mic !== 'granted') return;   // never pop up the permission box unasked
       startListening();
     });
   }
@@ -468,7 +475,15 @@
     return ask(spoken, prefix || '');
   }
 
+  // "Ho gaya" pressed twice quickly (button, Enter, voice or the floating card)
+  // must not skip a step: ignore a second press within 1.2 seconds.
+  const DONE_GAP_MS = 1200;
+  let lastDoneAt = 0;
+
   function nextStep() {
+    const now = Date.now();
+    if (now - lastDoneAt < DONE_GAP_MS) return;
+    lastDoneAt = now;
     if (state.stepIndex >= currentSteps().length - 1) return finishTask();
     state.stepIndex += 1;
     // A small celebration for every step done.
@@ -600,6 +615,7 @@
   // =====================================================================
 
   function micTapped() {
+    if (state.mic === 'denied') return showMicBlocked();
     if (state.tapOnly || !hasVoice()) return;
     if (Voice.isListening()) {          // second tap = stop listening
       Voice.stopListening();
@@ -608,11 +624,20 @@
     }
     Voice.stopSpeaking();               // user wants to talk now
     sayGen++;
-    startListening();
+    // First time: tell the user a box will appear and they should press Allow.
+    if (state.mic !== 'granted' && !state.micWarned) {
+      state.micWarned = true;
+      const myGen = sayGen + 1;
+      return say(T().micWarn).then(() => { if (myGen === sayGen) startListening(true); });
+    }
+    startListening(true);
   }
 
-  async function startListening() {
+  // `userAsked` = the user tapped the mic. Without it, Saathi only listens by
+  // itself when the mic permission is already granted.
+  async function startListening(userAsked) {
     if (state.tapOnly || !hasVoice() || !Voice.canListen || !state.expect) return;
+    if (!userAsked && state.mic !== 'granted') return;
     // A hidden tab cannot use the mic.
     if (document.hidden) return;
     const expect = state.expect;
@@ -630,12 +655,18 @@
     if (state.expect !== expect) return;           // screen changed meanwhile
 
     if (!res.ok) return handleListenError(res.reason, expect);
+    markMicAllowed();                              // heard something: the mic works
     handleHeard(res.alternatives, expect);
   }
 
   // Nothing heard, mic blocked, browser without speech, ...
   function handleListenError(reason, expect) {
-    if (reason === 'denied' || reason === 'no-mic' || reason === 'unsupported') {
+    if (reason === 'denied') {
+      // The user said no to the box, or the mic is blocked for this site.
+      state.mic = 'denied';
+      return showMicBlocked();
+    }
+    if (reason === 'no-mic' || reason === 'unsupported') {
       // From the floating window the mic may be blocked; the buttons still work.
       if (window.FloatGuide && FloatGuide.isOpen()) return;
       enterTapOnly(true);
@@ -738,6 +769,35 @@
     // setting: guide through the phone's own Settings search.
     if (Matcher.isSettingsIntent(texts) && TASKS.settings_search) return askConfirm('settings_search');
     return showNoMatch();
+  }
+
+  // Microphone permission, checked without opening any box.
+  const KEY_MIC_OK = 'saathi.micOk';
+  async function checkMicPermission() {
+    if (load(KEY_MIC_OK, false)) state.mic = 'granted';
+    try {
+      const status = await navigator.permissions.query({ name: 'microphone' });
+      state.mic = status.state;                    // 'granted' | 'prompt' | 'denied'
+      status.onchange = () => {
+        state.mic = status.state;
+        if (status.state !== 'denied') $('mic-blocked').hidden = true;
+      };
+    } catch (e) { /* browser cannot tell us; we learn on the first tap */ }
+  }
+  function markMicAllowed() {
+    if (state.mic !== 'granted') { state.mic = 'granted'; save(KEY_MIC_OK, true); }
+    $('mic-blocked').hidden = true;
+  }
+  // The mic was blocked: show simple steps to allow it again in Chrome.
+  function showMicBlocked() {
+    const t = T();
+    const box = $('mic-blocked');
+    box.hidden = false;
+    $('mic-blocked-title').textContent = t.micBlockedTitle;
+    const list = $('mic-blocked-steps');
+    list.innerHTML = '';
+    t.micBlockedSteps.forEach((s) => { const li = document.createElement('li'); li.textContent = s; list.appendChild(li); });
+    return say(t.micBlockedTitle + ' ' + t.micBlockedSteps.join(' '), t.micBlockedSay);
   }
 
   // No mic (denied, missing, or browser without speech recognition):
@@ -1006,6 +1066,7 @@
     applyVoiceSettings();
     applyTextSize(Number(settings.textSize) || 1);
     if (!hasVoice() || !Voice.canListen) enterTapOnly(false);
+    checkMicPermission();
 
     try {
       const [base, hi, en] = await Promise.all([
