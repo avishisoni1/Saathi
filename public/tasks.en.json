@@ -297,7 +297,7 @@
           { "normal": "In the box that asks, press Turn in again to confirm.", "simple": "A box will ask if you are sure. Press Turn in there too.", "short": "Turn in again" }
         ],
         "laptop": [
-          { "normal": "Open Chrome, search Google for Google Classroom, and open it.", "simple": "Press the round colourful Chrome icon. Type Google Classroom, press Enter and press the first link.", "short": "Open Classroom" },
+          { "normal": "Open Chrome, type classroom.google.com in the long bar at the top and press Enter.", "simple": "Press Chrome's round colourful icon. In the long white bar at the very top, slowly type classroom.google.com, then press Enter. Or press the big button below; it opens this website directly.", "short": "Type classroom.google.com, Enter" },
           { "normal": "Press the box with your class name.", "simple": "You will see coloured boxes. Press the box with your class name on it.", "short": "Choose the class" },
           { "normal": "Press Classwork at the top.", "simple": "Classwork is written at the top of the page. Press it.", "short": "Press Classwork" },
           { "normal": "Press the name of the homework you want to send.", "simple": "The teacher's work is in the list. Press the one you want to send.", "short": "Press the homework" },
@@ -322,7 +322,7 @@
           { "normal": "The video will play. Use the buttons on the side of the phone to change the volume.", "simple": "On the edge of the phone are long buttons. The upper one makes it louder, the lower one softer. To pause, tap the video once.", "short": "Side buttons for volume" }
         ],
         "laptop": [
-          { "normal": "Open Chrome, type YouTube in Google, and open it.", "simple": "Press the round colourful Chrome icon. Type YouTube at the top, press Enter, and press the first link.", "short": "Open YouTube" },
+          { "normal": "Open Chrome, type youtube.com in the long bar at the top and press Enter.", "simple": "Press Chrome's round colourful icon. In the long white bar at the very top, slowly type youtube.com, then press Enter. Or press the big button below; it opens this website directly.", "short": "Type youtube.com, Enter" },
           { "normal": "Press the search bar at the top middle.", "simple": "At the top middle of the page is a long white bar that says Search. Press it once.", "short": "Press the search bar" },
           { "normal": "Type what you want to watch, for example Hanuman Chalisa, and press Enter.", "simple": "Type the name with the keyboard. Then press the big Enter key.", "short": "Type, press Enter" },
           { "normal": "Press the picture of the video you like.", "simple": "Video pictures will appear in a list. Press once on the one you want.", "short": "Choose a video" },

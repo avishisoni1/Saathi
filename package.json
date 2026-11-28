@@ -6,7 +6,7 @@
   "private": true,
   "scripts": {
     "start": "node server.js",
-    "test": "node matcher.test.js && node journey.test.js && node fraud.test.js"
+    "test": "node matcher.test.js && node journey.test.js && node fraud.test.js && node content.test.js"
   },
   "engines": {
     "node": ">=20"

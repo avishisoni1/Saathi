@@ -349,7 +349,7 @@
       "label": "Zoom: class join karna",
       "icon": "monitor-play",
       "isMoney": false,
-      "keywords": ["zoom class", "zoom link", "ज़ूम क्लास"],
+      "keywords": ["zoom class", "zoom link", "ज़ूम क्लास", "zoom class join", "join zoom", "zoom join", "zoom pe class", "ज़ूम जॉइन"],
       "generic": ["class", "online class", "join", "meeting", "link", "video", "क्लास", "मीटिंग", "जॉइन", "लिंक", "वीडियो"],
       "steps": {
         "phone": [
@@ -381,7 +381,7 @@
       "label": "Meet: class join karna",
       "icon": "users",
       "isMoney": false,
-      "keywords": ["meet class", "meet link", "meet wali class"],
+      "keywords": ["meet class", "meet link", "meet wali class", "meet join", "join meet", "google meet class", "meet pe class", "मीट जॉइन"],
       "generic": ["class", "online class", "join", "meeting", "link", "क्लास", "मीटिंग", "जॉइन", "लिंक"],
       "steps": {
         "phone": [
@@ -423,7 +423,7 @@
           { "normal": "Pakka karne ke liye dabbe mein phir Turn in dabaiye.", "simple": "Ek dabba poochhega ki pakka bhejna hai. Wahan bhi Turn in dabaiye.", "short": "Phir Turn in" }
         ],
         "laptop": [
-          { "normal": "Chrome kholiye aur Google pe Google Classroom search karke kholiye.", "simple": "Chrome ka gol rangeen nishaan dabaiye. Google Classroom likh kar Enter dabaiye aur pehle link pe dabaiye.", "short": "Classroom kholiye" },
+          { "normal": "Chrome kholiye aur upar ki lambi patti mein classroom.google.com likh kar Enter dabaiye.", "simple": "Chrome ka gol rangeen nishaan dabaiye. Sabse upar ki lambi safed patti mein dheere se classroom.google.com likhiye, phir Enter dabaiye. Ya neeche ka bada button dabaiye, woh seedha yahi website kholega.", "short": "classroom.google.com likhiye, Enter", "link": { "url": "https://classroom.google.com", "site": "classroom.google.com" } },
           { "normal": "Apni class ke naam wale dabbe pe dabaiye.", "simple": "Rangeen dabbe dikhenge. Jis dabbe pe aapki class ka naam hai, us par dabaiye.", "short": "Class chuniye" },
           { "normal": "Upar Classwork pe dabaiye.", "simple": "Page ke upar Classwork likha hai. Us par dabaiye.", "short": "Classwork dabaiye" },
           { "normal": "Jo homework bhejna hai, uske naam pe dabaiye.", "simple": "Teacher ka diya kaam list mein hai. Jo bhejna hai uske naam pe dabaiye.", "short": "Homework dabaiye" },
@@ -454,7 +454,7 @@
           { "normal": "Video chalega. Awaaz ke liye phone ke side ke button dabaiye.", "simple": "Phone ke kinaare pe lambe button hain. Upar wala dabaane se awaaz badhti hai, neeche wala se kam. Video rokna ho to video pe ek baar dabaiye.", "short": "Awaaz side button se" }
         ],
         "laptop": [
-          { "normal": "Chrome kholiye aur Google pe YouTube likh kar kholiye.", "simple": "Chrome ka gol rangeen nishaan dabaiye. Upar YouTube likh kar Enter dabaiye, phir pehle link pe dabaiye.", "short": "YouTube kholiye" },
+          { "normal": "Chrome kholiye aur upar ki lambi patti mein youtube.com likh kar Enter dabaiye.", "simple": "Chrome ka gol rangeen nishaan dabaiye. Sabse upar ki lambi safed patti mein dheere se youtube.com likhiye, phir Enter dabaiye. Ya neeche ka bada button dabaiye, woh seedha yahi website kholega.", "short": "youtube.com likhiye, Enter", "link": { "url": "https://www.youtube.com", "site": "youtube.com" } },
           { "normal": "Upar beech mein search patti pe dabaiye.", "simple": "Page ke upar beech mein ek lambi safed patti hai jismein Search likha hai. Us par ek baar dabaiye.", "short": "Search patti dabaiye" },
           { "normal": "Jo dekhna hai likhiye, jaise Hanuman Chalisa, aur Enter dabaiye.", "simple": "Keyboard se naam likhiye. Phir keyboard ka bada Enter button dabaiye.", "short": "Likhiye, Enter" },
           { "normal": "Jo video pasand ho, uski tasveer pe dabaiye.", "simple": "Video ki tasveerein list mein aayengi. Jo chahiye us par ek baar dabaiye.", "short": "Video chuniye" },
