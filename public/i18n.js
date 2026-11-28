@@ -22,7 +22,7 @@
       footer: 'साथी कभी आपका OTP, पिन या पासवर्ड नहीं पूछती। आपकी जानकारी इसी डिवाइस पर रहती है।',
       // Home
       homeTitle: 'आज क्या सीखना है?',
-      homeHint: 'माइक दबाइए और अपने शब्दों में कुछ भी पूछिए। जैसे: "बेटी को वीडियो कॉल करनी है" या "फ़ोन की घंटी बदलनी है"',
+      homeHint: 'अपने शब्दों में कुछ भी पूछिए। जैसे: "बेटी को वीडियो कॉल करनी है" या "फ़ोन की घंटी बदलनी है"',
       orPick: 'या यहाँ से चुनिए',
       tasksCount: (n) => `${n} काम`,
       // Mic
@@ -130,7 +130,7 @@
       navSettings: 'Settings',
       footer: 'Saathi never asks for your OTP, PIN or password. Your information stays on this device.',
       homeTitle: 'What would you like to learn today?',
-      homeHint: 'Press the mic and ask anything in your own words. For example: "I want to video call my daughter" or "change my ringtone"',
+      homeHint: 'Ask anything in your own words. For example: "I want to video call my daughter" or "change my ringtone"',
       orPick: 'Or choose from here',
       tasksCount: (n) => `${n} ${n === 1 ? 'task' : 'tasks'}`,
       micIdle: 'Press the mic and speak',
@@ -233,7 +233,7 @@
       navSettings: 'Settings',
       footer: 'Saathi kabhi aapka OTP, PIN ya password nahi poochhti. Aapki jaankari isi device par rehti hai.',
       homeTitle: 'Aaj kya seekhna hai?',
-      homeHint: 'Mic dabaiye aur apne shabdon mein kuch bhi poochhiye. Jaise: "Beti ko video call karni hai" ya "Phone ki ghanti badalni hai"',
+      homeHint: 'Apne shabdon mein kuch bhi poochhiye. Jaise: "Beti ko video call karni hai" ya "Phone ki ghanti badalni hai"',
       orPick: 'Ya yahan se chuniye',
       tasksCount: (n) => `${n} kaam`,
       micIdle: 'Mic dabaiye aur boliye',

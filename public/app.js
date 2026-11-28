@@ -371,11 +371,11 @@
     state.device = device;
     state.stepIndex = 0;
     state.confused = {};
-    const intro = [];
     const introText = taskText(state.task, 'intro');      // e.g. fraud_call: "Ghabraiye mat..."
-    if (introText) intro.push(introText);
-    if (state.task.isMoney) intro.push(T().otp);          // money tasks: OTP warning at the start
-    return renderStep(intro.join(' '), 'normal');
+    // Money tasks: the OTP warning is spoken at the start (on screen it is
+    // only in the yellow banner, never repeated in the speech bubble).
+    const spokenOnly = state.task.isMoney ? T().otp : '';
+    return renderStep(introText, 'normal', spokenOnly);
   }
 
   function currentSteps() {
@@ -383,8 +383,9 @@
   }
 
   // Show and speak the current step, then listen for a command.
-  // `prefix` is spoken before the step (e.g. "Bahut badhiya. Ab agla step.").
-  function renderStep(prefix, variant) {
+  // `prefix` is spoken and shown before the step (e.g. "Bahut badhiya. Ab agla step.").
+  // `spokenOnly` is said aloud but not shown (the banner already shows it).
+  function renderStep(prefix, variant, spokenOnly) {
     const t = T();
     const task = state.task;
     const steps = currentSteps();
@@ -421,13 +422,15 @@
     $('help-note').textContent = '';
     updateFloatButton();
 
-    const before = [];
-    if (prefix) before.push(prefix);
-    if (step.paymentStep) before.push(t.otp, t.payCheck);
+    // Safety lines are spoken; on screen they live only in the yellow banner.
+    const safety = [];
+    if (spokenOnly) safety.push(spokenOnly);
+    if (step.paymentStep) safety.push(t.otp, t.payCheck);
+    const spoken = [prefix].concat(safety, text).filter(Boolean).join(' ');
 
     state.expect = 'step';
     // No timer and no auto-advance: we just listen for a command.
-    return ask(before.concat(text).join(' '), before.join(' '));
+    return ask(spoken, prefix || '');
   }
 
   function nextStep() {
