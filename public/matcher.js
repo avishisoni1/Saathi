@@ -76,6 +76,7 @@
 
   let tasks = [];        // [{ id, terms: [{ phrase, weight }] }]
   let categories = [];   // [{ id, phrases: [...] }]
+  const groupOf = {};    // task id -> group id ("zoom_mic" -> "zoom_all")
 
   // Specific keywords count 2, generic words count 1.
   function init(data) {
@@ -90,6 +91,21 @@
         terms.push({ phrase, weight: generic.has(phrase) ? 1 : 2 });
       });
       return { id: t.id, terms };
+    });
+    // Groups (Zoom, Google Meet, WhatsApp): the app's name counts for every
+    // task in the group, so "zoom" alone ties them all and opens the group,
+    // while "zoom pe mute" picks the mic task.
+    Object.keys(groupOf).forEach((k) => delete groupOf[k]);
+    (data.groups || []).forEach((g) => {
+      const phrases = (g.keywords || []).map(fold).filter(Boolean);
+      g.taskIds.forEach((id) => {
+        groupOf[id] = g.id;
+        const task = tasks.find((t) => t.id === id);
+        if (!task) return;
+        phrases.forEach((phrase) => {
+          if (!task.terms.some((term) => term.phrase === phrase)) task.terms.push({ phrase, weight: 2 });
+        });
+      });
     });
     categories = data.categories.map((c) => ({
       id: c.id,
@@ -138,6 +154,7 @@
   // Returns one of:
   //   { type: 'task', taskId }
   //   { type: 'ambiguous', taskIds: [2-3 ids] }
+  //   { type: 'group', groupId }       (e.g. just "zoom": show the Zoom list)
   //   { type: 'category', categoryId }
   //   { type: 'none' }
   function matchRequest(input) {
@@ -158,6 +175,9 @@
     // One weak generic word alone ("chalu", "app") is not enough to pick a task.
     if (tied.length === 1 && !anySpecific && top.score < 2) return { type: 'none' };
     if (tied.length === 1) return { type: 'task', taskId: top.id };
+    // Every tied task is in the same group -> show that group's short list.
+    const g = groupOf[tied[0].id];
+    if (g && tied.every((s) => groupOf[s.id] === g)) return { type: 'group', groupId: g };
     return { type: 'ambiguous', taskIds: tied.slice(0, 3).map((s) => s.id) };
   }
 

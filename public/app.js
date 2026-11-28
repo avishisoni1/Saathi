@@ -24,6 +24,8 @@
   const TRANSLATIONS = {};                    // { hi: tasks.hi.json, en: tasks.en.json }
   const TASKS = {};                           // task id -> task
   const CATS = {};                            // category id -> category
+  const GROUPS = {};                          // group id -> group (Zoom, Google Meet, WhatsApp)
+  const GROUP_OF = {};                        // task id -> group id
 
   // ---------- App state ----------
   const state = {
@@ -98,6 +100,13 @@
     const own = task.fallback === 'setting' ? state.topics.setting : state.topics.question;
     const fallback = task.fallback === 'setting' ? T().topicSetting : T().topicQuestion;
     return text.split('{topic}').join(own ? `"${own}"` : fallback);
+  }
+
+  // A group's name / label in the current language.
+  function groupText(group, field) {
+    const tr = TRANSLATIONS[state.lang];
+    const t = tr && tr.groups && tr.groups[group.id];
+    return (t && t[field]) || group[field] || '';
   }
 
   function categoryName(cat) {
@@ -422,20 +431,60 @@
     if (n) setIconText(pill, 'star', T().learnedPill(n));
   }
 
-  // Category: show its tasks as big buttons
+  // A big button for a group ("Zoom - 5 kaam") that opens its short list.
+  function groupButton(group) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'task-btn group-btn cat-' + group.category;
+    b.innerHTML = '<span class="task-ic">' + icon(group.icon) + '</span><span class="task-label"></span><span class="group-count"></span>' + icon('chevron-right', 'chev');
+    b.querySelector('.task-label').textContent = groupText(group, 'label');
+    b.querySelector('.group-count').textContent = T().tasksCount(group.taskIds.length);
+    b.addEventListener('click', () => openGroup(group.id));
+    return b;
+  }
+
+  // Category: show its tasks as big buttons. Tasks that belong to a group
+  // (Zoom, Google Meet, WhatsApp) are folded into one group button, so the
+  // list stays short.
   function openCategory(catId) {
     const cat = CATS[catId];
     if (!cat) return goHome();
     showScreen('category', () => openCategory(catId));
+    state.categoryBack = null;
     setIconText($('category-title'), cat.icon, categoryName(cat));
     const list = $('category-tasks');
     list.innerHTML = '';
+    const shown = new Set();
     cat.taskIds.forEach((id) => {
-      if (TASKS[id]) list.appendChild(taskButton(TASKS[id], () => startTask(id)));
+      if (!TASKS[id]) return;
+      const g = GROUP_OF[id];
+      if (g) {
+        if (!shown.has(g)) list.appendChild(groupButton(GROUPS[g]));
+        shown.add(g);
+        return;
+      }
+      list.appendChild(taskButton(TASKS[id], () => startTask(id)));
     });
-    state.choices = cat.taskIds.slice();
+    state.choices = cat.taskIds.slice();               // voice can still name any task inside
     state.expect = 'choice';
     return ask(T().category(categoryName(cat)));
+  }
+
+  // Group: the short list of small tasks for one app ("Zoom mein kya karna hai?")
+  function openGroup(groupId) {
+    const group = GROUPS[groupId];
+    if (!group) return goHome();
+    showScreen('category', () => openGroup(groupId));
+    state.categoryBack = () => openCategory(group.category);
+    setIconText($('category-title'), group.icon, groupText(group, 'label'));
+    const list = $('category-tasks');
+    list.innerHTML = '';
+    group.taskIds.forEach((id) => {
+      if (TASKS[id]) list.appendChild(taskButton(TASKS[id], () => startTask(id)));
+    });
+    state.choices = group.taskIds.slice();
+    state.expect = 'choice';
+    return ask(T().groupAsk(groupText(group, 'name')));
   }
 
   // Step 4 - Confirm what we understood (always before guiding)
@@ -1007,6 +1056,7 @@
     const r = Matcher.matchRequest(texts);
     if (r.type === 'task') return askConfirm(r.taskId);
     if (r.type === 'ambiguous') return showChoices(r.taskIds);
+    if (r.type === 'group') return openGroup(r.groupId);
     if (r.type === 'category') return openCategory(r.categoryId);
     // "Dark mode chalu karna hai" - not in the list, but clearly a phone
     // setting: guide through the phone's own Settings search.
@@ -1389,6 +1439,8 @@
       r.addEventListener('change', () => { if (r.checked) setLanguage(r.value); });
     });
 
+    // On a group list "back" returns to its category; on a category, Home.
+    $('category-back').addEventListener('click', () => (state.categoryBack ? state.categoryBack() : goHome()));
     document.querySelectorAll('[data-go]').forEach((b) => {
       b.addEventListener('click', () => (b.dataset.go === 'home' ? goHome() : goBack()));
     });
@@ -1487,6 +1539,10 @@
     }
     DATA.tasks.forEach((t) => { TASKS[t.id] = t; });
     DATA.categories.forEach((c) => { CATS[c.id] = c; });
+    (DATA.groups || []).forEach((g) => {
+      GROUPS[g.id] = g;
+      g.taskIds.forEach((id) => { GROUP_OF[id] = g.id; });
+    });
     Matcher.init(DATA);
     applyStaticText();
 

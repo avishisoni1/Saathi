@@ -896,3 +896,7 @@ input::placeholder { color: var(--ink-2); opacity: 1; }
 .fraud-signs { margin: 0 0 12px; padding-left: 28px; font-size: 24px; }
 .fraud-signs li { margin: 6px 0; cursor: pointer; }
 .fraud-advice { margin: 0 0 18px; font-size: 24px; }
+
+/* ===== Groups (Zoom, Google Meet, WhatsApp): one button opens a short list ===== */
+.group-btn .group-count { margin-left: auto; padding: 4px 12px; border-radius: 999px; background: var(--bg); font-size: 20px; font-weight: 600; color: var(--ink-2); white-space: nowrap; }
+.group-btn .group-count + .chev { margin-left: 8px; }

@@ -6,7 +6,7 @@
       "name": "Baat-cheet",
       "icon": "messages-square",
       "keywords": ["baat cheet", "baatcheet", "baat chit", "baatchit", "family", "parivaar", "parivar", "ghar walon se baat", "बातचीत", "बात चीत", "परिवार"],
-      "taskIds": ["whatsapp_video", "voice_note", "send_photo", "share_location", "voice_typing", "missed_call_back"]
+      "taskIds": ["whatsapp_video", "voice_note", "send_photo", "share_location", "voice_typing", "whatsapp_forward", "whatsapp_unread", "missed_call_back"]
     },
     {
       "id": "paise",
@@ -41,7 +41,7 @@
       "name": "Seekhna",
       "icon": "book-open",
       "keywords": ["padhai", "पढ़ाई", "online padhai", "ऑनलाइन पढ़ाई"],
-      "taskIds": ["zoom", "meet", "classroom", "youtube"]
+      "taskIds": ["zoom", "zoom_mic", "zoom_camera", "zoom_share", "zoom_leave", "meet", "meet_mic", "meet_camera", "meet_share", "meet_leave", "classroom", "youtube"]
     },
     {
       "id": "phone",
@@ -67,7 +67,7 @@
       "icon": "video",
       "isMoney": false,
       "keywords": ["video call", "videocall", "video kol", "video kaal", "video col", "whatsapp call", "whatsapp video", "whatsapp video call", "chehra dekh ke baat", "face dekh ke baat", "वीडियो कॉल", "वीडियो कोल", "विडियो कॉल", "व्हाट्सएप कॉल", "व्हाट्सएप वीडियो"],
-      "generic": ["video", "call", "whatsapp", "baat", "वीडियो", "कॉल", "व्हाट्सएप", "व्हाट्सऐप", "बात"],
+      "generic": ["video", "call", "baat", "वीडियो", "कॉल", "बात"],
       "steps": {
         "phone": [
           { "normal": "Phone pe WhatsApp kholiye.", "simple": "Screen pe ek hara gol nishaan dhoondhiye, jiske andar safed phone bana hai. Us par ek baar ungli se dabaiye.", "short": "WhatsApp kholiye" },
@@ -95,7 +95,7 @@
       "icon": "mic-vocal",
       "isMoney": false,
       "keywords": ["voice note", "voice message", "voice msg", "voicenote", "awaaz bhejni", "awaz bhejni", "awaaz bhejna", "awaz bhejna", "awaaz wala message", "bolke message", "bol ke message", "bolkar message", "recording bhejni", "recording bhejna", "recording", "audio message", "audio bhejna", "वॉइस नोट", "वॉयस नोट", "वॉइस मैसेज", "वॉयस मैसेज", "आवाज भेजनी", "आवाज भेजना", "रिकॉर्डिंग", "बोलकर मैसेज", "बोल के मैसेज"],
-      "generic": ["whatsapp", "message", "msg", "bhejna", "bhejni", "व्हाट्सएप", "मैसेज"],
+      "generic": ["message", "msg", "bhejna", "bhejni", "मैसेज"],
       "steps": {
         "phone": [
           { "normal": "Phone pe WhatsApp kholiye.", "simple": "Screen pe ek hara gol nishaan dhoondhiye, jiske andar safed phone bana hai. Us par ek baar dabaiye.", "short": "WhatsApp kholiye" },
@@ -114,7 +114,7 @@
       "icon": "image",
       "isMoney": false,
       "keywords": ["photo bhejni", "photo bhejna", "photo bhejo", "photo", "photos", "foto", "tasveer", "tasvir", "picture", "pic bhejni", "image bhejni", "फोटो", "तस्वीर", "पिक्चर", "फोटो भेजनी"],
-      "generic": ["whatsapp", "bhejni", "bhejna", "व्हाट्सएप", "भेजनी"],
+      "generic": ["bhejni", "bhejna", "भेजनी"],
       "steps": {
         "phone": [
           { "normal": "Phone pe WhatsApp kholiye.", "simple": "Screen pe hara gol nishaan dhoondhiye, jiske andar safed phone bana hai. Us par ek baar dabaiye.", "short": "WhatsApp kholiye" },
@@ -346,10 +346,10 @@
       "id": "zoom",
       "category": "seekhna",
       "name": "Zoom class join karna",
-      "label": "Zoom class",
+      "label": "Zoom: class join karna",
       "icon": "monitor-play",
       "isMoney": false,
-      "keywords": ["zoom", "zum", "joom", "jhoom", "zoom class", "zoom meeting", "zoom call", "zoom link", "ज़ूम", "जूम", "ज़ूम क्लास", "जम", "ज़म", "जुम", "ज़ुम", "zoom app", "ज़ूम ऐप", "screen share", "screen sharing", "share screen", "screen shayar", "स्क्रीन शेयर", "स्क्रीन शेयरिंग"],
+      "keywords": ["zoom class", "zoom link", "ज़ूम क्लास"],
       "generic": ["class", "online class", "join", "meeting", "link", "video", "क्लास", "मीटिंग", "जॉइन", "लिंक", "वीडियो"],
       "steps": {
         "phone": [
@@ -378,10 +378,10 @@
       "id": "meet",
       "category": "seekhna",
       "name": "Google Meet class join karna",
-      "label": "Google Meet class",
+      "label": "Meet: class join karna",
       "icon": "users",
       "isMoney": false,
-      "keywords": ["meet", "google meet", "gmeet", "g meet", "gogle meet", "meet class", "meet link", "meet wali class", "मीट", "गूगल मीट", "screen share", "screen sharing", "share screen", "screen shayar", "स्क्रीन शेयर", "स्क्रीन शेयरिंग"],
+      "keywords": ["meet class", "meet link", "meet wali class"],
       "generic": ["class", "online class", "join", "meeting", "link", "क्लास", "मीटिंग", "जॉइन", "लिंक"],
       "steps": {
         "phone": [
@@ -799,7 +799,7 @@
       "icon": "map-pin",
       "isMoney": false,
       "keywords": ["location", "lokeshan", "locetion", "live location", "location bhejni", "location bhejna", "apni location", "main kahan hoon", "लोकेशन", "लोकेशन भेजनी"],
-      "generic": ["whatsapp", "bhejni", "bhejna", "व्हाट्सएप"],
+      "generic": ["bhejni", "bhejna"],
       "steps": {
         "phone": [
           { "normal": "Phone pe WhatsApp kholiye.", "simple": "Screen pe ek hara gol nishaan dhoondhiye, jiske andar safed phone bana hai. Us par ek baar ungli se dabaiye.", "short": "WhatsApp kholiye" },
@@ -879,7 +879,7 @@
       "icon": "mic",
       "isMoney": false,
       "keywords": ["bolkar likhna", "bol kar likhna", "bolke likhna", "bol ke likhna", "voice typing", "voice type", "awaaz se likhna", "bina type kiye", "likhne ki jagah bolna", "बोलकर लिखना", "बोल कर लिखना", "आवाज से लिखना", "वॉइस टाइपिंग"],
-      "generic": ["likhna", "type", "typing", "message", "whatsapp", "लिखना", "व्हाट्सएप"],
+      "generic": ["likhna", "type", "typing", "message", "लिखना"],
       "steps": {
         "phone": [
           { "normal": "Phone pe WhatsApp kholiye.", "simple": "Screen pe ek hara gol nishaan dhoondhiye, jiske andar safed phone bana hai. Us par ek baar dabaiye.", "short": "WhatsApp kholiye" },
@@ -986,6 +986,268 @@
       "steps": {
 
       }
+    },
+    {
+      "id": "zoom_mic",
+      "category": "seekhna",
+      "name": "Zoom mein apna mic chalu ya band karna",
+      "label": "Zoom: mic chalu ya band",
+      "icon": "mic-off",
+      "isMoney": false,
+      "keywords": ["mute", "unmute", "mic", "mike", "mic chalu", "mic band", "mic on", "mic off", "meri awaaz", "awaaz nahi ja rahi", "म्यूट", "अनम्यूट", "माइक", "माइक चालू", "माइक बंद", "मेरी आवाज"],
+      "generic": [],
+      "steps": {
+        "phone": [
+          { "normal": "Zoom meeting mein hote hue, screen pe ek baar halke se dabaiye.", "simple": "Meeting ke dauraan buttons chhup jaate hain. Screen ke beech mein kahin bhi ek baar dabaiye, neeche buttons ki patti aa jaayegi.", "short": "Screen pe ek baar dabaiye" },
+          { "normal": "Neeche baayein taraf mic ka nishaan dhoondhiye.", "simple": "Neeche baayein taraf ek mic bana hota hai. Agar mic pe tirchhi line hai, to aapki awaaz band hai (Mute). Line nahi hai to sab aapko sun sakte hain.", "short": "Mic ka nishaan dhoondhiye" },
+          { "normal": "Mic ke nishaan pe ek baar dabaiye.", "simple": "Ek baar dabaane se awaaz chalu hoti hai, dobara dabaane se band. Nishaan pe line aati-jaati dikhegi.", "short": "Mic dabaiye" },
+          { "normal": "Jab aap na bol rahe hon, mic band rakhiye.", "simple": "Bolne ke baad mic pe dobara dabaiye, line wapas aa jaayegi. Isse ghar ka shor class mein nahi jaata.", "short": "Baad mein mic band" }
+        ],
+        "laptop": [
+          { "normal": "Zoom meeting ki khidki mein mouse ko thoda hilaiye.", "simple": "Mouse ko halka sa hilaiye. Khidki ke sabse neeche buttons ki ek patti dikhne lagegi.", "short": "Mouse hilaiye" },
+          { "normal": "Neeche baayein kone mein mic ka nishaan dhoondhiye.", "simple": "Neeche baayein kone mein ek mic bana hota hai. Agar mic pe tirchhi line hai, to aapki awaaz band hai (Mute). Line nahi hai to sab aapko sun sakte hain.", "short": "Mic ka nishaan dhoondhiye" },
+          { "normal": "Mic ke nishaan pe ek baar dabaiye.", "simple": "Ek baar dabaane se awaaz chalu hoti hai, dobara dabaane se band. Nishaan pe line aati-jaati dikhegi.", "short": "Mic dabaiye" },
+          { "normal": "Jab aap na bol rahe hon, mic band rakhiye.", "simple": "Bolne ke baad mic pe dobara dabaiye, line wapas aa jaayegi. Isse ghar ka shor class mein nahi jaata.", "short": "Baad mein mic band" }
+        ]
+      }
+    },
+    {
+      "id": "zoom_camera",
+      "category": "seekhna",
+      "name": "Zoom mein camera chalu ya band karna",
+      "label": "Zoom: camera chalu ya band",
+      "icon": "video-off",
+      "isMoney": false,
+      "keywords": ["camera", "kamra", "camera chalu", "camera band", "camera on", "camera off", "video band", "video chalu", "video on", "video off", "start video", "stop video", "chehra dikhana", "कैमरा", "कैमरा चालू", "कैमरा बंद", "वीडियो बंद", "वीडियो चालू"],
+      "generic": [],
+      "steps": {
+        "phone": [
+          { "normal": "Zoom meeting mein hote hue, screen pe ek baar halke se dabaiye.", "simple": "Meeting ke dauraan buttons chhup jaate hain. Screen ke beech mein kahin bhi ek baar dabaiye, neeche buttons ki patti aa jaayegi.", "short": "Screen pe ek baar dabaiye" },
+          { "normal": "Neeche baayein taraf camera ka nishaan dhoondhiye.", "simple": "Neeche baayein taraf mic ke bagal mein ek chhota camera bana hota hai. Us pe tirchhi line ho to aapka camera band hai.", "short": "Camera ka nishaan dhoondhiye" },
+          { "normal": "Camera ke nishaan pe ek baar dabaiye.", "simple": "Dabaane se camera chalu hoga aur screen pe aapka chehra dikhne lagega. Dobara dabaane se band ho jaayega.", "short": "Camera dabaiye" },
+          { "normal": "Apna chehra dekh lijiye.", "simple": "Chehra screen ke beech mein aaye, aur roshni aapke saamne ho, peeche nahi. Tab sab aapko saaf dekh paayenge.", "short": "Chehra beech mein rakhiye" }
+        ],
+        "laptop": [
+          { "normal": "Zoom meeting ki khidki mein mouse ko thoda hilaiye.", "simple": "Mouse ko halka sa hilaiye. Khidki ke sabse neeche buttons ki ek patti dikhne lagegi.", "short": "Mouse hilaiye" },
+          { "normal": "Neeche baayein kone mein camera ka nishaan dhoondhiye.", "simple": "Neeche baayein kone mein mic ke bagal mein ek chhota camera bana hota hai. Us pe tirchhi line ho to aapka camera band hai.", "short": "Camera ka nishaan dhoondhiye" },
+          { "normal": "Camera ke nishaan pe ek baar dabaiye.", "simple": "Dabaane se camera chalu hoga aur screen pe aapka chehra dikhne lagega. Dobara dabaane se band ho jaayega.", "short": "Camera dabaiye" },
+          { "normal": "Apna chehra dekh lijiye.", "simple": "Chehra screen ke beech mein aaye, aur roshni aapke saamne ho, peeche nahi. Tab sab aapko saaf dekh paayenge.", "short": "Chehra beech mein rakhiye" }
+        ]
+      }
+    },
+    {
+      "id": "zoom_share",
+      "category": "seekhna",
+      "name": "Zoom mein apni screen dikhana (screen share)",
+      "label": "Zoom: apni screen dikhana",
+      "icon": "screen-share",
+      "isMoney": false,
+      "keywords": ["screen share", "screen sharing", "share screen", "screen shayar", "screen dikhana", "screen dikhani", "apni screen", "स्क्रीन शेयर", "स्क्रीन शेयरिंग", "स्क्रीन दिखाना", "स्क्रीन दिखानी", "अपनी स्क्रीन", "share my screen", "present my screen", "show my screen"],
+      "generic": [],
+      "steps": {
+        "phone": [
+          { "normal": "Zoom meeting mein hote hue, screen pe ek baar halke se dabaiye.", "simple": "Meeting ke dauraan buttons chhup jaate hain. Screen ke beech mein kahin bhi ek baar dabaiye, neeche buttons ki patti aa jaayegi.", "short": "Screen pe ek baar dabaiye" },
+          { "normal": "Neeche ki patti mein Share wala button dabaiye.", "simple": "Neeche buttonon mein Share likha hota hai, upar ki taraf teer ke saath. Na dikhe to More ya teen bindu dabaiye, wahan milega.", "short": "Share dabaiye" },
+          { "normal": "List mein Screen wala vikalp chuniye.", "simple": "Ek list khulegi. Usmein Screen likha hai, us pe dabaiye.", "short": "Screen chuniye" },
+          { "normal": "Phone poochhega. Start now ya Shuru karein dabaiye.", "simple": "Upar ek box aayega jo poochhega ki screen dikhaani hai ya nahi. Start now dabaiye. Ab sab aapki screen dekh sakte hain. Dhyaan rahe: screen dikhate samay bank ka app, OTP ya PIN mat kholiye.", "short": "Start now dabaiye" },
+          { "normal": "Dikhana band karne ke liye Stop Share dabaiye.", "simple": "Screen pe kahin Stop Share likha button hoga. Kaam ho jaaye to use dabaiye, dikhana band ho jaayega.", "short": "Stop Share dabaiye" }
+        ],
+        "laptop": [
+          { "normal": "Zoom meeting ki khidki mein mouse ko thoda hilaiye.", "simple": "Mouse ko halka sa hilaiye. Khidki ke sabse neeche buttons ki ek patti dikhne lagegi.", "short": "Mouse hilaiye" },
+          { "normal": "Neeche beech mein Share wala button dabaiye.", "simple": "Neeche ki patti ke beech mein Share likha button hai, upar ki taraf teer ke saath. Us pe dabaiye.", "short": "Share dabaiye" },
+          { "normal": "Poori screen wali tasveer chuniye, phir Share dabaiye.", "simple": "Ek khidki khulegi jismein chhoti tasveerein hongi. Poori screen wali tasveer pe dabaiye, phir neeche daayein Share button dabaiye. Dhyaan rahe: screen dikhate samay bank ka app, OTP ya PIN mat kholiye.", "short": "Screen chunkar Share" },
+          { "normal": "Band karne ke liye upar Stop Share dabaiye.", "simple": "Share chalu hote hi screen ke upar beech mein ek patti aati hai. Usmein Stop Share dabaiye.", "short": "Stop Share dabaiye" }
+        ]
+      }
+    },
+    {
+      "id": "zoom_leave",
+      "category": "seekhna",
+      "name": "Zoom meeting se bahar aana",
+      "label": "Zoom: meeting se bahar aana",
+      "icon": "log-out",
+      "isMoney": false,
+      "keywords": ["leave", "leave meeting", "leave karna", "bahar aana", "bahar nikalna", "meeting se bahar", "class se bahar", "meeting se nikalna", "class se nikalna", "meeting band karni", "class band karni", "meeting khatam", "लीव", "बाहर आना", "बाहर निकलना", "मीटिंग से बाहर", "क्लास से बाहर", "मीटिंग से निकलना", "bahar nikle", "bahar niklna", "leave the meeting", "leave the class", "exit"],
+      "generic": [],
+      "steps": {
+        "phone": [
+          { "normal": "Zoom meeting mein hote hue, screen pe ek baar halke se dabaiye.", "simple": "Meeting ke dauraan buttons chhup jaate hain. Screen ke beech mein kahin bhi ek baar dabaiye, neeche buttons ki patti aa jaayegi.", "short": "Screen pe ek baar dabaiye" },
+          { "normal": "Upar daayein kone mein Leave dabaiye.", "simple": "Screen ke sabse upar daayein taraf Leave ya End likha button hai. Use dabaiye.", "short": "Upar daayein Leave" },
+          { "normal": "Leave meeting chuniye.", "simple": "Neeche ek chhota box aayega. Usmein Leave meeting likha hai, us pe dabaiye.", "short": "Leave meeting dabaiye" },
+          { "normal": "Aap meeting se bahar aa gaye.", "simple": "Ab koi aapko nahi dekh ya sun sakta. Dobara judna ho to wahi link phir se dabaiye.", "short": "Bahar aa gaye" }
+        ],
+        "laptop": [
+          { "normal": "Zoom meeting ki khidki mein mouse ko thoda hilaiye.", "simple": "Mouse ko halka sa hilaiye. Khidki ke sabse neeche buttons ki ek patti dikhne lagegi.", "short": "Mouse hilaiye" },
+          { "normal": "Neeche daayein kone mein Leave dabaiye.", "simple": "Neeche ki patti mein sabse daayein taraf Leave ya End likha button hai. Use dabaiye.", "short": "Neeche daayein Leave" },
+          { "normal": "Leave meeting chuniye.", "simple": "Ek chhota box aayega. Usmein Leave meeting likha hai, us pe dabaiye.", "short": "Leave meeting dabaiye" },
+          { "normal": "Aap meeting se bahar aa gaye.", "simple": "Ab koi aapko nahi dekh ya sun sakta. Dobara judna ho to wahi link phir se dabaiye.", "short": "Bahar aa gaye" }
+        ]
+      }
+    },
+    {
+      "id": "meet_mic",
+      "category": "seekhna",
+      "name": "Google Meet mein apna mic chalu ya band karna",
+      "label": "Meet: mic chalu ya band",
+      "icon": "mic-off",
+      "isMoney": false,
+      "keywords": ["mute", "unmute", "mic", "mike", "mic chalu", "mic band", "mic on", "mic off", "meri awaaz", "awaaz nahi ja rahi", "म्यूट", "अनम्यूट", "माइक", "माइक चालू", "माइक बंद", "मेरी आवाज"],
+      "generic": [],
+      "steps": {
+        "phone": [
+          { "normal": "Google Meet mein hote hue, screen pe ek baar halke se dabaiye.", "simple": "Meeting ke dauraan buttons chhup sakte hain. Screen ke beech mein ek baar dabaiye, neeche gol buttons ki patti aa jaayegi.", "short": "Screen pe ek baar dabaiye" },
+          { "normal": "Neeche ki patti mein mic ka nishaan dhoondhiye.", "simple": "Neeche ki patti mein ek mic bana hota hai. Agar mic pe tirchhi line hai, to aapki awaaz band hai (Mute). Line nahi hai to sab aapko sun sakte hain.", "short": "Mic ka nishaan dhoondhiye" },
+          { "normal": "Mic ke nishaan pe ek baar dabaiye.", "simple": "Ek baar dabaane se awaaz chalu hoti hai, dobara dabaane se band. Nishaan pe line aati-jaati dikhegi.", "short": "Mic dabaiye" },
+          { "normal": "Jab aap na bol rahe hon, mic band rakhiye.", "simple": "Bolne ke baad mic pe dobara dabaiye, line wapas aa jaayegi. Isse ghar ka shor class mein nahi jaata.", "short": "Baad mein mic band" }
+        ],
+        "laptop": [
+          { "normal": "Google Meet wale tab mein mouse ko neeche ki taraf le jaaiye.", "simple": "Mouse ko screen ke neeche ki taraf le jaaiye. Beech mein gol buttons ki ek patti dikhegi.", "short": "Mouse neeche le jaaiye" },
+          { "normal": "Neeche beech ki patti mein mic ka nishaan dhoondhiye.", "simple": "Neeche beech ki patti mein ek mic bana hota hai. Agar mic pe tirchhi line hai, to aapki awaaz band hai (Mute). Line nahi hai to sab aapko sun sakte hain.", "short": "Mic ka nishaan dhoondhiye" },
+          { "normal": "Mic ke nishaan pe ek baar dabaiye.", "simple": "Ek baar dabaane se awaaz chalu hoti hai, dobara dabaane se band. Nishaan pe line aati-jaati dikhegi.", "short": "Mic dabaiye" },
+          { "normal": "Jab aap na bol rahe hon, mic band rakhiye.", "simple": "Bolne ke baad mic pe dobara dabaiye, line wapas aa jaayegi. Isse ghar ka shor class mein nahi jaata.", "short": "Baad mein mic band" }
+        ]
+      }
+    },
+    {
+      "id": "meet_camera",
+      "category": "seekhna",
+      "name": "Google Meet mein camera chalu ya band karna",
+      "label": "Meet: camera chalu ya band",
+      "icon": "video-off",
+      "isMoney": false,
+      "keywords": ["camera", "kamra", "camera chalu", "camera band", "camera on", "camera off", "video band", "video chalu", "video on", "video off", "chehra dikhana", "कैमरा", "कैमरा चालू", "कैमरा बंद", "वीडियो बंद", "वीडियो चालू"],
+      "generic": [],
+      "steps": {
+        "phone": [
+          { "normal": "Google Meet mein hote hue, screen pe ek baar halke se dabaiye.", "simple": "Meeting ke dauraan buttons chhup sakte hain. Screen ke beech mein ek baar dabaiye, neeche gol buttons ki patti aa jaayegi.", "short": "Screen pe ek baar dabaiye" },
+          { "normal": "Neeche ki patti mein camera ka nishaan dhoondhiye.", "simple": "Neeche ki patti mein mic ke bagal mein ek chhota camera bana hota hai. Us pe tirchhi line ho to aapka camera band hai.", "short": "Camera ka nishaan dhoondhiye" },
+          { "normal": "Camera ke nishaan pe ek baar dabaiye.", "simple": "Dabaane se camera chalu hoga aur screen pe aapka chehra dikhne lagega. Dobara dabaane se band ho jaayega.", "short": "Camera dabaiye" },
+          { "normal": "Apna chehra dekh lijiye.", "simple": "Chehra screen ke beech mein aaye, aur roshni aapke saamne ho, peeche nahi. Tab sab aapko saaf dekh paayenge.", "short": "Chehra beech mein rakhiye" }
+        ],
+        "laptop": [
+          { "normal": "Google Meet wale tab mein mouse ko neeche ki taraf le jaaiye.", "simple": "Mouse ko screen ke neeche ki taraf le jaaiye. Beech mein gol buttons ki ek patti dikhegi.", "short": "Mouse neeche le jaaiye" },
+          { "normal": "Neeche beech ki patti mein camera ka nishaan dhoondhiye.", "simple": "Neeche beech ki patti mein mic ke bagal mein ek chhota camera bana hota hai. Us pe tirchhi line ho to aapka camera band hai.", "short": "Camera ka nishaan dhoondhiye" },
+          { "normal": "Camera ke nishaan pe ek baar dabaiye.", "simple": "Dabaane se camera chalu hoga aur screen pe aapka chehra dikhne lagega. Dobara dabaane se band ho jaayega.", "short": "Camera dabaiye" },
+          { "normal": "Apna chehra dekh lijiye.", "simple": "Chehra screen ke beech mein aaye, aur roshni aapke saamne ho, peeche nahi. Tab sab aapko saaf dekh paayenge.", "short": "Chehra beech mein rakhiye" }
+        ]
+      }
+    },
+    {
+      "id": "meet_share",
+      "category": "seekhna",
+      "name": "Google Meet mein apni screen dikhana (screen share)",
+      "label": "Meet: apni screen dikhana",
+      "icon": "screen-share",
+      "isMoney": false,
+      "keywords": ["screen share", "screen sharing", "share screen", "screen shayar", "screen dikhana", "screen dikhani", "apni screen", "present", "present now", "स्क्रीन शेयर", "स्क्रीन शेयरिंग", "स्क्रीन दिखाना", "स्क्रीन दिखानी", "अपनी स्क्रीन", "share my screen", "present my screen", "show my screen"],
+      "generic": [],
+      "steps": {
+        "phone": [
+          { "normal": "Google Meet mein hote hue, screen pe ek baar halke se dabaiye.", "simple": "Meeting ke dauraan buttons chhup sakte hain. Screen ke beech mein ek baar dabaiye, neeche gol buttons ki patti aa jaayegi.", "short": "Screen pe ek baar dabaiye" },
+          { "normal": "Neeche teen bindu wala button dabaiye.", "simple": "Neeche ki patti mein teen bindu (More options) wala gol button hai. Us pe dabaiye.", "short": "Teen bindu dabaiye" },
+          { "normal": "Share screen chuniye.", "simple": "Ek list khulegi. Usmein Share screen likha hai, us pe dabaiye.", "short": "Share screen dabaiye" },
+          { "normal": "Phone poochhega. Start ya Shuru karein dabaiye.", "simple": "Ek box aayega jo poochhega ki screen dikhaani hai ya nahi. Start ya Start now dabaiye. Dhyaan rahe: screen dikhate samay bank ka app, OTP ya PIN mat kholiye.", "short": "Start dabaiye" },
+          { "normal": "Band karne ke liye Stop sharing dabaiye.", "simple": "Meet mein wapas aaiye. Wahan Stop sharing likha button hoga, us pe dabaiye.", "short": "Stop sharing dabaiye" }
+        ],
+        "laptop": [
+          { "normal": "Google Meet wale tab mein mouse ko neeche ki taraf le jaaiye.", "simple": "Mouse ko screen ke neeche ki taraf le jaaiye. Beech mein gol buttons ki ek patti dikhegi.", "short": "Mouse neeche le jaaiye" },
+          { "normal": "Screen dikhane wala button dabaiye.", "simple": "Neeche ki patti mein ek button hai jismein ek chhoti screen ke andar upar ka teer bana hai (Present now / Share screen). Us pe dabaiye.", "short": "Present now dabaiye" },
+          { "normal": "Poori screen chuniye, phir Share dabaiye.", "simple": "Upar ek box aayega. Entire screen ya Poori screen wali tasveer pe dabaiye, phir Share dabaiye. Dhyaan rahe: screen dikhate samay bank ka app, OTP ya PIN mat kholiye.", "short": "Poori screen, phir Share" },
+          { "normal": "Band karne ke liye Stop sharing dabaiye.", "simple": "Meet mein Stop presenting ya Stop sharing likha button hoga. Us pe dabaiye.", "short": "Stop sharing dabaiye" }
+        ]
+      }
+    },
+    {
+      "id": "meet_leave",
+      "category": "seekhna",
+      "name": "Google Meet se bahar aana",
+      "label": "Meet: meeting se bahar aana",
+      "icon": "phone-off",
+      "isMoney": false,
+      "keywords": ["leave", "leave meeting", "leave karna", "bahar aana", "bahar nikalna", "meeting se bahar", "class se bahar", "meeting se nikalna", "class se nikalna", "meeting band karni", "class band karni", "meeting khatam", "लीव", "बाहर आना", "बाहर निकलना", "मीटिंग से बाहर", "क्लास से बाहर", "मीटिंग से निकलना", "bahar nikle", "bahar niklna", "leave the meeting", "leave the class", "exit"],
+      "generic": [],
+      "steps": {
+        "phone": [
+          { "normal": "Google Meet mein hote hue, screen pe ek baar halke se dabaiye.", "simple": "Meeting ke dauraan buttons chhup sakte hain. Screen ke beech mein ek baar dabaiye, neeche gol buttons ki patti aa jaayegi.", "short": "Screen pe ek baar dabaiye" },
+          { "normal": "Neeche ulte phone wala button dhoondhiye.", "simple": "Neeche ki patti mein ek lamba button hai jismein ulta rakha phone bana hai. Yeh call kaatne ka button hai.", "short": "Ulta phone dhoondhiye" },
+          { "normal": "Us button pe ek baar dabaiye.", "simple": "Ek baar dabaiye. Agar poochhe, to Just leave the call ya sirf nikalne wala vikalp chuniye.", "short": "Button dabaiye" },
+          { "normal": "Aap meeting se bahar aa gaye.", "simple": "Ab koi aapko nahi dekh ya sun sakta. Dobara judna ho to wahi link phir se dabaiye.", "short": "Bahar aa gaye" }
+        ],
+        "laptop": [
+          { "normal": "Google Meet wale tab mein mouse ko neeche ki taraf le jaaiye.", "simple": "Mouse ko screen ke neeche ki taraf le jaaiye. Beech mein gol buttons ki ek patti dikhegi.", "short": "Mouse neeche le jaaiye" },
+          { "normal": "Neeche ulte phone wala button dabaiye.", "simple": "Neeche beech ki patti mein sabse daayein ek lamba button hai jismein ulta rakha phone bana hai. Us pe dabaiye.", "short": "Ulta phone dabaiye" },
+          { "normal": "Agar poochhe, to Just leave the call chuniye.", "simple": "Kabhi kabhi ek box poochhta hai. Tab Just leave the call ya sirf nikalne wala vikalp dabaiye.", "short": "Just leave dabaiye" },
+          { "normal": "Aap meeting se bahar aa gaye.", "simple": "Ab koi aapko nahi dekh ya sun sakta. Tab band kar sakte hain.", "short": "Bahar aa gaye" }
+        ]
+      }
+    },
+    {
+      "id": "whatsapp_forward",
+      "category": "baatcheet",
+      "name": "WhatsApp pe message aage bhejna (forward)",
+      "label": "Message aage bhejna",
+      "icon": "forward",
+      "isMoney": false,
+      "keywords": ["forward", "forward karna", "farward", "forwad", "aage bhejna", "aage bhejni", "message aage", "dusre ko bhejna", "kisi aur ko bhejna", "फॉरवर्ड", "फ़ॉरवर्ड", "आगे भेजना", "आगे भेजनी"],
+      "generic": [],
+      "steps": {
+        "phone": [
+          { "normal": "Phone pe WhatsApp kholiye.", "simple": "Screen pe ek hara gol nishaan dhoondhiye, jiske andar safed phone bana hai. Us par ek baar dabaiye.", "short": "WhatsApp kholiye" },
+          { "normal": "Jis chat mein woh message hai, use kholiye.", "simple": "Naamon ki list mein woh naam ya group dhoondhiye jismein message aaya tha, aur us par dabaiye.", "short": "Chat kholiye" },
+          { "normal": "Message pe ungli dabaakar rakhiye.", "simple": "Message pe ungli rakhiye aur ek-do second dabaaye rakhiye, jab tak uska rang badal na jaaye. Iska matlab woh chun liya gaya.", "short": "Message dabaaye rakhiye" },
+          { "normal": "Upar aage jaane wala teer dabaiye.", "simple": "Upar ki patti mein daayein taraf aage ki or muda hua teer bana hai (Forward). Us pe dabaiye.", "short": "Upar teer dabaiye" },
+          { "normal": "Jinhein bhejna hai, unka naam chuniye.", "simple": "Naamon ki list khulegi. Naam pe dabaiye, uske aage sahi ka nishaan aa jaayega.", "short": "Naam chuniye" },
+          { "normal": "Hara bhejne wala teer dabaiye.", "simple": "Neeche daayein taraf hara gol button hai jismein teer bana hai. Use dabaiye, message chala jaayega.", "short": "Hara teer dabaiye" }
+        ]
+      }
+    },
+    {
+      "id": "whatsapp_unread",
+      "category": "baatcheet",
+      "name": "WhatsApp group ke naye message padhna",
+      "label": "Group ke naye message padhna",
+      "icon": "message-square-dot",
+      "isMoney": false,
+      "keywords": ["unread", "bina padhe", "naye message", "naya message", "group ke message", "group message", "group mein kya aaya", "message padhna", "message padhne", "kitne message", "अनरीड", "नए मैसेज", "नया मैसेज", "ग्रुप के मैसेज", "ग्रुप मैसेज", "मैसेज पढ़ना"],
+      "generic": ["group", "padhna", "ग्रुप", "पढ़ना"],
+      "steps": {
+        "phone": [
+          { "normal": "Phone pe WhatsApp kholiye.", "simple": "Screen pe ek hara gol nishaan dhoondhiye, jiske andar safed phone bana hai. Us par ek baar dabaiye.", "short": "WhatsApp kholiye" },
+          { "normal": "Naye message wale naam ke aage hara gol nishaan dekhiye.", "simple": "Chats ki list mein kuch naamon ke daayein taraf hare gol mein ginti likhi hoti hai, jaise 5. Matlab itne message aapne abhi nahi padhe.", "short": "Hara gol dekhiye" },
+          { "normal": "Chahein to upar Unread dabaakar sirf aise chats dekhiye.", "simple": "Kai phones mein chats ke upar chhote button hote hain, jaise All, Unread, Groups. Unread dabaane se sirf bina padhe chats dikhenge. Na dikhe to yeh step chhod dijiye.", "short": "Unread dabaiye" },
+          { "normal": "Group ke naam pe dabaiye.", "simple": "Jis group ke aage hara gol hai, uske naam pe ek baar dabaiye. Group khul jaayega.", "short": "Group kholiye" },
+          { "normal": "Jahan se naye message shuru hain, wahan se padhiye.", "simple": "Group khulte hi ek patti dikh sakti hai, jaise '5 unread messages'. Uske neeche se padhiye, aur ungli neeche se upar khiskaakar aage padhte rahiye.", "short": "Neeche tak padhiye" }
+        ]
+      }
+    }
+  ],
+  "groups": [
+    {
+      "id": "whatsapp_all",
+      "category": "baatcheet",
+      "name": "WhatsApp",
+      "label": "WhatsApp",
+      "icon": "message-circle",
+      "keywords": ["whatsapp", "whats app", "watsapp", "vatsap", "whatsaap", "व्हाट्सएप", "व्हाट्सऐप", "वॉट्सऐप", "वाट्सएप"],
+      "taskIds": ["whatsapp_video", "voice_note", "send_photo", "share_location", "voice_typing", "whatsapp_forward", "whatsapp_unread"]
+    },
+    {
+      "id": "zoom_all",
+      "category": "seekhna",
+      "name": "Zoom",
+      "label": "Zoom",
+      "icon": "monitor-play",
+      "keywords": ["zoom", "zum", "joom", "jhoom", "zoom app", "ज़ूम", "जूम", "जम", "ज़म", "जुम", "ज़ुम", "ज़ूम ऐप"],
+      "taskIds": ["zoom", "zoom_mic", "zoom_camera", "zoom_share", "zoom_leave"]
+    },
+    {
+      "id": "meet_all",
+      "category": "seekhna",
+      "name": "Google Meet",
+      "label": "Google Meet",
+      "icon": "users",
+      "keywords": ["meet", "google meet", "gmeet", "g meet", "gogle meet", "मीट", "गूगल मीट"],
+      "taskIds": ["meet", "meet_mic", "meet_camera", "meet_share", "meet_leave"]
     }
   ]
 }

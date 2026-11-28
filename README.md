@@ -37,7 +37,7 @@ npm test           # matcher self-test (108 checks)
 
 ### Ask for anything
 
-The 40 tasks in 8 categories are only a shortcut. You can **say anything**:
+The 50 tasks in 8 categories are only a shortcut. Zoom, Google Meet and WhatsApp are split into small tasks (join, mic, camera, share screen, leave; video call, voice note, photo, location, voice typing, forward, unread group messages), shown as one button per app that opens its own short list. You can **say anything**:
 - If it matches a task ("phone ki ghanti badalni hai"), Saathi guides you step by step.
 - If it is a phone setting that is not in the list ("dark mode chalu karna hai"), Saathi guides you through your phone's own **Settings search** and tells you exactly what to type ("dark mode").
 - For anything else ("aaj mausam kaisa rahega"), Saathi offers two general guides: **search in Settings**, or **ask Google by voice** with your own question.
@@ -105,10 +105,10 @@ Space = mic on a laptop. After the 3rd *"samajh nahi aaya"* on the same step, a 
 | `public/float.js` | The floating always-on-top step window (Document Picture-in-Picture on laptop, video Picture-in-Picture on phone) |
 | `public/journey.js`, `public/fraud.js` | Learning stages / reminders, and fraud-sign checks (both tested in Node) |
 | `public/manifest.webmanifest`, `public/sw.js`, `public/icons/app/` | Install as an app, offline app shell, app icons |
-| `public/tasks.json` | 40 tasks in 8 categories: keywords + Hinglish steps (normal / simple / short wording), incl. two general guides for anything not listed |
+| `public/tasks.json` | 50 tasks in 8 categories (plus 3 app groups): keywords + Hinglish steps (normal / simple / short wording), incl. two general guides for anything not listed |
 | `public/tasks.hi.json`, `tasks.en.json` | The same steps in हिन्दी and English |
 | `journey.test.js`, `fraud.test.js` | 24 learning-journey checks and 20 fraud-sign checks (`npm test` runs all three) |
-| `matcher.test.js` | 121 checks across all categories, Hinglish, English, Devanagari, ambiguous, not-in-the-list and emergency phrases |
+| `matcher.test.js` | 167 checks across all categories, Hinglish, English, Devanagari, ambiguous, not-in-the-list and emergency phrases |
 
 ## Tech (all free, all in the browser)
 

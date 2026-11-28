@@ -236,7 +236,7 @@
     },
     "zoom": {
       "name": "join a Zoom class",
-      "label": "Zoom class",
+      "label": "Zoom: join a class",
       "steps": {
         "phone": [
           { "normal": "Tap the blue Zoom link you got on WhatsApp or in a message.", "simple": "In WhatsApp, find the message with a long blue link that has zoom in it. Tap the blue part once.", "short": "Tap the blue link" },
@@ -262,7 +262,7 @@
     },
     "meet": {
       "name": "join a Google Meet class",
-      "label": "Google Meet class",
+      "label": "Meet: join a class",
       "steps": {
         "phone": [
           { "normal": "Tap the blue Google Meet link you received.", "simple": "In WhatsApp or email, find the message with a blue link that has meet.google in it. Tap it once.", "short": "Tap the blue link" },
@@ -695,6 +695,193 @@
       "steps": {
 
       }
+    },
+    "zoom_mic": {
+      "name": "turn your mic on or off in Zoom",
+      "label": "Zoom: mic on or off",
+      "steps": {
+        "phone": [
+          { "normal": "While in the Zoom meeting, tap the screen lightly once.", "simple": "During a meeting the buttons hide. Tap anywhere in the middle of the screen once and a row of buttons appears at the bottom.", "short": "Tap the screen once" },
+          { "normal": "Find the mic icon at the bottom left.", "simple": "There is a mic at the bottom left. If it has a slanted line through it, your sound is off (muted). With no line, everyone can hear you.", "short": "Find the mic icon" },
+          { "normal": "Press the mic icon once.", "simple": "One press turns your sound on, the next press turns it off. You will see the line appear or go away.", "short": "Press the mic" },
+          { "normal": "When you are not speaking, keep the mic off.", "simple": "After speaking, press the mic again and the line comes back. This keeps home noise out of the class.", "short": "Mic off afterwards" }
+        ],
+        "laptop": [
+          { "normal": "Move the mouse a little inside the Zoom meeting window.", "simple": "Move the mouse slightly. A row of buttons appears at the very bottom of the window.", "short": "Move the mouse" },
+          { "normal": "Find the mic icon in the bottom left corner.", "simple": "There is a mic in the bottom left corner. If it has a slanted line through it, your sound is off (muted). With no line, everyone can hear you.", "short": "Find the mic icon" },
+          { "normal": "Press the mic icon once.", "simple": "One press turns your sound on, the next press turns it off. You will see the line appear or go away.", "short": "Press the mic" },
+          { "normal": "When you are not speaking, keep the mic off.", "simple": "After speaking, press the mic again and the line comes back. This keeps home noise out of the class.", "short": "Mic off afterwards" }
+        ]
+      }
+    },
+    "zoom_camera": {
+      "name": "turn your camera on or off in Zoom",
+      "label": "Zoom: camera on or off",
+      "steps": {
+        "phone": [
+          { "normal": "While in the Zoom meeting, tap the screen lightly once.", "simple": "During a meeting the buttons hide. Tap anywhere in the middle of the screen once and a row of buttons appears at the bottom.", "short": "Tap the screen once" },
+          { "normal": "Find the camera icon at the bottom left.", "simple": "At the bottom left, next to the mic, there is a small camera. If it has a slanted line, your camera is off.", "short": "Find the camera icon" },
+          { "normal": "Press the camera icon once.", "simple": "Pressing it turns the camera on and your face appears on the screen. Pressing again turns it off.", "short": "Press the camera" },
+          { "normal": "Check how your face looks.", "simple": "Keep your face in the middle of the screen, with the light in front of you, not behind. Then everyone can see you clearly.", "short": "Face in the middle" }
+        ],
+        "laptop": [
+          { "normal": "Move the mouse a little inside the Zoom meeting window.", "simple": "Move the mouse slightly. A row of buttons appears at the very bottom of the window.", "short": "Move the mouse" },
+          { "normal": "Find the camera icon in the bottom left corner.", "simple": "In the bottom left corner, next to the mic, there is a small camera. If it has a slanted line, your camera is off.", "short": "Find the camera icon" },
+          { "normal": "Press the camera icon once.", "simple": "Pressing it turns the camera on and your face appears on the screen. Pressing again turns it off.", "short": "Press the camera" },
+          { "normal": "Check how your face looks.", "simple": "Keep your face in the middle of the screen, with the light in front of you, not behind. Then everyone can see you clearly.", "short": "Face in the middle" }
+        ]
+      }
+    },
+    "zoom_share": {
+      "name": "share your screen in Zoom",
+      "label": "Zoom: share your screen",
+      "steps": {
+        "phone": [
+          { "normal": "While in the Zoom meeting, tap the screen lightly once.", "simple": "During a meeting the buttons hide. Tap anywhere in the middle of the screen once and a row of buttons appears at the bottom.", "short": "Tap the screen once" },
+          { "normal": "Press the Share button in the bottom row.", "simple": "Among the bottom buttons one says Share, with an upward arrow. If you cannot see it, press More or the three dots and it will be there.", "short": "Press Share" },
+          { "normal": "Choose Screen from the list.", "simple": "A list opens. Press the one that says Screen.", "short": "Choose Screen" },
+          { "normal": "The phone will ask. Press Start now.", "simple": "A box will ask if you want to show your screen. Press Start now. Now everyone can see your screen. Careful: while sharing, do not open your bank app, OTP or PIN.", "short": "Press Start now" },
+          { "normal": "To stop, press Stop Share.", "simple": "There will be a Stop Share button on the screen. When you are done, press it and sharing stops.", "short": "Press Stop Share" }
+        ],
+        "laptop": [
+          { "normal": "Move the mouse a little inside the Zoom meeting window.", "simple": "Move the mouse slightly. A row of buttons appears at the very bottom of the window.", "short": "Move the mouse" },
+          { "normal": "Press the Share button in the middle of the bottom row.", "simple": "In the middle of the bottom row there is a button that says Share, with an upward arrow. Press it.", "short": "Press Share" },
+          { "normal": "Choose the picture of your whole screen, then press Share.", "simple": "A window opens with small pictures. Press the one showing your whole screen, then press Share at the bottom right. Careful: while sharing, do not open your bank app, OTP or PIN.", "short": "Pick screen, press Share" },
+          { "normal": "To stop, press Stop Share at the top.", "simple": "While sharing, a bar appears at the top middle of the screen. Press Stop Share in it.", "short": "Press Stop Share" }
+        ]
+      }
+    },
+    "zoom_leave": {
+      "name": "leave a Zoom meeting",
+      "label": "Zoom: leave the meeting",
+      "steps": {
+        "phone": [
+          { "normal": "While in the Zoom meeting, tap the screen lightly once.", "simple": "During a meeting the buttons hide. Tap anywhere in the middle of the screen once and a row of buttons appears at the bottom.", "short": "Tap the screen once" },
+          { "normal": "Press Leave in the top right corner.", "simple": "At the very top right of the screen there is a button that says Leave or End. Press it.", "short": "Leave, top right" },
+          { "normal": "Choose Leave meeting.", "simple": "A small box appears at the bottom. Press Leave meeting in it.", "short": "Press Leave meeting" },
+          { "normal": "You have left the meeting.", "simple": "Now nobody can see or hear you. To join again, press the same link again.", "short": "You have left" }
+        ],
+        "laptop": [
+          { "normal": "Move the mouse a little inside the Zoom meeting window.", "simple": "Move the mouse slightly. A row of buttons appears at the very bottom of the window.", "short": "Move the mouse" },
+          { "normal": "Press Leave in the bottom right corner.", "simple": "At the far right of the bottom row there is a button that says Leave or End. Press it.", "short": "Leave, bottom right" },
+          { "normal": "Choose Leave meeting.", "simple": "A small box appears. Press Leave meeting in it.", "short": "Press Leave meeting" },
+          { "normal": "You have left the meeting.", "simple": "Now nobody can see or hear you. To join again, press the same link again.", "short": "You have left" }
+        ]
+      }
+    },
+    "meet_mic": {
+      "name": "turn your mic on or off in Google Meet",
+      "label": "Meet: mic on or off",
+      "steps": {
+        "phone": [
+          { "normal": "While in Google Meet, tap the screen lightly once.", "simple": "During a meeting the buttons may hide. Tap the middle of the screen once and a row of round buttons appears at the bottom.", "short": "Tap the screen once" },
+          { "normal": "Find the mic icon in the bottom row.", "simple": "There is a mic in the bottom row. If it has a slanted line through it, your sound is off (muted). With no line, everyone can hear you.", "short": "Find the mic icon" },
+          { "normal": "Press the mic icon once.", "simple": "One press turns your sound on, the next press turns it off. You will see the line appear or go away.", "short": "Press the mic" },
+          { "normal": "When you are not speaking, keep the mic off.", "simple": "After speaking, press the mic again and the line comes back. This keeps home noise out of the class.", "short": "Mic off afterwards" }
+        ],
+        "laptop": [
+          { "normal": "In the Google Meet tab, move the mouse towards the bottom.", "simple": "Move the mouse to the bottom of the screen. A row of round buttons appears in the middle.", "short": "Move the mouse down" },
+          { "normal": "Find the mic icon in the bottom middle row.", "simple": "There is a mic in the bottom middle row. If it has a slanted line through it, your sound is off (muted). With no line, everyone can hear you.", "short": "Find the mic icon" },
+          { "normal": "Press the mic icon once.", "simple": "One press turns your sound on, the next press turns it off. You will see the line appear or go away.", "short": "Press the mic" },
+          { "normal": "When you are not speaking, keep the mic off.", "simple": "After speaking, press the mic again and the line comes back. This keeps home noise out of the class.", "short": "Mic off afterwards" }
+        ]
+      }
+    },
+    "meet_camera": {
+      "name": "turn your camera on or off in Google Meet",
+      "label": "Meet: camera on or off",
+      "steps": {
+        "phone": [
+          { "normal": "While in Google Meet, tap the screen lightly once.", "simple": "During a meeting the buttons may hide. Tap the middle of the screen once and a row of round buttons appears at the bottom.", "short": "Tap the screen once" },
+          { "normal": "Find the camera icon in the bottom row.", "simple": "In the bottom row, next to the mic, there is a small camera. If it has a slanted line, your camera is off.", "short": "Find the camera icon" },
+          { "normal": "Press the camera icon once.", "simple": "Pressing it turns the camera on and your face appears on the screen. Pressing again turns it off.", "short": "Press the camera" },
+          { "normal": "Check how your face looks.", "simple": "Keep your face in the middle of the screen, with the light in front of you, not behind. Then everyone can see you clearly.", "short": "Face in the middle" }
+        ],
+        "laptop": [
+          { "normal": "In the Google Meet tab, move the mouse towards the bottom.", "simple": "Move the mouse to the bottom of the screen. A row of round buttons appears in the middle.", "short": "Move the mouse down" },
+          { "normal": "Find the camera icon in the bottom middle row.", "simple": "In the bottom middle row, next to the mic, there is a small camera. If it has a slanted line, your camera is off.", "short": "Find the camera icon" },
+          { "normal": "Press the camera icon once.", "simple": "Pressing it turns the camera on and your face appears on the screen. Pressing again turns it off.", "short": "Press the camera" },
+          { "normal": "Check how your face looks.", "simple": "Keep your face in the middle of the screen, with the light in front of you, not behind. Then everyone can see you clearly.", "short": "Face in the middle" }
+        ]
+      }
+    },
+    "meet_share": {
+      "name": "share your screen in Google Meet",
+      "label": "Meet: share your screen",
+      "steps": {
+        "phone": [
+          { "normal": "While in Google Meet, tap the screen lightly once.", "simple": "During a meeting the buttons may hide. Tap the middle of the screen once and a row of round buttons appears at the bottom.", "short": "Tap the screen once" },
+          { "normal": "Press the three-dot button at the bottom.", "simple": "In the bottom row there is a round button with three dots (More options). Press it.", "short": "Press the three dots" },
+          { "normal": "Choose Share screen.", "simple": "A list opens. Press Share screen in it.", "short": "Press Share screen" },
+          { "normal": "The phone will ask. Press Start.", "simple": "A box will ask if you want to show your screen. Press Start or Start now. Careful: while sharing, do not open your bank app, OTP or PIN.", "short": "Press Start" },
+          { "normal": "To stop, press Stop sharing.", "simple": "Come back to Meet. There will be a Stop sharing button. Press it.", "short": "Press Stop sharing" }
+        ],
+        "laptop": [
+          { "normal": "In the Google Meet tab, move the mouse towards the bottom.", "simple": "Move the mouse to the bottom of the screen. A row of round buttons appears in the middle.", "short": "Move the mouse down" },
+          { "normal": "Press the share-screen button.", "simple": "In the bottom row there is a button showing a small screen with an upward arrow (Present now / Share screen). Press it.", "short": "Press Present now" },
+          { "normal": "Choose your entire screen, then press Share.", "simple": "A box appears at the top. Press the picture that says Entire screen, then press Share. Careful: while sharing, do not open your bank app, OTP or PIN.", "short": "Entire screen, then Share" },
+          { "normal": "To stop, press Stop sharing.", "simple": "In Meet there will be a button that says Stop presenting or Stop sharing. Press it.", "short": "Press Stop sharing" }
+        ]
+      }
+    },
+    "meet_leave": {
+      "name": "leave a Google Meet call",
+      "label": "Meet: leave the meeting",
+      "steps": {
+        "phone": [
+          { "normal": "While in Google Meet, tap the screen lightly once.", "simple": "During a meeting the buttons may hide. Tap the middle of the screen once and a row of round buttons appears at the bottom.", "short": "Tap the screen once" },
+          { "normal": "Find the button with an upside-down phone at the bottom.", "simple": "In the bottom row there is a long button showing an upside-down phone. It is the button to end the call.", "short": "Find the hang-up button" },
+          { "normal": "Press that button once.", "simple": "Press it once. If it asks, choose Just leave the call.", "short": "Press it" },
+          { "normal": "You have left the meeting.", "simple": "Now nobody can see or hear you. To join again, press the same link again.", "short": "You have left" }
+        ],
+        "laptop": [
+          { "normal": "In the Google Meet tab, move the mouse towards the bottom.", "simple": "Move the mouse to the bottom of the screen. A row of round buttons appears in the middle.", "short": "Move the mouse down" },
+          { "normal": "Press the button with an upside-down phone at the bottom.", "simple": "At the right end of the bottom middle row there is a long button showing an upside-down phone. Press it.", "short": "Press the hang-up button" },
+          { "normal": "If it asks, choose Just leave the call.", "simple": "Sometimes a box asks. Then press Just leave the call.", "short": "Press Just leave" },
+          { "normal": "You have left the meeting.", "simple": "Now nobody can see or hear you. You can close the tab.", "short": "You have left" }
+        ]
+      }
+    },
+    "whatsapp_forward": {
+      "name": "forward a WhatsApp message",
+      "label": "Forward a message",
+      "steps": {
+        "phone": [
+          { "normal": "Open WhatsApp on your phone.", "simple": "Look for a round green icon with a white phone inside it. Tap it once.", "short": "Open WhatsApp" },
+          { "normal": "Open the chat that has the message.", "simple": "In the list of names, find the person or group where the message came, and tap it.", "short": "Open the chat" },
+          { "normal": "Press and hold the message.", "simple": "Put your finger on the message and hold for a second or two, until its colour changes. That means it is selected.", "short": "Press and hold" },
+          { "normal": "Press the forward arrow at the top.", "simple": "In the top bar, on the right, there is an arrow curving forward (Forward). Press it.", "short": "Press the arrow" },
+          { "normal": "Choose who to send it to.", "simple": "A list of names opens. Tap a name and a tick appears next to it.", "short": "Choose the name" },
+          { "normal": "Press the green send arrow.", "simple": "At the bottom right there is a green round button with an arrow. Press it and the message is sent.", "short": "Press the green arrow" }
+        ]
+      }
+    },
+    "whatsapp_unread": {
+      "name": "read new messages in a WhatsApp group",
+      "label": "Read new group messages",
+      "steps": {
+        "phone": [
+          { "normal": "Open WhatsApp on your phone.", "simple": "Look for a round green icon with a white phone inside it. Tap it once.", "short": "Open WhatsApp" },
+          { "normal": "Look for the green circle next to names with new messages.", "simple": "In the chat list, some names have a number in a green circle on the right, like 5. That is how many messages you have not read yet.", "short": "Look for the green circle" },
+          { "normal": "If you like, press Unread at the top to see only those chats.", "simple": "On many phones there are small buttons above the chats, like All, Unread, Groups. Unread shows only chats you have not read. If you do not see it, skip this step.", "short": "Press Unread" },
+          { "normal": "Tap the group name.", "simple": "Tap once on the name of the group with the green circle. The group opens.", "short": "Open the group" },
+          { "normal": "Read from where the new messages begin.", "simple": "When the group opens you may see a bar like '5 unread messages'. Read from below it, and slide your finger up to keep reading.", "short": "Read to the end" }
+        ]
+      }
+    }
+  },
+  "groups": {
+    "whatsapp_all": {
+      "name": "WhatsApp",
+      "label": "WhatsApp"
+    },
+    "zoom_all": {
+      "name": "Zoom",
+      "label": "Zoom"
+    },
+    "meet_all": {
+      "name": "Google Meet",
+      "label": "Google Meet"
     }
   }
 }
