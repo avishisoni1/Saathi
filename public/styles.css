@@ -900,3 +900,13 @@ input::placeholder { color: var(--ink-2); opacity: 1; }
 /* ===== Groups (Zoom, Google Meet, WhatsApp): one button opens a short list ===== */
 .group-btn .group-count { margin-left: auto; padding: 4px 12px; border-radius: 999px; background: var(--bg); font-size: 20px; font-weight: 600; color: var(--ink-2); white-space: nowrap; }
 .group-btn .group-count + .chev { margin-left: 8px; }
+
+/* ===== "Saathi ko yeh seekhna hai" (bottom of the Menu) ===== */
+.menu { max-height: calc(100vh - 110px); overflow-y: auto; }
+.wish { border-top: 2px solid var(--line); padding-top: 12px; display: flex; flex-direction: column; gap: 8px; }
+.wish-empty { margin: 0; font-size: 20px; color: var(--ink-2); }
+.wish-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; max-height: 300px; overflow-y: auto; }
+.wish-list li { display: flex; flex-direction: column; padding: 10px 12px; border-radius: var(--radius-sm); background: var(--bg); }
+.wish-text { font-size: 20px; color: var(--ink); overflow-wrap: anywhere; }
+.wish-date { font-size: 20px; color: var(--ink-2); }
+.menu button.wish-clear { justify-content: center; border: 2px solid var(--line); }

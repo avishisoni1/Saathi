@@ -121,7 +121,7 @@ Space = mic on a laptop. After the 3rd *"samajh nahi aaya"* on the same step, a 
 ## Privacy and safety
 
 - **Voice recognition uses Chrome's built-in speech service.** Chrome sends the audio of what you say to Google to turn it into text, so it **needs an internet connection**. Saathi itself has no server-side voice processing and stores no recordings.
-- **Settings and progress stay on this device**, in the browser's `localStorage` (language, speed, text size, family number, and the "Maine seekha" list). Saathi's own server never receives them.
+- **Settings and progress stay on this device**, in the browser's `localStorage` (language, speed, text size, family number, the "Maine seekha" list, and "Saathi ko yeh seekhna hai": the words of requests Saathi did not know, with the date, never audio; Menu → "Sab mitaayein" deletes them). Saathi's own server never receives them.
 - The "Open website" buttons and the family WhatsApp button open those services directly; what you do there is between you and that service.
 - Saathi **never asks for or stores** OTPs, PINs, passwords or bank details. Money tasks show a yellow safety banner and remind you, at the start and at the payment step, never to share your OTP or PIN and to read the amount and name aloud before paying.
 - The fraud-call guide points only to the official national cybercrime helpline **1930** and **cybercrime.gov.in**.

@@ -544,6 +544,39 @@
     return ask(isSetting ? t.noMatch + ' ' + t.noMatchSetting : t.noMatch);
   }
 
+  // "Saathi ko yeh seekhna hai": every request Saathi did not know is kept
+  // on this device (the words only - never audio), newest first, so the
+  // family can see what to teach or what Saathi should learn next.
+  const KEY_WISH = 'saathi.unknownRequests';
+  const MAX_WISH = 50;
+  function rememberUnknown(text) {
+    const words = String(text || '').trim();
+    if (!words) return;
+    const list = load(KEY_WISH, []);
+    if (list[0] && list[0].text.toLowerCase() === words.toLowerCase()) return;   // same thing said twice
+    list.unshift({ text: words, date: new Date().toISOString() });
+    save(KEY_WISH, list.slice(0, MAX_WISH));
+  }
+  function renderWishList() {
+    const list = load(KEY_WISH, []);
+    const ul = $('wish-list');
+    ul.innerHTML = '';
+    list.forEach((w) => {
+      const li = document.createElement('li');
+      li.innerHTML = '<span class="wish-text"></span><span class="wish-date"></span>';
+      li.querySelector('.wish-text').textContent = '"' + w.text + '"';
+      li.querySelector('.wish-date').textContent = formatDate(w.date);
+      ul.appendChild(li);
+    });
+    $('wish-empty').hidden = list.length > 0;
+    $('wish-clear').hidden = list.length === 0;
+  }
+  function clearWishList() {
+    if (!window.confirm(T().wishClearQ)) return;
+    save(KEY_WISH, []);
+    renderWishList();
+  }
+
   // "Ghar walon ko message": WhatsApp opens with a ready message saying what
   // they wanted to learn. Nothing is sent until they press send themselves.
   function askFamilyToTeach() {
@@ -1096,6 +1129,7 @@
     if (r.type === 'category') return openCategory(r.categoryId);
     // Not in the list. If it sounds like a phone setting ("dark mode chalu
     // karna hai"), also offer the phone's own Settings search.
+    rememberUnknown(best);
     return showNoMatch(Matcher.isSettingsIntent(texts));
   }
 
@@ -1441,6 +1475,7 @@
   }
   function toggleMenu() {
     const open = $('menu').hidden;
+    if (open) renderWishList();
     $('menu').hidden = !open;
     $('btn-menu').setAttribute('aria-expanded', open ? 'true' : 'false');
   }
@@ -1498,6 +1533,7 @@
     $('resume-yes').addEventListener('click', resumeTask);
     $('share-btn').addEventListener('click', shareWithFamily);
     $('choose-all').addEventListener('click', showAll);
+    $('wish-clear').addEventListener('click', clearWishList);
     $('btn-install').addEventListener('click', installApp);
     $('fraud-check').addEventListener('click', () => analyzeFraud($('fraud-text').value));
     $('fraud-family').addEventListener('click', fraudFamily);
