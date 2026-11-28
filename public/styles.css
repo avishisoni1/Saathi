@@ -544,6 +544,14 @@ input:focus-visible {
   font-weight: 700;
   line-height: 1.45;
 }
+.btn-site {
+  margin-top: 24px;
+  background: var(--primary);
+  color: #fff;
+  text-decoration: none;
+}
+.btn-site:hover { background: var(--primary-2); }
+
 .help-box {
   display: flex;
   flex-direction: column;

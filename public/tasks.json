@@ -2,47 +2,65 @@
   "note": "Sample content — verify steps against current app versions",
   "categories": [
     {
-      "id": "baatcheet", "name": "Baat-cheet", "icon": "👨‍👩‍👧",
+      "id": "baatcheet",
+      "name": "Baat-cheet",
+      "icon": "👨‍👩‍👧",
       "keywords": ["baat cheet", "baatcheet", "baat chit", "baatchit", "family", "parivaar", "parivar", "ghar walon se baat", "बातचीत", "बात चीत", "परिवार"],
       "taskIds": ["whatsapp_video", "voice_note", "send_photo", "share_location"]
     },
     {
-      "id": "paise", "name": "Paise", "icon": "💰",
+      "id": "paise",
+      "name": "Paise",
+      "icon": "💰",
       "keywords": ["paise wala kaam", "paise ka kaam", "paise", "paisa", "money", "bank ka kaam", "पैसे", "पैसा", "पैसे वाला काम"],
       "taskIds": ["upi_scan_pay", "bill_recharge", "gpay_setup", "check_balance"]
     },
     {
-      "id": "sehat", "name": "Sehat", "icon": "🩺",
+      "id": "sehat",
+      "name": "Sehat",
+      "icon": "🩺",
       "keywords": ["sehat", "sehat ka kaam", "health", "swasthya", "सेहत", "स्वास्थ्य"],
       "taskIds": ["medicine_alarm", "doctor_online", "emergency_112"]
     },
     {
-      "id": "sarkari", "name": "Sarkari kaam", "icon": "🏛️",
+      "id": "sarkari",
+      "name": "Sarkari kaam",
+      "icon": "🏛️",
       "keywords": ["sarkari kaam", "sarkari", "sarkar", "government", "सरकारी", "सरकारी काम"],
       "taskIds": ["life_certificate"]
     },
     {
-      "id": "safar", "name": "Safar", "icon": "🚆",
+      "id": "safar",
+      "name": "Safar",
+      "icon": "🚆",
       "keywords": ["safar", "yatra", "travel", "सफर", "यात्रा"],
       "taskIds": ["train_ticket", "maps_directions"]
     },
     {
-      "id": "seekhna", "name": "Seekhna", "icon": "📚",
+      "id": "seekhna",
+      "name": "Seekhna",
+      "icon": "📚",
       "keywords": ["seekhna", "sikhna", "padhai", "learning", "सीखना", "पढ़ाई"],
       "taskIds": ["zoom", "meet", "classroom", "youtube"]
     },
     {
-      "id": "phone_settings", "name": "Phone settings", "icon": "🔧",
+      "id": "phone_settings",
+      "name": "Phone settings",
+      "icon": "🔧",
       "keywords": ["phone settings", "phone setting", "phone ki setting", "phone ki settings", "mobile ki setting", "फोन सेटिंग", "फोन सेटिंग्स", "फोन की सेटिंग"],
       "taskIds": ["wifi_connect", "mobile_data", "brightness", "volume", "ringtone", "flashlight", "bigger_text", "settings_search"]
     },
     {
-      "id": "phone", "name": "Phone ki madad", "icon": "📱",
+      "id": "phone",
+      "name": "Phone ki madad",
+      "icon": "📱",
       "keywords": ["phone ki madad", "phone help", "phone ka kaam", "mobile ki madad", "फोन की मदद", "मोबाइल की मदद"],
       "taskIds": ["save_contact", "screenshot", "free_space", "install_app", "update_apps", "download_file", "ask_google"]
     },
     {
-      "id": "suraksha", "name": "Suraksha", "icon": "🛡️",
+      "id": "suraksha",
+      "name": "Suraksha",
+      "icon": "🛡️",
       "keywords": ["suraksha", "safety", "security", "bachav", "bachaav", "सुरक्षा"],
       "taskIds": ["fraud_call"]
     }
@@ -218,7 +236,8 @@
           { "normal": "Baat ke baad doctor ki parchi app mein aa jaati hai. Use kholkar dekh lijiye.", "simple": "Parchi yaani prescription app mein hi milegi. Use kholiye, ya ghar walon ko dikha kar dawai mangwaiye.", "short": "Parchi dekhiye" }
         ],
         "laptop": [
-          { "normal": "Laptop pe Chrome kholiye aur Google pe eSanjeevani search kijiye. Sarkari website kholiye, jiske pate mein gov.in ho.", "simple": "Chrome ka gol rangeen nishaan dabaiye. Upar likhne ki jagah eSanjeevani likh kar Enter dabaiye. Jis link mein gov.in likha ho, us par click kijiye.", "short": "eSanjeevani website kholiye" },
+          { "normal": "Laptop pe Chrome kholiye.", "simple": "Gol rangeen Chrome ka nishaan dhoondhiye aur us par click kijiye.", "short": "Chrome kholiye" },
+          { "normal": "Upar ki lambi patti mein esanjeevani.mohfw.gov.in likhiye aur Enter dabaiye.", "simple": "Chrome ke sabse upar ek lambi safed patti hai. Us par click kijiye, dheere se esanjeevani.mohfw.gov.in likhiye, phir Enter dabaiye. Ya neeche ka bada button dabaiye, woh seedha yahi website kholega.", "short": "esanjeevani.mohfw.gov.in likhiye, Enter", "link": { "url": "https://esanjeevani.mohfw.gov.in", "site": "esanjeevani.mohfw.gov.in" } },
           { "normal": "Mobile number daal kar register kijiye. OTP sirf isi website mein khud daaliye.", "simple": "Website pe apna phone number likhiye. SMS mein jo chhota number aaye, use sirf yahan likhiye, kisi ko mat bataiye.", "short": "Number se register" },
           { "normal": "Apna naam, umar aur baaki jaankari bhariye.", "simple": "Jo jo poochha jaaye, aaram se bhariye. Jo na pata ho, ghar walon se poochh lijiye.", "short": "Jaankari bhariye" },
           { "normal": "Doctor se baat karne wala option chuniye. Browser camera aur mic ki ijaazat maange, to Allow dabaiye.", "simple": "Upar ek chhota dabba aa sakta hai jo camera aur mic poochhe. Usmein Allow pe click kijiye, taaki doctor aapko dekh aur sun sakein.", "short": "Allow dabaiye" },
@@ -246,7 +265,8 @@
         ],
         "laptop": [
           { "normal": "Laptop se Jeevan Pramaan ke liye ungli ya aankh scan karne wali machine chahiye. Woh na ho, to phone wala tarika ya bank ya Jan Seva Kendra behtar hai.", "simple": "Laptop ke saath ek chhoti machine lagti hai jis par ungli rakhte hain. Agar ghar mein nahi hai, to phone se kijiye ya apne bank mein jaakar banwaiye.", "short": "Machine hai na?" },
-          { "normal": "Machine ho to Chrome mein Google pe Jeevan Pramaan search kijiye aur sarkari website kholiye, jiske pate mein gov.in ho.", "simple": "Chrome kholiye, Jeevan Pramaan likh kar Enter dabaiye. Jis link mein gov.in likha ho, wahi kholiye.", "short": "Sarkari website kholiye" },
+          { "normal": "Laptop pe Chrome kholiye.", "simple": "Gol rangeen Chrome ka nishaan dhoondhiye aur us par click kijiye.", "short": "Chrome kholiye" },
+          { "normal": "Upar ki lambi patti mein jeevanpramaan.gov.in likhiye aur Enter dabaiye.", "simple": "Chrome ke sabse upar ek lambi safed patti hai. Us par click kijiye, dheere se jeevanpramaan.gov.in likhiye, phir Enter dabaiye. Ya neeche ka bada button dabaiye, woh seedha yahi website kholega.", "short": "jeevanpramaan.gov.in likhiye, Enter", "link": { "url": "https://jeevanpramaan.gov.in", "site": "jeevanpramaan.gov.in" } },
           { "normal": "Website pe batayi gayi laptop wali app download karke kholiye.", "simple": "Website pe download ka tarika likha hota hai. Mushkil lage to yeh hissa ghar walon ke saath kijiye.", "short": "Laptop app kholiye" },
           { "normal": "Aadhaar number, mobile number aur pension ki jaankari bhariye. OTP sirf app mein khud daaliye.", "simple": "Aadhaar card aur pension ke kaagaz paas rakhiye. Dekh kar dheere dheere bhariye.", "short": "Jaankari bhariye" },
           { "normal": "Machine pe ungli rakhiye ya aankh scan karaiye. Phir jo Pramaan ID aaye, use likh lijiye.", "simple": "App jab kahe, machine pe ungli halke se rakhiye aur hilaiye mat. Kaam hone par ek number aayega, use diary mein likh lijiye.", "short": "Scan, phir ID likhiye" }
@@ -273,7 +293,8 @@
           { "normal": "Ticket book hone par PNR number SMS mein aayega. Use sambhaal kar rakhiye.", "simple": "PNR ek 10 ank ka number hota hai. Yeh aapke ticket ki pehchaan hai. SMS sambhaal kar rakhiye.", "short": "PNR sambhaaliye" }
         ],
         "laptop": [
-          { "normal": "Chrome kholiye aur Google pe IRCTC search karke railway ki asli website kholiye.", "simple": "Chrome ka gol rangeen nishaan dabaiye. IRCTC likh kar Enter dabaiye. Jis link mein irctc.co.in likha ho, wahi kholiye.", "short": "IRCTC website kholiye" },
+          { "normal": "Laptop pe Chrome kholiye.", "simple": "Gol rangeen Chrome ka nishaan dhoondhiye aur us par click kijiye.", "short": "Chrome kholiye" },
+          { "normal": "Upar ki lambi patti mein irctc.co.in likhiye aur Enter dabaiye.", "simple": "Chrome ke sabse upar ek lambi safed patti hai. Us par click kijiye, dheere se irctc.co.in likhiye, phir Enter dabaiye. Ya neeche ka bada button dabaiye, woh seedha yahi website kholega.", "short": "irctc.co.in likhiye, Enter", "link": { "url": "https://irctc.co.in", "site": "irctc.co.in" } },
           { "normal": "Login pe click kijiye aur apne user naam aur password se login kijiye. Password kisi ko mat bataiye.", "simple": "Upar Login likha hoga. Us par click karke apna user naam aur password likhiye. Screen pe jo chhota code ya picture ho, use bhi dekh kar likhiye.", "short": "Login kijiye" },
           { "normal": "From aur To mein station likhiye, taarikh chuniye aur Search pe click kijiye.", "simple": "From mein apna shahar, To mein jahan jaana hai. Calendar mein din chuniye. Phir Search button pe click kijiye.", "short": "Station, taarikh, search" },
           { "normal": "Apni train aur class chuniye aur seat khaali hai ya nahi dekhiye. Phir Book wala button dabaiye.", "simple": "Har train ke saath class ke dabbe hain. Hara Available likha ho to seat hai. Us par click karke Book jaisa button dabaiye.", "short": "Train, class, Book" },
@@ -447,7 +468,7 @@
           { "normal": "Agar call abhi chal rahi hai, to bina dare call kaat dijiye. Aapko unki koi baat maanne ki zaroorat nahi.", "simple": "Laal button dabaakar call band kar dijiye. Woh daraayein ya jaldi machaayein, tab bhi. Call kaatna bilkul theek hai.", "short": "Call kaat dijiye" },
           { "normal": "Us number ko block kijiye. Phone app mein haal ki calls mein us number pe dabaiye aur Block chuniye.", "simple": "Hare phone wali app kholiye. Recent ya haal ki calls mein woh number dhoondhiye. Us par dabaakar rakhiye ya dabaiye, phir Block likha option chuniye.", "short": "Number block kijiye" },
           { "normal": "Ab apne ghar walon ko phone karke bataiye kya hua. Akele faisla mat lijiye.", "simple": "Bete, beti ya kisi bharose wale ko abhi phone kijiye aur poori baat bataiye. Sharmaane ki koi baat nahi, yeh kisi ke saath bhi ho sakta hai.", "short": "Ghar walon ko bataiye" },
-          { "normal": "Agar paise kat gaye hon ya kuch bata diya ho, to turant 1930 pe call kijiye. Yeh sarkari cybercrime helpline hai. cybercrime.gov.in pe bhi shikayat kar sakte hain. Apne bank ko bhi turant bataiye.", "simple": "Phone mein 1 9 3 0 milaaiye. Yeh sarkar ki madad line hai. Unhe bataiye kya hua. Phir apne bank ki shakha ya helpline ko bhi bataiye taaki woh khaata surakshit karein.", "short": "1930 pe call kijiye" },
+          { "normal": "Agar paise kat gaye hon ya kuch bata diya ho, to turant 1930 pe call kijiye. Yeh sarkari cybercrime helpline hai. cybercrime.gov.in pe bhi shikayat kar sakte hain. Apne bank ko bhi turant bataiye.", "simple": "Phone mein 1 9 3 0 milaaiye. Yeh sarkar ki madad line hai. Unhe bataiye kya hua. Phir apne bank ki shakha ya helpline ko bhi bataiye taaki woh khaata surakshit karein.", "short": "1930 pe call kijiye", "link": { "url": "https://cybercrime.gov.in", "site": "cybercrime.gov.in" } },
           { "normal": "Aapne bilkul sahi kiya. Aage se anjaan link pe mat dabaiye aur kisi ke kehne pe screen share wali app mat daaliye.", "simple": "Anjaan number se aaya link mat kholiye. Koi kahe ki yeh app daal lo, to mat daaliye. Shak ho to call kaat kar ghar walon se poochhiye.", "short": "Anjaan link se bachiye" }
         ]
       }

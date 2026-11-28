@@ -401,6 +401,14 @@
     $('progress-bar').style.width = `${((state.stepIndex + 1) / steps.length) * 100}%`;
     $('step-text').textContent = text;
 
+    // Steps that use a website get a big "Open <official address>" button.
+    const link = $('step-link');
+    link.hidden = !step.link;
+    if (step.link) {
+      link.href = step.link.url;
+      link.textContent = '↗ ' + t.openSite(step.link.site);
+    }
+
     // Yellow safety banner for money tasks; stronger at the payment step.
     const banner = $('money-banner');
     banner.hidden = !task.isMoney;
