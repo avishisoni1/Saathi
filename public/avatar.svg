@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Saathi">
+  <!-- Saathi's avatar: an original, simple, friendly round face in warm colours. -->
+  <defs>
+    <clipPath id="round"><circle cx="60" cy="60" r="60"/></clipPath>
+  </defs>
+  <g clip-path="url(#round)">
+    <!-- soft warm background -->
+    <circle cx="60" cy="60" r="60" fill="#FCEBCB"/>
+    <!-- hair behind the face -->
+    <circle cx="60" cy="58" r="37" fill="#3A3150"/>
+    <!-- marigold scarf / shoulders -->
+    <path d="M14 124 C18 100 38 92 60 92 C82 92 102 100 106 124 Z" fill="#E8A33D"/>
+    <path d="M40 98 C50 104 70 104 80 98" stroke="#C98420" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <!-- face -->
+    <circle cx="60" cy="63" r="31" fill="#F1C39E"/>
+    <!-- hair fringe, gently parted -->
+    <path d="M29 60 C30 38 90 38 91 60 C86 47 72 42 61 45 C51 42 35 47 29 60 Z" fill="#3A3150"/>
+    <!-- eyes -->
+    <ellipse cx="48.5" cy="64" rx="3.4" ry="4.2" fill="#1E2A4A"/>
+    <ellipse cx="71.5" cy="64" rx="3.4" ry="4.2" fill="#1E2A4A"/>
+    <!-- warm cheeks -->
+    <circle cx="42" cy="74" r="5.5" fill="#EE9F86" opacity="0.55"/>
+    <circle cx="78" cy="74" r="5.5" fill="#EE9F86" opacity="0.55"/>
+    <!-- kind smile -->
+    <path d="M50 77 Q60 86 70 77" stroke="#1E2A4A" stroke-width="3.4" fill="none" stroke-linecap="round"/>
+  </g>
+</svg>
