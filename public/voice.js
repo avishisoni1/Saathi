@@ -63,7 +63,10 @@
   // Speak text. Resolves when finished (or right away if speech is not
   // available). Resolves { interrupted: true } if something newer took over,
   // so the app knows not to start listening.
-  function speak(text) {
+  // options.onBoundary(charIndex): called at each spoken word, when the
+  // voice reports it (not all voices do).
+  function speak(text, options) {
+    const opts = options || {};
     const id = ++speakId;
     if (!synth || !text) return Promise.resolve({ spoken: false });
 
@@ -87,6 +90,9 @@
       u.rate = settings.rate;
       u.pitch = 1;
       u.onend = () => finish({ spoken: true });
+      u.onboundary = (e) => {
+        if (opts.onBoundary && (!e.name || e.name === 'word')) opts.onBoundary(e.charIndex);
+      };
       u.onerror = (e) => finish({ spoken: false, error: e && e.error });
 
       // Safety net: some browsers never fire onend. Estimate a generous time.

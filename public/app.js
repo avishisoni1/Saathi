@@ -218,7 +218,7 @@
   // `display` lets the screen show different text than what is spoken
   // (on the step screen the instruction already sits in its own big box).
   // Resolves when speaking is finished.
-  function say(text, display) {
+  function say(text, display, opts) {
     sayGen++;
     setSay(display === undefined ? text : display);
     if (!hasVoice()) return Promise.resolve({ spoken: false });
@@ -228,10 +228,84 @@
     // The avatar gently pulses while Saathi is speaking.
     const myGen = sayGen;
     document.body.classList.add('is-speaking');
-    return Voice.speak(text).then((res) => {
-      if (myGen === sayGen) document.body.classList.remove('is-speaking');
+    document.body.classList.remove('talk-boundary');
+    const highlightFrom = opts && typeof opts.highlightFrom === 'number' ? opts.highlightFrom : -1;
+    return Voice.speak(text, {
+      onBoundary: (charIndex) => {
+        if (myGen !== sayGen) return;
+        mouthPulse();
+        if (highlightFrom >= 0) highlightWord(charIndex - highlightFrom);
+      },
+    }).then((res) => {
+      if (myGen === sayGen) {
+        document.body.classList.remove('is-speaking', 'talk-boundary');
+        highlightWord(-1);
+      }
       return res;
     });
+  }
+
+  // ---- Moving avatar -------------------------------------------------
+  // The avatar's mouth opens at each spoken word (when the voice reports
+  // words); otherwise a gentle talking loop runs while speaking (CSS).
+  let mouthTimer = null;
+  function mouthPulse() {
+    document.body.classList.add('talk-boundary', 'mouth-open');
+    clearTimeout(mouthTimer);
+    mouthTimer = setTimeout(() => document.body.classList.remove('mouth-open'), 140);
+  }
+  // A small nod and smile when a step is done.
+  function avatarNod() {
+    document.body.classList.remove('avatar-nod');
+    void document.body.offsetWidth;            // restart the animation
+    document.body.classList.add('avatar-nod');
+    setTimeout(() => document.body.classList.remove('avatar-nod'), 800);
+  }
+  // Use the avatar drawing inline (not as a picture) so its eyes and mouth can move.
+  async function inlineAvatar() {
+    const img = document.querySelector('#say .avatar img');
+    if (!img) return;
+    try {
+      const svg = await (await fetch('avatar.svg')).text();
+      const box = document.createElement('span');
+      box.innerHTML = svg.replace('id="round"', 'id="av-round"').replace('url(#round)', 'url(#av-round)');
+      const el = box.querySelector('svg');
+      if (!el) return;
+      el.setAttribute('aria-hidden', 'true');
+      el.classList.add('avatar-svg');
+      img.replaceWith(el);
+    } catch (e) { /* keep the still picture */ }
+  }
+
+  // ---- Highlight the word being spoken in the step text ---------------
+  // The step text is split into words; each knows where it starts.
+  function setStepWords(text) {
+    const box = $('step-text');
+    box.textContent = '';
+    let pos = 0;
+    text.split(/(\s+)/).forEach((part) => {
+      if (!part) return;
+      if (/^\s+$/.test(part)) box.appendChild(document.createTextNode(part));
+      else {
+        const w = document.createElement('span');
+        w.className = 'w';
+        w.dataset.start = pos;
+        w.dataset.end = pos + part.length;
+        w.textContent = part;
+        box.appendChild(w);
+      }
+      pos += part.length;
+    });
+  }
+  function highlightWord(pos) {
+    const box = $('step-text');
+    const old = box.querySelector('.w.speaking');
+    if (old) old.classList.remove('speaking');
+    if (pos < 0 || state.screen !== 'step') return;
+    const words = box.querySelectorAll('.w');
+    for (const w of words) {
+      if (pos >= Number(w.dataset.start) && pos < Number(w.dataset.end) + 1) { w.classList.add('speaking'); return; }
+    }
   }
 
   // Read something aloud again without changing the screen (tap to hear).
@@ -262,9 +336,9 @@
   // only when the user taps it or presses Space.
   const AUTO_LISTEN_DELAY_MS = 2000;
   const AUTO_LISTEN_WINDOW_MS = 10000;
-  function ask(text, display) {
+  function ask(text, display, opts) {
     const myGen = sayGen + 1;
-    return say(text, display).then((res) => {
+    return say(text, display, opts).then((res) => {
       if (myGen !== sayGen || (res && res.interrupted)) return;
       if (state.expect !== 'step') return;
       if (settings.autoListen === 'off') return;                // turned off in Settings
@@ -684,7 +758,7 @@
     setIconText($('step-device'), state.device === 'laptop' ? 'laptop' : 'smartphone', state.device === 'laptop' ? t.onLaptop : t.onPhone);
     $('step-progress').textContent = t.stepOf(state.stepIndex + 1, steps.length);
     $('progress-bar').style.width = `${((state.stepIndex + 1) / steps.length) * 100}%`;
-    $('step-text').textContent = text;
+    setStepWords(text);
     // Long instructions get slightly smaller letters on phones so the whole
     // step fits on one screen without scrolling.
     $('step-text').classList.toggle('is-long', text.length > 100);
@@ -716,7 +790,8 @@
 
     state.expect = 'step';
     // No timer and no auto-advance: we just listen for a command.
-    return ask(spoken, prefix || '');
+    // The step text is the last part of what is spoken: highlight its words.
+    return ask(spoken, prefix || '', { highlightFrom: spoken.length - text.length });
   }
 
   // "Ho gaya" pressed twice quickly (button, Enter, voice or the floating card)
@@ -730,6 +805,7 @@
     lastDoneAt = now;
     if (state.stepIndex >= currentSteps().length - 1) return finishTask();
     state.stepIndex += 1;
+    avatarNod();
     // A small celebration for every step done.
     if (window.Joy) { Joy.chime('step'); Joy.burst($('step-done')); }
     const praise = T().praise[Math.floor(Math.random() * T().praise.length)];
@@ -1726,6 +1802,7 @@
     if (LANGS.includes(settings.language)) state.lang = settings.language;
     wireButtons();
     wireKeys();
+    inlineAvatar();
     applyVoiceSettings();
     applyTextSize(Number(settings.textSize) || 1);
     if (!hasVoice() || !Voice.canListen) enterTapOnly(false);
