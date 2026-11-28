@@ -504,6 +504,7 @@
   // Ambiguous request: offer the top 2-3 tasks
   function showChoices(taskIds) {
     showScreen('choose', () => showChoices(taskIds));
+    $('choose-all-wrap').hidden = true;
     const list = $('choose-options');
     list.innerHTML = '';
     taskIds.forEach((id) => list.appendChild(taskButton(TASKS[id], () => startTask(id))));
@@ -513,21 +514,53 @@
     return ask(orList(taskIds.map((id) => taskText(TASKS[id], 'label'))) + '?');
   }
 
-  // Not in the list: offer the two general guides that work for anything
-  // (search the phone's Settings / ask Google), plus all categories.
-  const FALLBACK_TASKS = ['settings_search', 'ask_google'];
+  // Not in the list: Saathi does not guess a nearby task. It says so plainly
+  // and offers two honest ways forward - a ready WhatsApp message to the
+  // family, or learning to ask Google by voice - plus "Settings mein
+  // dhoondhein" when the request sounds like a phone setting.
+  function actionButton(iconName, label, onClick) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'task-btn nm-btn';
+    b.innerHTML = '<span class="task-ic">' + icon(iconName) + '</span><span class="task-label"></span>' + icon('chevron-right', 'chev');
+    b.querySelector('.task-label').textContent = label;
+    b.addEventListener('click', onClick);
+    return b;
+  }
 
-  function showNoMatch() {
-    showScreen('choose', showNoMatch);
+  function showNoMatch(isSetting) {
+    const t = T();
+    showScreen('choose', () => showNoMatch(isSetting));
     const list = $('choose-options');
     list.innerHTML = '';
-    FALLBACK_TASKS.forEach((id) => {
-      if (TASKS[id]) list.appendChild(taskButton(TASKS[id], () => startTask(id)));
-    });
-    fillCategories($('choose-categories'), openCategory);
-    state.choices = FALLBACK_TASKS.slice();
-    state.expect = 'choice';
-    return ask(T().noMatch);
+    list.appendChild(actionButton('message-circle', t.nmFamily, askFamilyToTeach));
+    if (TASKS.ask_google) list.appendChild(actionButton('search', t.nmGoogle, () => startTask('ask_google')));
+    if (isSetting && TASKS.settings_search) list.appendChild(actionButton('settings', t.nmSettings, () => startTask('settings_search')));
+    $('choose-categories').innerHTML = '';
+    $('choose-all-wrap').hidden = false;
+    state.noMatchSetting = !!isSetting;
+    state.choices = [];
+    state.expect = 'nomatch';
+    return ask(isSetting ? t.noMatch + ' ' + t.noMatchSetting : t.noMatch);
+  }
+
+  // "Ghar walon ko message": WhatsApp opens with a ready message saying what
+  // they wanted to learn. Nothing is sent until they press send themselves.
+  function askFamilyToTeach() {
+    const text = encodeURIComponent(T().nmFamilyMsg(state.topics.question || ''));
+    const url = settings.familyNumber ? `https://wa.me/${settings.familyNumber}?text=${text}` : `https://wa.me/?text=${text}`;
+    window.open(url, '_blank', 'noopener');
+  }
+
+  // Voice on the "not in my list" screen
+  function answerNoMatch(texts) {
+    const pick = Matcher.detectNoMatchChoice(texts, state.noMatchSetting);
+    if (pick === 'family') return askFamilyToTeach();
+    if (pick === 'google') return startTask('ask_google');
+    if (pick === 'settings') return startTask('settings_search');
+    const r = Matcher.matchRequest(texts);
+    if (r.type !== 'none') return handleRequest(texts);
+    return say(T().nmAgain);
   }
 
   // Step 5 - start a task (from confirm, a category tap or a choice tap)
@@ -996,6 +1029,9 @@
         return say(t.chooseAgain);
       }
 
+      case 'nomatch':
+        return answerNoMatch(texts);
+
       case 'confirm': {
         const yn = Matcher.detectYesNo(texts);
         if (yn === 'yes') return startTask(state.task.id);
@@ -1058,10 +1094,9 @@
     if (r.type === 'ambiguous') return showChoices(r.taskIds);
     if (r.type === 'group') return openGroup(r.groupId);
     if (r.type === 'category') return openCategory(r.categoryId);
-    // "Dark mode chalu karna hai" - not in the list, but clearly a phone
-    // setting: guide through the phone's own Settings search.
-    if (Matcher.isSettingsIntent(texts) && TASKS.settings_search) return askConfirm('settings_search');
-    return showNoMatch();
+    // Not in the list. If it sounds like a phone setting ("dark mode chalu
+    // karna hai"), also offer the phone's own Settings search.
+    return showNoMatch(Matcher.isSettingsIntent(texts));
   }
 
   // No internet: say it once, then everything works with buttons.
@@ -1462,6 +1497,7 @@
     $('more-yes').addEventListener('click', () => goHome(true));
     $('resume-yes').addEventListener('click', resumeTask);
     $('share-btn').addEventListener('click', shareWithFamily);
+    $('choose-all').addEventListener('click', showAll);
     $('btn-install').addEventListener('click', installApp);
     $('fraud-check').addEventListener('click', () => analyzeFraud($('fraud-text').value));
     $('fraud-family').addEventListener('click', fraudFamily);

@@ -162,8 +162,18 @@ const requests = [
   ['सेहत', { type: 'category', categoryId: 'sehat' }],
   ['phone ki madad', { type: 'category', categoryId: 'phone' }],
   ['mujhe phone mein dark mode chalu karna hai', { type: 'none' }],
-  // Nothing matched
+  // Nothing matched - Saathi says "Yeh kaam main abhi nahi jaanti" instead of guessing
   ['aaj mausam kaisa hai', { type: 'none' }],
+  ['message bhejna hai', { type: 'none' }],
+  ['kuch chalu karna hai', { type: 'none' }],
+  ['mujhe gaadi chalana seekhna hai', { type: 'none' }],
+  ['instagram pe reel banani hai', { type: 'none' }],
+  ['mera aadhaar card update karna hai', { type: 'none' }],
+  ['आज क्या तारीख है', { type: 'none' }],
+  ['बिल्ली को खाना कब दें', { type: 'none' }],
+  ['how do I bake a cake', { type: 'none' }],
+  ['netflix pe movie dekhni hai', { type: 'none' }],
+  ['apps update karne hain', task('update_apps')],
   ['', { type: 'none' }],
 ];
 
@@ -216,6 +226,17 @@ check('topic: dark mode', Matcher.extractTopic('mujhe phone mein dark mode chalu
 check('topic (Hindi): भाषा', Matcher.extractTopic('मुझे फ़ोन की भाषा बदलनी है'), 'भाषा');
 check('topic (English): keyboard language', Matcher.extractTopic('how do I change my keyboard language'), 'keyboard language');
 check('aaj mausam kaisa hai -> not a setting', Matcher.isSettingsIntent('aaj mausam kaisa hai'), false);
+
+// ---- "Yeh kaam main abhi nahi jaanti" screen: family / Google / Settings --
+console.log('\n--- Not known yet: which way forward ---');
+check('ghar walon ko message', Matcher.detectNoMatchChoice('ghar walon ko message bana do'), 'family');
+check('बेटी को संदेश', Matcher.detectNoMatchChoice('बेटी को संदेश भेजो'), 'family');
+check('google se poochhna', Matcher.detectNoMatchChoice('google se poochhna sikhao'), 'google');
+check('गूगल', Matcher.detectNoMatchChoice('गूगल'), 'google');
+check('doosra wala', Matcher.detectNoMatchChoice('doosra wala'), 'google');
+check('settings (setting request)', Matcher.detectNoMatchChoice('settings mein dhoondho', true), 'settings');
+check('settings (not a setting request)', Matcher.detectNoMatchChoice('settings', false), null);
+check('teesra (no settings button)', Matcher.detectNoMatchChoice('teesra', false), null);
 
 // ---- Emergency (skips every question) ---------------------------------
 console.log('\n--- Emergency ---');

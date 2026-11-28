@@ -173,7 +173,10 @@
 
     const tied = scores.filter((s) => s.score === top.score);
     // One weak generic word alone ("chalu", "app") is not enough to pick a task.
-    if (tied.length === 1 && !anySpecific && top.score < 2) return { type: 'none' };
+    // Only weak, general words ("message bhejna", "chalu karna") are not
+    // enough to name one task - better to say "I don't know this yet" than
+    // to guess a nearby task.
+    if (tied.length === 1 && !top.specific) return { type: 'none' };
     if (tied.length === 1) return { type: 'task', taskId: top.id };
     // Every tied task is in the same group -> show that group's short list.
     const g = groupOf[tied[0].id];
@@ -200,6 +203,24 @@
     }
     for (let i = 0; i < Math.min(ids.length, ORDINALS.length); i++) {
       if (hasAny(texts, ORDINALS[i])) return ids[i];
+    }
+    return null;
+  }
+
+  // On the "Yeh kaam main abhi nahi jaanti" screen: family message, Google,
+  // or (for phone settings) Settings? Names or order ("pehla", "doosra").
+  const NM_FAMILY = ['ghar', 'ghar vale', 'ghar valon', 'family', 'message', 'msg', 'beta', 'beti', 'bete', 'bachche', 'bachchon', 'घर', 'घरवाले', 'घरवालों', 'मैसेज', 'संदेश', 'बेटा', 'बेटी'].map(fold);
+  const NM_GOOGLE = ['google', 'gugal', 'gogle', 'poochhna', 'puchna', 'search', 'गूगल', 'पूछना'].map(fold);
+  const NM_SETTINGS = ['settings', 'setting', 'setings', 'सेटिंग', 'सेटिंग्स'].map(fold);
+  function detectNoMatchChoice(input, withSettings) {
+    const texts = toTexts(input);
+    if (!texts.length) return null;
+    if (withSettings && hasAny(texts, NM_SETTINGS)) return 'settings';
+    if (hasAny(texts, NM_GOOGLE)) return 'google';
+    if (hasAny(texts, NM_FAMILY)) return 'family';
+    const order = ['family', 'google', 'settings'];
+    for (let i = 0; i < (withSettings ? 3 : 2); i++) {
+      if (hasAny(texts, ORDINALS[i])) return order[i];
     }
     return null;
   }
@@ -330,6 +351,7 @@
     scoreTasks,
     matchRequest,
     matchAmong,
+    detectNoMatchChoice,
     detectCommand,
     detectYesNo,
     detectDevice,

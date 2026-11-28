@@ -752,8 +752,8 @@
       "label": "Apps update karna",
       "icon": "refresh-cw",
       "isMoney": false,
-      "keywords": ["update", "apdate", "app update", "apps update", "update karna", "अपडेट"],
-      "generic": ["app", "ऐप", "एप"],
+      "keywords": ["app update", "apps update", "app update karna", "apps update karne", "phone update", "software update", "ऐप अपडेट", "एप अपडेट", "फोन अपडेट"],
+      "generic": ["app", "ऐप", "एप", "update", "apdate", "अपडेट"],
       "steps": {
         "phone": [
           { "normal": "Play Store kholiye.", "simple": "Rang birange tikone jaisa nishaan dhoondhiye, jiske neeche Play Store likha ho. Us par dabaiye.", "short": "Play Store kholiye" },

@@ -108,7 +108,7 @@ Space = mic on a laptop. After the 3rd *"samajh nahi aaya"* on the same step, a 
 | `public/tasks.json` | 50 tasks in 8 categories (plus 3 app groups): keywords + Hinglish steps (normal / simple / short wording), incl. two general guides for anything not listed |
 | `public/tasks.hi.json`, `tasks.en.json` | The same steps in हिन्दी and English |
 | `journey.test.js`, `fraud.test.js` | 24 learning-journey checks and 20 fraud-sign checks (`npm test` runs all three) |
-| `matcher.test.js` | 167 checks across all categories, Hinglish, English, Devanagari, ambiguous, not-in-the-list and emergency phrases |
+| `matcher.test.js` | 185 checks across all categories, Hinglish, English, Devanagari, ambiguous, not-in-the-list and emergency phrases |
 
 ## Tech (all free, all in the browser)
 
