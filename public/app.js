@@ -1744,6 +1744,20 @@
     $('resume-yes').addEventListener('click', resumeTask);
     $('share-btn').addEventListener('click', shareWithFamily);
     $('choose-all').addEventListener('click', showAll);
+    // "Likh kar poochhein": typed words go through exactly the same steps as speech.
+    $('type-toggle').addEventListener('click', () => {
+      $('type-box').hidden = !$('type-box').hidden;
+      if (!$('type-box').hidden) $('type-text').focus();
+    });
+    $('type-box').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const text = $('type-text').value.trim();
+      if (!text) return;
+      $('type-text').value = '';
+      $('type-box').hidden = true;
+      if (hasVoice()) Voice.stopSpeaking();
+      handleHeard([{ transcript: text, confidence: 1 }], 'request');
+    });
     $('wish-clear').addEventListener('click', clearWishList);
     $('btn-install').addEventListener('click', installApp);
     $('fraud-check').addEventListener('click', () => analyzeFraud($('fraud-text').value));

@@ -1,5 +1,27 @@
 # Saathi 🙏
 
+## Try it in 1 minute
+
+```bash
+docker compose up --build
+```
+
+1. Open **http://localhost:3000** in **Chrome** (or Edge).
+2. Tap the big mic and allow the microphone, or tap **"Likh kar poochhein"** under the mic and type.
+3. Try **"Zoom class join karni hai"**, then follow the steps (say or press **Ho gaya**).
+4. Try **"bank wale ne OTP maanga"** to see the calm safety guide.
+
+**What's unique**
+- Helps at the moment you're stuck: one step at a time, by voice, in Hinglish, हिन्दी or English. Saathi never does the task for you.
+- Gets quieter as you learn: full steps first, then short hints, then just a reminder checklist.
+- Safety first: never asks for an OTP, PIN or bank details; money tasks remind you at the payment step; fraud help points only to 1930 and cybercrime.gov.in.
+- Works with **no API keys** and no paid or AI services. Everything runs in the browser.
+
+**Known limits**
+- Voice works in **Chrome or Edge**. Other browsers use the same flow with buttons.
+- Chrome sends what you say to Google's speech service to turn it into text (needs internet).
+- On a phone, a website cannot float over other apps. On a laptop, Chrome's small always-on-top window keeps the step visible.
+
 **Saathi** is a calm voice guide that helps older people (60+) in India learn everyday phone and laptop tasks at their own pace: WhatsApp video calls, UPI payments, bills, medicine alarms, eSanjeevani, Jeevan Pramaan, train tickets, online classes, YouTube, bigger text and staying safe from fraud calls.
 
 Saathi starts in **Hinglish** (Hindi in Roman letters). The switch in the top bar changes it to **हिन्दी** (Devanagari) or **English** at any time, even in the middle of a task.
@@ -25,7 +47,7 @@ Without Docker (Node.js 20+):
 ```bash
 npm install
 npm start          # http://localhost:3000
-npm test           # matcher self-test (108 checks)
+npm test           # matcher, learning-journey and fraud-sign self-tests
 ```
 
 ## How to use

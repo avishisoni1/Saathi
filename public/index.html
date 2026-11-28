@@ -146,6 +146,13 @@
         <div class="mic-slot mic-hero"></div>
         <p class="hero-caption" data-t="heroCaption"></p>
         <p class="hint readable" data-t="homeHint"></p>
+        <!-- Type instead of speaking: the same understanding as the mic -->
+        <button class="quiet type-toggle" id="type-toggle" type="button"><svg class="icon" aria-hidden="true"><use href="icons/sprite.svg#message-circle"></use></svg> <span data-t="typeAsk"></span></button>
+        <form class="type-box" id="type-box" hidden>
+          <label class="legend" for="type-text" data-t="typeLabel"></label>
+          <textarea class="fraud-text" id="type-text" rows="2" data-t-ph="typePlaceholder"></textarea>
+          <button class="btn btn-done btn-wide" type="submit"><svg class="icon" aria-hidden="true"><use href="icons/sprite.svg#search"></use></svg> <span data-t="typeSend"></span></button>
+        </form>
         <p class="learned-pill" id="learned-pill" hidden></p>
       </div>
       <!-- (4) Opened in the last 14 days, not learned yet -->

@@ -1055,3 +1055,7 @@ body.avatar-nod #say .avatar { animation: nod 0.7s ease-in-out; }
   body.is-speaking .avatar-svg .av-smile { opacity: 1 !important; }
   body.is-speaking .avatar-svg .av-mouth { opacity: 0 !important; }
 }
+
+/* ===== "Likh kar poochhein" ===== */
+.type-toggle { margin-top: 8px; text-decoration: underline; text-underline-offset: 4px; }
+.type-box { width: 100%; max-width: 620px; margin-top: 12px; text-align: left; }
