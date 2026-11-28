@@ -1,7 +1,8 @@
 /* Saathi styles
-   Direction: warm and trustworthy, like a patient family member.
-   Warm off-white background, deep indigo text, ONE marigold accent (mic and
-   "Ho gaya"), soft green only for success. No red. Text contrast WCAG AA+.
+   Direction: warm, joyful and full of life - like a cheerful grandchild
+   sitting next to you. Festive Indian colours (marigold, saffron, pink, teal,
+   violet, sky blue, green), celebrations on every step, but still: big text,
+   high contrast (WCAG AA+), no red, and calm for reduced-motion users.
    Hind font (self-hosted, OFL) for English and Devanagari. Lucide line icons. */
 
 /* ---------- Font: Hind, served from /fonts (no external requests) ---------- */
@@ -25,7 +26,21 @@
   --radius-sm: 14px;
   --font: "Hind", "Nirmala UI", "Noto Sans Devanagari", system-ui, sans-serif;
   --zoom: 1;
+  --sunrise: linear-gradient(135deg, #ffc845 0%, #f5a623 45%, #f28c28 100%);  /* marigold to saffron */
+  --festive: linear-gradient(90deg, #f5a623, #d63384, #5b4fcf, #1f7fd1, #0f9d8a, #2e9e4f, #f5a623);
+  --c: #e07b00;            /* current category colour (set by .cat-* below) */
+  --s: #ffebd1;            /* its soft tint */
 }
+
+/* Each category has its own festive colour (strong for icons, soft for backgrounds) */
+.cat-baatcheet { --c: #c2185b; --s: #fde4ef; }   /* pink */
+.cat-paise     { --c: #9a5200; --s: #ffebd1; }   /* saffron */
+.cat-sehat     { --c: #08736a; --s: #d8f4ef; }   /* teal */
+.cat-sarkari   { --c: #5243c2; --s: #e8e5fb; }   /* violet */
+.cat-safar     { --c: #17639f; --s: #dcecfb; }   /* sky blue */
+.cat-seekhna   { --c: #1d7337; --s: #dff3e5; }   /* green */
+.cat-phone     { --c: #8a3aa8; --s: #f2e4f8; }   /* purple */
+.cat-suraksha  { --c: #0c6a85; --s: #d6eff6; }   /* turquoise */
 
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
@@ -526,4 +541,183 @@ input[type="tel"]:focus { border-color: var(--ink-2); }
 /* Respect users who prefer less motion */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+/* =====================================================================
+   Joyful layer: colour, celebration and movement.
+   (Only colours, backgrounds and animations here; sizes stay as above.)
+   ===================================================================== */
+
+/* A sunny morning glow behind the page */
+body {
+  background:
+    radial-gradient(1200px 500px at 50% -120px, #ffe1a8 0%, rgba(255, 225, 168, 0) 70%),
+    radial-gradient(600px 300px at 100% 20%, #fde4ef 0%, rgba(253, 228, 239, 0) 70%),
+    radial-gradient(600px 300px at 0% 35%, #d8f4ef 0%, rgba(216, 244, 239, 0) 70%),
+    var(--bg);
+  background-attachment: fixed;
+}
+
+/* Colourful rangoli strip along the top of the header */
+.site-header { border-bottom: 0; }
+.site-header::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 6px;
+  background: var(--festive);
+  background-size: 200% 100%;
+  animation: strip 12s linear infinite;
+}
+@keyframes strip { to { background-position: 200% 0; } }
+.logo-name { background: linear-gradient(90deg, #c2185b, #c56a00); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+/* The mic: a warm sunrise that gently glows, inviting a tap */
+.mic {
+  background: var(--sunrise);
+  box-shadow: 0 0 0 10px rgba(245, 166, 35, 0.18), 0 14px 34px rgba(242, 140, 40, 0.38);
+  animation: invite 2.8s ease-in-out infinite;
+}
+.mic:hover { background: var(--sunrise); filter: brightness(1.05); }
+@keyframes invite {
+  0%, 100% { box-shadow: 0 0 0 10px rgba(245, 166, 35, 0.18), 0 14px 34px rgba(242, 140, 40, 0.38); }
+  50%      { box-shadow: 0 0 0 22px rgba(245, 166, 35, 0.10), 0 14px 34px rgba(242, 140, 40, 0.38); }
+}
+/* Listening: colourful ripples (marigold, pink, teal) */
+.mic[data-state="listening"] { animation: ripple 1.5s ease-out infinite; }
+@keyframes ripple {
+  0%   { box-shadow: 0 0 0 0 rgba(245, 166, 35, 0.6), 0 0 0 0 rgba(214, 51, 132, 0.45), 0 0 0 0 rgba(15, 157, 138, 0.35); }
+  100% { box-shadow: 0 0 0 26px rgba(245, 166, 35, 0), 0 0 0 46px rgba(214, 51, 132, 0), 0 0 0 66px rgba(15, 157, 138, 0); }
+}
+.mic-compact .mic { animation: none; box-shadow: 0 6px 16px rgba(242, 140, 40, 0.3); }
+.mic-compact .mic[data-state="listening"] { animation: ripple 1.5s ease-out infinite; }
+
+/* "Ho gaya" and other main buttons: sunrise gradient, a little bounce */
+.btn-done { background: var(--sunrise); box-shadow: 0 8px 22px rgba(242, 140, 40, 0.32); }
+.btn-done:hover { background: var(--sunrise); filter: brightness(1.05); transform: translateY(-1px); }
+.btn-done:active { transform: scale(0.98); }
+
+/* Saathi waves hello on Home */
+.avatar { position: relative; }
+.avatar .wave { display: none; }
+.say-hero .avatar .wave {
+  display: block;
+  position: absolute;
+  right: -26px;
+  top: -6px;
+  width: 40px;
+  height: 40px;
+  color: #c56a00;
+  stroke-width: 2;
+  transform-origin: 70% 90%;
+  animation: wave 2.4s ease-in-out 0.3s 3;
+}
+@keyframes wave {
+  0%, 60%, 100% { transform: rotate(0deg); }
+  10%, 30% { transform: rotate(18deg); }
+  20%, 40% { transform: rotate(-10deg); }
+}
+.say-hero .avatar { box-shadow: 0 0 0 6px #fff, 0 0 0 10px #ffd98a; }
+body.is-listening .say-hero .avatar { box-shadow: 0 0 0 6px #fff, 0 0 0 10px var(--accent); }
+
+/* "Aapne 5 kaam seekhe hain" pill on Home */
+.learned-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 18px 0 0;
+  padding: 8px 18px;
+  border-radius: 999px;
+  background: #fff3d6;
+  color: #7a4a00;
+  font-size: 21px;
+  font-weight: 700;
+}
+.learned-pill .icon { fill: #f5a623; color: #c56a00; }
+
+/* Category tiles: each in its own colour */
+.cat-tile { background: var(--s); border: 2px solid transparent; transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s; }
+.cat-tile:hover { background: var(--s); border-color: var(--c); transform: translateY(-3px) rotate(-0.5deg); box-shadow: 0 10px 22px rgba(30, 42, 74, 0.10); }
+.cat-ic {
+  display: grid;
+  place-items: center;
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--c);
+  box-shadow: 0 4px 10px rgba(30, 42, 74, 0.08);
+}
+.cat-tile .cat-ic .icon { color: var(--c); }
+.cat-count { color: var(--ink); opacity: 0.85; }
+
+/* Task rows: colourful icon badge */
+.task-ic {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: var(--s);
+  color: var(--c);
+}
+.task-btn .task-ic .icon { width: 34px; height: 34px; }
+.task-btn:hover { background: var(--s); }
+
+/* Dialog icons take the task's colour */
+.dialog-icon { background: var(--s); color: var(--c); box-shadow: 0 0 0 8px #fff; }
+
+/* Done: a big golden trophy */
+.dialog-icon.trophy {
+  width: 128px;
+  height: 128px;
+  background: var(--sunrise);
+  color: #fff;
+  box-shadow: 0 0 0 10px #fff3d6, 0 14px 30px rgba(242, 140, 40, 0.35);
+  animation: pop 0.6s cubic-bezier(.2, 1.6, .4, 1) both;
+}
+.dialog-icon.trophy .icon { width: 68px; height: 68px; color: var(--ink); }
+@keyframes pop { from { transform: scale(0.4); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+.done-count {
+  margin: -4px 0 18px;
+  font-size: 24px;
+  font-weight: 700;
+  color: #1d7337;
+}
+
+/* Step: coloured task chip, festive progress, encouragement */
+.step-task { padding: 4px 14px 4px 6px; border-radius: 999px; background: var(--s); color: var(--c); }
+.step-task .icon { color: var(--c); }
+.progress { background: #f1e7d6; height: 14px; }
+.progress-bar { background: var(--festive); background-size: 400% 100%; }
+.steps-left { margin: -18px 0 22px; font-size: 22px; font-weight: 700; color: #1d7337; }
+
+/* Learned: colourful badges with stars */
+.learned-item .task-ic { width: 64px; height: 64px; }
+.learned-item .task-ic .icon { color: var(--c); width: 36px; height: 36px; }
+.stars { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; font-size: 22px; font-weight: 700; color: #7a4a00; }
+.stars .star { width: 30px; height: 30px; fill: #f5a623; color: #c56a00; }
+
+/* Confetti (see joy.js) */
+.confetti-layer { position: fixed; inset: 0; pointer-events: none; z-index: 50; overflow: hidden; }
+.confetti-layer i {
+  position: absolute;
+  width: 12px;
+  height: 16px;
+  border-radius: 3px;
+  opacity: 0;
+  animation: confetti 1.3s cubic-bezier(.15, .8, .3, 1) forwards;
+}
+@keyframes confetti {
+  0%   { opacity: 1; transform: translate(0, 0) rotate(0deg) scale(0.6); }
+  70%  { opacity: 1; }
+  100% { opacity: 0; transform: translate(var(--dx), calc(var(--dy) + 220px)) rotate(var(--rot)) scale(1); }
+}
+
+/* Emergency button keeps its calm, serious indigo, with a marigold ring */
+.btn-112 { box-shadow: 0 0 0 3px #ffd98a; }
+
+@media (prefers-reduced-motion: reduce) {
+  .confetti-layer { display: none; }
 }

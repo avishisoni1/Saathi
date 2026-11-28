@@ -240,8 +240,8 @@
   function categoryTile(cat, index, onClick) {
     const b = document.createElement('button');
     b.type = 'button';
-    b.className = 'cat-tile';
-    b.innerHTML = icon(cat.icon) + '<span class="cat-name"></span><span class="cat-count"></span>';
+    b.className = 'cat-tile cat-' + cat.id;          // each category has its own festive colour
+    b.innerHTML = '<span class="cat-ic">' + icon(cat.icon) + '</span><span class="cat-name"></span><span class="cat-count"></span>';
     b.querySelector('.cat-name').textContent = categoryName(cat);
     b.querySelector('.cat-count').textContent = T().tasksCount(cat.taskIds.length);
     b.addEventListener('click', onClick);
@@ -252,11 +252,17 @@
   function taskButton(task, onClick) {
     const b = document.createElement('button');
     b.type = 'button';
-    b.className = 'task-btn';
-    b.innerHTML = icon(task.icon) + '<span class="task-label"></span>' + icon('chevron-right', 'chev');
+    b.className = 'task-btn cat-' + task.category;
+    b.innerHTML = '<span class="task-ic">' + icon(task.icon) + '</span><span class="task-label"></span>' + icon('chevron-right', 'chev');
     b.querySelector('.task-label').textContent = taskText(task, 'label');
     b.addEventListener('click', onClick);
     return b;
+  }
+
+  // Big round icon in the task's category colour (confirm / device / mode screens)
+  function setDialogIcon(id, task) {
+    $(id).className = 'dialog-icon cat-' + task.category;
+    $(id).innerHTML = icon(task.icon);
   }
 
   function fillCategories(container, onPick) {
@@ -281,8 +287,25 @@
     state.topics = { setting: '', question: '' };
     showScreen('home', () => goHome());
     state.expect = 'request';
-    const text = line || T().greet;
+    updateLearnedPill();
+    const text = line || greeting();
     return listenAfter ? ask(text) : say(text);
+  }
+
+  // "Suprabhat ji!" in the morning, "Shubh sandhya ji!" in the evening.
+  function greeting() {
+    const h = new Date().getHours();
+    if (h >= 4 && h < 12) return T().greetMorning;
+    if (h >= 17 && h < 22) return T().greetEvening;
+    return T().greetDay;
+  }
+
+  // "Aapne 5 kaam seekhe hain" on Home - a little pride every visit.
+  function updateLearnedPill() {
+    const n = Object.keys(getLearned()).length;
+    const pill = $('learned-pill');
+    pill.hidden = n === 0;
+    if (n) setIconText(pill, 'star', T().learnedPill(n));
   }
 
   // Category: show its tasks as big buttons
@@ -306,7 +329,7 @@
     const task = TASKS[taskId];
     state.task = task;
     showScreen('confirm', () => askConfirm(taskId));
-    $('confirm-icon').innerHTML = icon(task.icon);
+    setDialogIcon('confirm-icon', task);
     state.expect = 'confirm';
     return ask(T().confirm(taskText(task, 'name')));
   }
@@ -355,7 +378,7 @@
   // Learned before: short hint or full steps?
   function askMode() {
     showScreen('mode', askMode);
-    $('mode-icon').innerHTML = icon(state.task.icon);
+    setDialogIcon('mode-icon', state.task);
     state.expect = 'mode';
     return ask(T().learnedBefore);
   }
@@ -370,7 +393,7 @@
     const devices = Object.keys(state.task.steps);
     if (devices.length === 1) return beginSteps(devices[0]);
     showScreen('device', chooseDevice);
-    $('device-icon').innerHTML = icon(state.task.icon);
+    setDialogIcon('device-icon', state.task);
     state.expect = 'device';
     return ask(T().device);
   }
@@ -407,6 +430,8 @@
 
     showScreen('step', () => renderStep('', state.variant));
     setIconText($('step-task'), task.icon, taskText(task, 'label'));
+    $('step-task').className = 'step-task cat-' + task.category;
+    $('steps-left').textContent = t.stepsLeft(steps.length - 1 - state.stepIndex);
     setIconText($('step-device'), state.device === 'laptop' ? 'laptop' : 'smartphone', state.device === 'laptop' ? t.onLaptop : t.onPhone);
     $('step-progress').textContent = t.stepOf(state.stepIndex + 1, steps.length);
     $('progress-bar').style.width = `${((state.stepIndex + 1) / steps.length) * 100}%`;
@@ -446,7 +471,10 @@
   function nextStep() {
     if (state.stepIndex >= currentSteps().length - 1) return finishTask();
     state.stepIndex += 1;
-    return renderStep(T().nextStep, 'normal');
+    // A small celebration for every step done.
+    if (window.Joy) { Joy.chime('step'); Joy.burst($('step-done')); }
+    const praise = T().praise[Math.floor(Math.random() * T().praise.length)];
+    return renderStep(praise + ' ' + T().nextStep, 'normal');
   }
 
   function prevStep() {
@@ -486,6 +514,7 @@
   // Step 7 - done
   function finishTask() {
     markLearned(state.task, state.device);
+    if (window.Joy) Joy.chime('done');
     // The task has ended: close the floating card.
     if (window.FloatGuide && FloatGuide.isOpen()) FloatGuide.close();
     return showDone();
@@ -546,6 +575,9 @@
   function showDone() {
     showScreen('done', showDone);
     state.expect = 'more';
+    const n = Object.keys(getLearned()).length;
+    $('done-count').textContent = n ? T().doneCount(n) : '';
+    if (window.Joy) setTimeout(() => Joy.burst($('done-trophy'), true), 150);
     return ask(T().done);
   }
 
@@ -741,7 +773,7 @@
   }
 
   // Hinglish is the default; the switch in the top bar changes it any time.
-  let settings = Object.assign({ language: 'hinglish', speed: 'slow', familyNumber: '', textSize: 1 }, load(KEY_SETTINGS, {}));
+  let settings = Object.assign({ language: 'hinglish', speed: 'slow', familyNumber: '', textSize: 1, sound: 'on' }, load(KEY_SETTINGS, {}));
 
   // Text size: A / A+ / A++ (like on government websites). Scales the page.
   const TEXT_SIZES = [1, 1.15, 1.3];
@@ -757,6 +789,7 @@
   }
 
   function applyVoiceSettings() {
+    if (window.Joy) Joy.setSound(settings.sound !== 'off');
     if (!hasVoice()) return;
     Voice.setLang(state.lang);
     Voice.setRate(settings.speed === 'normal' ? 1 : 0.85);
@@ -805,8 +838,10 @@
     done.forEach((task) => {
       const info = learned[task.id];
       const row = document.createElement('div');
-      row.className = 'learned-item';
-      row.innerHTML = icon('award') + '<div><strong></strong><div class="meta"></div></div>';
+      row.className = 'learned-item cat-' + task.category;
+      row.innerHTML = '<span class="task-ic">' + icon(task.icon) + '</span><div><strong></strong><div class="meta"></div></div>'
+        + '<span class="stars">' + icon('star', 'star') + '<b></b></span>';
+      row.querySelector('.stars b').textContent = '× ' + info.count;
       row.querySelector('strong').textContent = taskText(task, 'label');
       row.querySelector('.meta').textContent = t.learnedMeta(info.count, formatDate(info.lastDate));
       list.appendChild(row);
@@ -819,6 +854,7 @@
     state.expect = null;
     document.querySelectorAll('input[name="lang"]').forEach((r) => { r.checked = r.value === state.lang; });
     document.querySelectorAll('input[name="speed"]').forEach((r) => { r.checked = r.value === settings.speed; });
+    document.querySelectorAll('input[name="sound"]').forEach((r) => { r.checked = r.value === settings.sound; });
     $('family-number').value = settings.familyNumber ? '+' + settings.familyNumber : '';
     $('settings-msg').textContent = '';
   }
@@ -841,6 +877,7 @@
       return;
     }
     settings.speed = speed;
+    settings.sound = (document.querySelector('input[name="sound"]:checked') || {}).value || 'on';
     settings.familyNumber = number;
     save(KEY_SETTINGS, settings);
     applyVoiceSettings();

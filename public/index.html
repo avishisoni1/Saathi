@@ -64,7 +64,7 @@
   <main class="container main">
     <!-- Shared pieces: app.js moves these into the .say-slot / .mic-slot of the current screen. -->
     <div class="say" id="say" aria-live="polite" hidden>
-      <span class="avatar"><img src="avatar.svg" alt=""></span>
+      <span class="avatar"><img src="avatar.svg" alt=""><svg class="icon wave" aria-hidden="true"><use href="icons/sprite.svg#hand"></use></svg></span>
       <p class="say-text" id="say-text"></p>
     </div>
 
@@ -84,6 +84,7 @@
         <div class="mic-slot mic-hero"></div>
         <p class="hero-caption" data-t="heroCaption"></p>
         <p class="hint" data-t="homeHint"></p>
+        <p class="learned-pill" id="learned-pill" hidden></p>
       </div>
       <section class="home-cats" aria-labelledby="cats-title">
         <h2 class="section-title" id="cats-title" data-t="orPick"></h2>
@@ -167,6 +168,7 @@
       </div>
       <p class="step-progress" id="step-progress"></p>
       <div class="progress" aria-hidden="true"><div class="progress-bar" id="progress-bar"></div></div>
+      <p class="steps-left" id="steps-left"></p>
 
       <div class="say-slot"></div>
       <p class="instruction" id="step-text"></p>
@@ -227,8 +229,9 @@
 
     <!-- ============ Done ============ -->
     <section class="screen narrow center" id="screen-done" hidden>
-      <div class="dialog-icon success" aria-hidden="true"><svg class="icon"><use href="icons/sprite.svg#party-popper"></use></svg></div>
+      <div class="dialog-icon trophy" id="done-trophy" aria-hidden="true"><svg class="icon"><use href="icons/sprite.svg#trophy"></use></svg></div>
       <div class="say-slot"></div>
+      <p class="done-count" id="done-count"></p>
       <div class="btn-row">
         <button class="btn btn-done" id="more-yes" type="button">
           <svg class="icon" aria-hidden="true"><use href="icons/sprite.svg#thumbs-up"></use></svg> <span data-t="moreYes"></span>
@@ -270,6 +273,12 @@
         <label class="choice"><input type="radio" name="speed" value="normal"> <span data-t="normal"></span></label>
       </fieldset>
 
+      <fieldset class="field">
+        <legend data-t="setSound"></legend>
+        <label class="choice"><input type="radio" name="sound" value="on"> <span data-t="soundOn"></span></label>
+        <label class="choice"><input type="radio" name="sound" value="off"> <span data-t="soundOff"></span></label>
+      </fieldset>
+
       <div class="field">
         <label for="family-number" class="legend" data-t="setFamily"></label>
         <input id="family-number" type="tel" inputmode="tel" autocomplete="off" data-t-ph="familyPh">
@@ -295,6 +304,7 @@
   <script src="voice.js"></script>
   <script src="matcher.js"></script>
   <script src="float.js"></script>
+  <script src="joy.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

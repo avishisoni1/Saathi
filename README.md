@@ -85,6 +85,7 @@ Space = mic on a laptop. After the 3rd *"samajh nahi aaya"* on the same step, a 
 | `public/voice.js` | Wrapper for browser `speechSynthesis` and `SpeechRecognition` (hi-IN / en-IN, 3 alternatives, 8 s timeout) |
 | `public/matcher.js` | Keyword matching for Hinglish, English and Devanagari; ambiguity; commands |
 | `public/fonts/`, `public/icons/sprite.svg`, `public/avatar.svg` | Hind font (OFL, self-hosted), Lucide line icons (ISC, bundled locally), and Saathi's original avatar. No external requests. |
+| `public/joy.js` | Small celebrations: colourful confetti and a soft chime (Web Audio, no files) on every step done. Chime can be turned off in Settings; confetti is skipped for reduced-motion users. |
 | `public/float.js` | The floating always-on-top step window (Document Picture-in-Picture on laptop, video Picture-in-Picture on phone) |
 | `public/tasks.json` | 34 tasks in 8 categories: keywords + Hinglish steps (normal / simple / short wording), incl. two general guides for anything not listed |
 | `public/tasks.hi.json`, `tasks.en.json` | The same steps in हिन्दी and English |
