@@ -42,7 +42,7 @@ The 34 tasks in 9 categories are only a shortcut. You can **say anything**:
 - If it is a phone setting that is not in the list ("dark mode chalu karna hai"), Saathi guides you through your phone's own **Settings search** and tells you exactly what to type ("dark mode").
 - For anything else ("aaj mausam kaisa rahega"), Saathi offers two general guides: **search in Settings**, or **ask Google by voice** with your own question.
 
-No AI and no keys are used. Every step was written by people.
+No AI and no keys are used. Steps are written in advance, not generated live by AI.
 
 ### Floating step window (stays on top of other apps)
 
