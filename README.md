@@ -25,7 +25,7 @@ Without Docker (Node.js 20+):
 ```bash
 npm install
 npm start          # http://localhost:3000
-npm test           # matcher self-test (95 checks)
+npm test           # matcher self-test (108 checks)
 ```
 
 ## How to use
@@ -37,7 +37,7 @@ npm test           # matcher self-test (95 checks)
 
 ### Ask for anything
 
-The 34 tasks in 9 categories are only a shortcut. You can **say anything**:
+The 34 tasks in 8 categories are only a shortcut. You can **say anything**:
 - If it matches a task ("phone ki ghanti badalni hai"), Saathi guides you step by step.
 - If it is a phone setting that is not in the list ("dark mode chalu karna hai"), Saathi guides you through your phone's own **Settings search** and tells you exactly what to type ("dark mode").
 - For anything else ("aaj mausam kaisa rahega"), Saathi offers two general guides: **search in Settings**, or **ask Google by voice** with your own question.
@@ -47,8 +47,16 @@ No AI and no keys are used. Steps are written in advance, not generated live by 
 ### Floating step window (stays on top of other apps)
 
 On the step screen, press **"Chhoti khidki mein upar rakhein"** (Keep on top in a small window):
-- **Laptop (Chrome / Edge):** a small always-on-top window shows the current step with big **Ho gaya / Phir se / Samajh nahi aaya / Peeche / 🎤** buttons. Open IRCTC or any website next to it. You never have to switch tabs.
+- **Laptop (Chrome / Edge):** a compact always-on-top card (about 360 × 200) shows "Step X of Y", the step in short, and one row of buttons: **Ho gaya / Phir se / Samajh nahi aaya**. **⤢** shows the full step text. It stays in sync with the main window and closes when the task ends. Open IRCTC or any website next to it; you never have to switch tabs.
 - **Phone (Android Chrome):** a website cannot draw over other apps. Saathi uses the browser's floating video window instead, the same kind a video uses when you leave YouTube. It shows the step in big letters, and its ⏭ / ⏮ / ⏯ buttons mean Ho gaya / Peeche / Phir se. How many of those buttons appear depends on the phone's browser. A real Android app with a floating bubble is the next step.
+
+### Emergency 112
+
+A **112** button sits in the top bar on every screen. Saying *emergency, madad, ambulance, police, 112* or *आपातकाल* at any moment skips every question and shows one huge **Call 112** button (a `tel:112` link), spoken aloud. On a laptop, Saathi asks you to dial 112 from your phone.
+
+### Official websites
+
+Steps that use a website say "Type <official address> at the top and press Enter" and show a big **Open <address>** button: irctc.co.in, esanjeevani.mohfw.gov.in, jeevanpramaan.gov.in, cybercrime.gov.in.
 
 ### Text size
 
@@ -77,9 +85,9 @@ Space = mic on a laptop. After the 3rd *"samajh nahi aaya"* on the same step, a 
 | `public/voice.js` | Wrapper for browser `speechSynthesis` and `SpeechRecognition` (hi-IN / en-IN, 3 alternatives, 8 s timeout) |
 | `public/matcher.js` | Keyword matching for Hinglish, English and Devanagari; ambiguity; commands |
 | `public/float.js` | The floating always-on-top step window (Document Picture-in-Picture on laptop, video Picture-in-Picture on phone) |
-| `public/tasks.json` | 34 tasks in 9 categories: keywords + Hinglish steps (normal / simple / short wording), incl. two general guides for anything not listed |
+| `public/tasks.json` | 34 tasks in 8 categories: keywords + Hinglish steps (normal / simple / short wording), incl. two general guides for anything not listed |
 | `public/tasks.hi.json`, `tasks.en.json` | The same steps in हिन्दी and English |
-| `matcher.test.js` | 95 checks across all categories, Hinglish, English, Devanagari, ambiguous and not-in-the-list phrases |
+| `matcher.test.js` | 108 checks across all categories, Hinglish, English, Devanagari, ambiguous, not-in-the-list and emergency phrases |
 
 ## Tech (all free, all in the browser)
 
