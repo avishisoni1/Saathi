@@ -6,8 +6,9 @@
 // Two ways, depending on what the browser can do:
 //
 //  1. Laptop (Chrome / Edge 116+): Document Picture-in-Picture.
-//     A real always-on-top mini window with big text and big buttons
-//     (Ho gaya, Phir se, Samajh nahi aaya, Peeche, Mic).
+//     A compact always-on-top card (about 360 x 200): "Step X of Y", the
+//     step's short text, and one row of buttons (Done, Repeat, Didn't
+//     understand). An expand button shows the full step text.
 //
 //  2. Phone (Android Chrome, iPhone Safari) and other browsers:
 //     Video Picture-in-Picture. A website cannot draw over other apps, but it
@@ -45,53 +46,52 @@
   //  1. Laptop: Document Picture-in-Picture
   // ---------------------------------------------------------------
 
+  // A compact card (about 360 x 200): "Step X of Y", the step's short text
+  // (2 lines max), and one row of buttons. "⤢" shows the full step text.
+  const DOC_W = 360;
+  const DOC_H = 200;
+  const DOC_H_EXPANDED = 340;
+
   const DOC_CSS = `
     * { box-sizing: border-box; }
+    html, body { height: 100%; }
     body { margin: 0; font-family: ${FONT}; background: ${COLORS.bg}; color: ${COLORS.ink};
-           display: flex; flex-direction: column; min-height: 100vh; }
-    .top { background: ${COLORS.primary}; color: #fff; padding: 12px 16px; }
-    .title { font-size: 20px; font-weight: 800; }
-    .progress { font-size: 18px; margin-top: 2px; }
-    .bar { height: 8px; background: rgba(255,255,255,.3); border-radius: 99px; margin-top: 8px; overflow: hidden; }
-    .bar > div { height: 100%; background: #fff; border-radius: 99px; width: 0; transition: width .3s; }
-    .body { flex: 1; padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; }
-    .banner { background: ${COLORS.warn}; border: 2px solid ${COLORS.warnLine}; border-radius: 12px;
-              padding: 8px 12px; font-size: 16px; font-weight: 700; }
-    .say { margin: 0; color: ${COLORS.primary}; font-size: 18px; font-weight: 700; }
-    .text { margin: 0; font-size: 26px; font-weight: 700; line-height: 1.4; }
-    .heard { font-size: 16px; color: ${COLORS.ink2}; }
-    .actions { padding: 0 16px 16px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    button { font: inherit; font-size: 20px; font-weight: 700; min-height: 56px; border-radius: 14px;
-             border: 2px solid ${COLORS.line}; background: #fff; color: ${COLORS.ink}; cursor: pointer; }
-    button:focus-visible { outline: 4px solid #e0a63a; outline-offset: 2px; }
-    .go { grid-column: 1 / -1; background: ${COLORS.go}; border-color: ${COLORS.go}; color: #fff; min-height: 68px; font-size: 24px; }
-    .mic[data-state="listening"] { background: #dcefe3; border-color: ${COLORS.go}; }
+           display: flex; flex-direction: column; padding: 10px 12px; gap: 6px; }
+    .head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .progress { font-size: 17px; font-weight: 800; color: ${COLORS.primary}; }
+    .expand { min-height: 34px; min-width: 34px; padding: 0 10px; font-size: 15px; }
+    .text { margin: 0; font-size: 21px; font-weight: 700; line-height: 1.3; flex: 1; }
+    .text.clamp { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .text.full { overflow-y: auto; font-size: 19px; }
+    .lock { font-size: 15px; font-weight: 700; color: ${COLORS.ink}; background: ${COLORS.warn};
+            border-radius: 8px; padding: 3px 8px; }
+    .row { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 6px; }
+    button { font: inherit; font-size: 16px; font-weight: 700; min-height: 46px; padding: 2px 6px; border-radius: 12px;
+             border: 2px solid ${COLORS.line}; background: #fff; color: ${COLORS.ink}; cursor: pointer; line-height: 1.15; }
+    button:focus-visible { outline: 3px solid #e0a63a; outline-offset: 2px; }
+    .go { background: ${COLORS.go}; border-color: ${COLORS.go}; color: #fff; font-size: 18px; }
     [hidden] { display: none !important; }
   `;
 
   const DOC_HTML = `
-    <div class="top">
-      <div class="title" id="f-title"></div>
+    <div class="head">
       <div class="progress" id="f-progress"></div>
-      <div class="bar"><div id="f-bar"></div></div>
+      <button class="expand" id="f-expand" type="button" aria-expanded="false"></button>
     </div>
-    <div class="body">
-      <div class="banner" id="f-banner" hidden></div>
-      <p class="say" id="f-say" hidden></p>
-      <p class="text" id="f-text"></p>
-      <div class="heard" id="f-heard" hidden></div>
-    </div>
-    <div class="actions" id="f-actions">
+    <div class="lock" id="f-lock" hidden></div>
+    <p class="text clamp" id="f-text"></p>
+    <div class="row" id="f-actions">
       <button class="go" id="f-done" type="button"></button>
       <button id="f-repeat" type="button"></button>
       <button id="f-simple" type="button"></button>
-      <button id="f-back" type="button"></button>
-      <button class="mic" id="f-mic" type="button" data-state="idle">🎤</button>
     </div>
   `;
 
+  let expanded = false;       // full step text shown in the card?
+
   async function openDoc() {
-    pipWin = await root.documentPictureInPicture.requestWindow({ width: 440, height: 620 });
+    expanded = false;
+    pipWin = await root.documentPictureInPicture.requestWindow({ width: DOC_W, height: DOC_H });
     const d = pipWin.document;
     d.title = 'Saathi';
     const style = d.createElement('style');
@@ -102,9 +102,8 @@
     on('f-done', () => handlers.next());
     on('f-repeat', () => handlers.repeat());
     on('f-simple', () => handlers.simple());
-    on('f-back', () => handlers.back());
-    on('f-mic', () => handlers.mic && handlers.mic());
-    // Keyboard inside the mini window: Enter = Ho gaya, R = Phir se
+    on('f-expand', toggleExpand);
+    // Keyboard inside the card: Enter = Ho gaya, R = Phir se
     d.addEventListener('keydown', (e) => {
       if (e.key === 'Enter') { e.preventDefault(); handlers.next(); }
       else if (e.key === 'r' || e.key === 'R') handlers.repeat();
@@ -113,26 +112,31 @@
     mode = 'doc';
   }
 
+  // Tap once: show the full step text (window grows). Tap again: shrink back.
+  function toggleExpand() {
+    expanded = !expanded;
+    try { pipWin.resizeTo(DOC_W, expanded ? DOC_H_EXPANDED : DOC_H); } catch (e) { /* browser may refuse; text still scrolls */ }
+    if (last) renderDoc(last);
+  }
+
   function renderDoc(data) {
     const d = pipWin && pipWin.document;
     if (!d || !d.getElementById('f-text')) return;
-    const set = (id, text) => { const el = d.getElementById(id); el.textContent = text || ''; el.hidden = !text; };
-    d.documentElement.lang = data.lang || 'hi';
-    set('f-title', data.title);
-    set('f-progress', data.progress);
-    d.getElementById('f-bar').style.width = (data.pct || 0) + '%';
-    set('f-banner', data.banner);
-    set('f-say', data.say);
-    set('f-text', data.text);
-    set('f-heard', data.heard);
     const labels = data.labels || {};
-    d.getElementById('f-done').textContent = '✅ ' + (labels.done || '');
-    d.getElementById('f-repeat').textContent = '🔁 ' + (labels.repeat || '');
-    d.getElementById('f-simple').textContent = '🤔 ' + (labels.simple || '');
-    d.getElementById('f-back').textContent = '← ' + (labels.back || '');
-    d.getElementById('f-mic').hidden = !data.canListen;
-    d.getElementById('f-mic').dataset.state = data.micState || 'idle';
-    d.getElementById('f-actions').hidden = !!data.finished;
+    d.documentElement.lang = data.lang || 'hi';
+    d.getElementById('f-progress').textContent = data.progress || '';
+    const lock = d.getElementById('f-lock');
+    lock.textContent = data.lock || '';
+    lock.hidden = !data.lock;
+    const text = d.getElementById('f-text');
+    text.textContent = expanded ? (data.full || data.short || '') : (data.short || data.full || '');
+    text.className = 'text ' + (expanded ? 'full' : 'clamp');
+    const exp = d.getElementById('f-expand');
+    exp.textContent = expanded ? '⤡ ' + (labels.shrink || '') : '⤢ ' + (labels.expand || '');
+    exp.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+    d.getElementById('f-done').textContent = labels.done || '';
+    d.getElementById('f-repeat').textContent = labels.repeat || '';
+    d.getElementById('f-simple').textContent = labels.simple || '';
   }
 
   // ---------------------------------------------------------------

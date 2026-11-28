@@ -457,15 +457,8 @@
   // Step 7 - done
   function finishTask() {
     markLearned(state.task, state.device);
-    if (window.FloatGuide && FloatGuide.isOpen()) {
-      // Celebrate in the floating window too, then close it gently.
-      FloatGuide.update({
-        title: `${state.task.icon} ${taskText(state.task, 'label')}`,
-        progress: '', pct: 100, text: T().floatDone, say: '', banner: '',
-        hint: '', labels: {}, finished: true, lang: state.lang,
-      });
-      setTimeout(() => { if (FloatGuide.isOpen()) FloatGuide.close(); }, 6000);
-    }
+    // The task has ended: close the floating card.
+    if (window.FloatGuide && FloatGuide.isOpen()) FloatGuide.close();
     return showDone();
   }
 
@@ -485,17 +478,14 @@
       back: prevStep,
       repeat: repeatStep,
       simple: simplerStep,
-      mic: micTapped,
     }, onFloatClosed);
     if (!kind) return say(T().floatUnsupported);
-    if (kind === 'doc' && hasVoice()) Voice.setHost(FloatGuide.window());
     updateFloatButton();
     pushFloat();
     return say(kind === 'doc' ? T().floatOnDoc : T().floatOnVideo);
   }
 
   function onFloatClosed() {
-    if (hasVoice()) Voice.setHost(null);
     if (state.screen === 'step') updateFloatButton();
   }
 
@@ -505,21 +495,22 @@
     const t = T();
     const steps = currentSteps();
     const step = steps[state.stepIndex];
-    const heard = $('heard').hidden ? '' : `${t.heard} ${$('heard-text').textContent}`;
+    const full = $('step-text').textContent;
+    // Short hint by default; the "simple" wording when the user asked for it.
+    const short = state.variant === 'simple' ? full : stepText(state.task, state.device, state.stepIndex, 'short');
     FloatGuide.update({
       lang: state.lang,
-      title: `${state.task.icon} ${taskText(state.task, 'label')}`,
       progress: t.stepOf(state.stepIndex + 1, steps.length),
+      short,
+      full,
+      lock: step.paymentStep ? t.floatLock : '',   // the only safety line in the card
+      labels: { done: t.stepDone, repeat: t.stepRepeat, simple: t.stepSimple, expand: t.floatExpand, shrink: t.floatShrink },
+      // Used by the phone's floating video window:
+      title: `${state.task.icon} ${taskText(state.task, 'label')}`,
       pct: ((state.stepIndex + 1) / steps.length) * 100,
-      say: $('say-text').textContent,
-      text: $('step-text').textContent,
-      banner: state.task.isMoney ? (step.paymentStep ? t.bannerPay : t.bannerNormal) : '',
-      heard,
+      text: full,
+      banner: step.paymentStep ? t.floatLock : '',
       hint: t.floatHint,
-      labels: { done: t.stepDone, repeat: t.stepRepeat, simple: t.stepSimple, back: t.stepBack },
-      canListen: !state.tapOnly && hasVoice() && Voice.canListen && FloatGuide.mode() === 'doc',
-      micState: $('mic').dataset.state,
-      finished: false,
     });
   }
 
@@ -561,10 +552,8 @@
 
   async function startListening() {
     if (state.tapOnly || !hasVoice() || !Voice.canListen || !state.expect) return;
-    // A hidden tab cannot use the mic - unless the floating mini window is
-    // open on a laptop, which listens for us.
-    const floatingMic = window.FloatGuide && FloatGuide.mode() === 'doc';
-    if (document.hidden && !floatingMic) return;
+    // A hidden tab cannot use the mic.
+    if (document.hidden) return;
     const expect = state.expect;
     setMicState('listening');
 

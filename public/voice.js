@@ -113,18 +113,6 @@
   // ---------------------------------------------------------------
 
   let current = null;          // the active recognition session, if any
-  let host = null;             // another window to listen from (the floating mini window)
-
-  // While the floating window is open, the main tab may be hidden; listening
-  // from the visible mini window keeps the mic working.
-  function setHost(win) { host = win || null; }
-  function RecognitionCtor() {
-    try {
-      const R = host && !host.closed && (host.SpeechRecognition || host.webkitSpeechRecognition);
-      if (R) return R;
-    } catch (e) { /* window gone */ }
-    return Recognition;
-  }
 
   // Listen once. Resolves with one of:
   //   { ok: true, alternatives: [{ transcript, confidence }, ...] }
@@ -137,8 +125,7 @@
     stopListening();           // only one session at a time
 
     return new Promise((resolve) => {
-      const Ctor = RecognitionCtor();
-      const rec = new Ctor();
+      const rec = new Recognition();
       rec.lang = recognitionLang();
       rec.continuous = false;
       rec.interimResults = true;
@@ -241,6 +228,5 @@
     isListening,
     setLang,
     setRate,
-    setHost,
   };
 })(window);
