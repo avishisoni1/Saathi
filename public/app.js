@@ -344,6 +344,7 @@
     showScreen('home', () => goHome());
     state.expect = 'request';
     updateLearnedPill();
+    renderHomeLists();
     const text = line || greeting();
     return listenAfter ? ask(text) : say(text);
   }
@@ -356,9 +357,66 @@
     return T().greetDay;
   }
 
+  // Home, top to bottom: (1) unfinished task, seasonal card, (2) "Aapke kaam"
+  // pinned by family, (3) the mic, (4) "Haal hi mein", (5) "Sab kaam dekhein".
+  // Learned tasks never appear on Home unless the family pinned them.
+  function renderHomeLists() {
+    const t = T();
+    const progress = getProgress();
+
+    const r = getResume();
+    $('resume-card').hidden = !r;
+    if (r) $('resume-text').textContent = t.resumeQ(taskText(TASKS[r.taskId], 'label'), r.stepIndex + 1, r.total);
+
+    // November + pension: a gentle reminder about Jeevan Pramaan (no deadlines).
+    $('season-card').hidden = !(new Date().getMonth() === 10 && settings.pension === 'yes' && TASKS.life_certificate);
+
+    const pinned = (settings.pinned || []).filter((id) => TASKS[id]).slice(0, 4);
+    fillTaskList($('pinned-list'), pinned);
+    $('pinned-sec').hidden = pinned.length === 0;
+
+    const recent = Journey.recent(progress, Date.now()).filter((id) => TASKS[id] && !pinned.includes(id));
+    fillTaskList($('recent-list'), recent, true);
+    $('recent-sec').hidden = recent.length === 0;
+
+    // New users with no history see the whole category grid right away.
+    const isNew = Object.keys(progress).length === 0;
+    $('home-cats').hidden = !isNew;
+    $('all-btn-wrap').hidden = isNew;
+  }
+
+  // A list of task buttons, optionally with their stage ("Yaad aa raha hai").
+  function fillTaskList(container, ids, withStage) {
+    container.innerHTML = '';
+    ids.forEach((id) => {
+      const b = taskButton(TASKS[id], () => startTask(id));
+      if (withStage) {
+        const s = stageOf(id);
+        const tag = document.createElement('span');
+        tag.className = 'stage-tag stage-' + s;
+        tag.textContent = stageName(s);
+        b.insertBefore(tag, b.querySelector('.chev'));
+      }
+      container.appendChild(b);
+    });
+  }
+  function stageName(s) {
+    const t = T();
+    return s === 'learned' ? t.stageLearned : s === 'getting' ? t.stageGetting : t.stageLearning;
+  }
+
+  // "Sab kaam dekhein": the full category grid.
+  function showAll() {
+    showScreen('all', showAll);
+    fillCategories($('all-categories'), openCategory);
+    state.expect = 'request';
+    return ask(t_orPick());
+  }
+  const t_orPick = () => T().orPick;
+
   // "Aapne 5 kaam seekhe hain" on Home - a little pride every visit.
   function updateLearnedPill() {
-    const n = Object.keys(getLearned()).length;
+    const n = completedCount();
     const pill = $('learned-pill');
     pill.hidden = n === 0;
     if (n) setIconText(pill, 'star', T().learnedPill(n));
@@ -427,11 +485,16 @@
   function startTask(taskId) {
     resetTask();
     state.task = TASKS[taskId];
-    if (isLearned(taskId)) return askMode();
+    clearResume();                                   // a new start replaces any unfinished task
+    const rec = updateRecord(taskId, (r) => Journey.opened(r));
+    state.startStage = Journey.stage(rec);
+    const plan = Journey.startPlan(rec);
+    if (plan === 'ask') return askMode();            // learned: "Sirf yaad dilaun, ya poore steps?"
+    state.mode = plan === 'short' ? 'short' : 'full';  // getting there: short hints first
     return chooseDevice();
   }
 
-  // Learned before: short hint or full steps?
+  // Learned task: "Aap yeh pehle khud kar chuke hain! Sirf yaad dilaun, ya poore steps?"
   function askMode() {
     showScreen('mode', askMode);
     setDialogIcon('mode-icon', state.task);
@@ -441,6 +504,9 @@
 
   function setMode(mode) {
     state.mode = mode;
+    // "Sirf yaad dilao": one checklist screen, or short hints step by step
+    // if the task was last done more than 90 days ago.
+    state.checklist = mode === 'short' && Journey.remindMode(getProgress()[state.task.id], Date.now()) === 'checklist';
     return chooseDevice();
   }
 
@@ -460,6 +526,7 @@
     state.device = device;
     state.stepIndex = 0;
     state.confused = {};
+    if (state.checklist) return showChecklist();
     const introText = taskText(state.task, 'intro');      // e.g. fraud_call: "Ghabraiye mat..."
     // Money tasks: the OTP warning is spoken at the start (on screen it is
     // only in the yellow banner, never repeated in the speech bubble).
@@ -508,6 +575,8 @@
     $('money-banner-text').textContent = step.paymentStep ? t.bannerPay : t.bannerNormal;
 
     $('step-heard').hidden = true;
+    $('step-fullsteps').hidden = state.mode !== 'short';
+    saveResume();
     updateFloatButton();
 
     // Safety lines are spoken; on screen they live only in the yellow banner.
@@ -554,8 +623,41 @@
     const i = state.stepIndex;
     state.confused[i] = (state.confused[i] || 0) + 1;
     state.run.confused += 1;
+    if (state.startStage === 'learned' && state.run.confused === 1) {
+      updateRecord(state.task.id, (r) => Journey.confused(r, Date.now()));   // no message about it
+    }
     const prefix = state.confused[i] >= 3 ? T().stuck : T().simpler;
     return renderStep(prefix, 'simple');
+  }
+
+  // Learned task, "Sirf yaad dilao": all short hints together on one screen.
+  function showChecklist() {
+    const t = T();
+    const task = state.task;
+    showScreen('checklist', showChecklist);
+    setIconText($('checklist-title'), task.icon, taskText(task, 'label'));
+    const list = $('checklist-list');
+    list.innerHTML = '';
+    currentSteps().forEach((s, i) => {
+      const li = document.createElement('li');
+      li.className = 'readable';
+      li.textContent = stepText(task, state.device, i, 'short');
+      list.appendChild(li);
+    });
+    state.expect = 'step';
+    return ask(t.checklistSay(taskText(task, 'label')));
+  }
+  function checklistDone() {
+    state.mode = 'short';
+    state.checklist = false;
+    return finishTask();
+  }
+  // Show the full steps instead of short hints (always allowed).
+  function showFullSteps() {
+    state.mode = 'full';
+    state.checklist = false;
+    if (state.screen === 'checklist') { state.stepIndex = 0; return renderStep('', 'normal'); }
+    return renderStep('', 'normal');
   }
 
   // "Ruko": stop talking and listening until the user is ready.
@@ -575,7 +677,11 @@
 
   // Step 7 - done
   function finishTask() {
-    markLearned(state.task, state.device);
+    const withoutHelp = state.mode === 'short' && state.run.confused === 0 && !state.run.familyCalled;
+    const res = Journey.completed(getProgress()[state.task.id], withoutHelp, Date.now());
+    updateRecord(state.task.id, () => res.record);
+    state.justLearned = res.justLearned;
+    clearResume();
     if (window.Joy) Joy.chime('done');
     // The task has ended: close the floating card.
     if (window.FloatGuide && FloatGuide.isOpen()) FloatGuide.close();
@@ -637,10 +743,15 @@
   function showDone() {
     showScreen('done', showDone);
     state.expect = 'more';
-    const n = Object.keys(getLearned()).length;
-    $('done-count').textContent = n ? T().doneCount(n) : '';
+    const t = T();
+    const n = completedCount();
+    $('done-count').textContent = n ? t.doneCount(n) : '';
+    // Became "Seekh liya" just now: celebrate once, with a badge.
+    const label = state.task ? taskText(state.task, 'label') : '';
+    $('done-learned').hidden = !state.justLearned;
+    if (state.justLearned) setIconText($('done-learned'), 'star', t.learnedBadge + ': ' + label);
     if (window.Joy) setTimeout(() => Joy.burst($('done-trophy'), true), 150);
-    return ask(T().done);
+    return ask(state.justLearned ? t.learnedCelebrate(label) + ' ' + t.done : t.done);
   }
 
   function noMore() {
@@ -656,6 +767,9 @@
     state.confused = {};
     state.choices = [];
     state.run = { confused: 0, familyCalled: false };
+    state.checklist = false;
+    state.startStage = 'learning';
+    state.justLearned = false;
   }
 
   // =====================================================================
@@ -752,8 +866,15 @@
     }
 
     switch (expect) {
-      case 'request':
+      case 'request': {
+        // A short "haan" / "nahi" on Home answers the "Pichla kaam jaari rakhein?" card.
+        if (state.screen === 'home' && getResume() && best.split(/\s+/).length <= 3) {
+          const yn = Matcher.detectYesNo(texts);
+          if (yn === 'yes') return resumeTask();
+          if (yn === 'no') return startFresh();
+        }
         return handleRequest(texts);
+      }
 
       case 'choice': {
         const picked = Matcher.matchAmong(texts, state.choices);
@@ -904,7 +1025,7 @@
   }
 
   // Hinglish is the default; the switch in the top bar changes it any time.
-  let settings = Object.assign({ language: 'hinglish', speed: 'slow', familyNumber: '', textSize: 1, sound: 'on' }, load(KEY_SETTINGS, {}));
+  let settings = Object.assign({ language: 'hinglish', speed: 'slow', familyNumber: '', textSize: 1, sound: 'on', pension: '', pinned: [] }, load(KEY_SETTINGS, {}));
 
   // Text size: A / A+ / A++ (like on government websites). Scales the page.
   const TEXT_SIZES = [1, 1.15, 1.3];
@@ -926,19 +1047,66 @@
     Voice.setRate(settings.speed === 'normal' ? 1 : 0.85);
   }
 
-  function getLearned() {
-    return load(KEY_LEARNED, {}) || {};
+  // Learning journey per task (rules in journey.js), stored on this device.
+  const KEY_PROGRESS = 'saathi.progress';  // { taskId: { completions, lastOpened, lastCompleted, demotedAt, celebrated } }
+  const KEY_RESUME = 'saathi.resume';      // the unfinished task: { taskId, device, stepIndex, mode, total }
+
+  function getProgress() {
+    let p = load(KEY_PROGRESS, null);
+    if (!p) {
+      // First run after the update: carry over the old "learned" counts.
+      p = {};
+      const old = load(KEY_LEARNED, {}) || {};
+      Object.keys(old).forEach((id) => { p[id] = Journey.fromOld(old[id]); });
+      save(KEY_PROGRESS, p);
+    }
+    return p;
+  }
+  function updateRecord(taskId, change) {
+    const p = getProgress();
+    p[taskId] = change(p[taskId] || Journey.empty());
+    save(KEY_PROGRESS, p);
+    return p[taskId];
+  }
+  function stageOf(taskId) {
+    return Journey.stage(getProgress()[taskId]);
+  }
+  // Tasks finished at least once ("Aapne N kaam seekhe hain")
+  function completedCount() {
+    const p = getProgress();
+    return Object.keys(p).filter((id) => TASKS[id] && p[id].completions.length > 0).length;
   }
 
-  function isLearned(taskId) {
-    return !!getLearned()[taskId];
+  // Resume: remember the current step of an unfinished task.
+  function saveResume() {
+    if (!state.task || !state.device || state.checklist) return;
+    save(KEY_RESUME, {
+      taskId: state.task.id, device: state.device, stepIndex: state.stepIndex,
+      mode: state.mode, total: currentSteps().length, startStage: state.startStage,
+    });
   }
-
-  function markLearned(task, device) {
-    const all = getLearned();
-    const before = all[task.id] || { count: 0 };
-    all[task.id] = { count: before.count + 1, lastDate: new Date().toISOString(), device };
-    save(KEY_LEARNED, all);
+  function clearResume() {
+    try { localStorage.removeItem(KEY_RESUME); } catch (e) { /* ignore */ }
+  }
+  function getResume() {
+    const r = load(KEY_RESUME, null);
+    return r && TASKS[r.taskId] && TASKS[r.taskId].steps[r.device] ? r : null;
+  }
+  function resumeTask() {
+    const r = getResume();
+    if (!r) return goHome();
+    resetTask();
+    state.task = TASKS[r.taskId];
+    state.device = r.device;
+    state.mode = r.mode === 'short' ? 'short' : 'full';
+    state.startStage = r.startStage || stageOf(r.taskId);
+    state.stepIndex = Math.min(r.stepIndex, currentSteps().length - 1);
+    updateRecord(r.taskId, (rec) => Journey.opened(rec));
+    return renderStep('', 'normal');
+  }
+  function startFresh() {
+    clearResume();
+    return goHome(true, T().sayAgain);
   }
 
   function formatDate(iso) {
@@ -957,8 +1125,8 @@
     state.expect = null;
     const list = $('learned-list');
     list.innerHTML = '';
-    const learned = getLearned();
-    const done = DATA.tasks.filter((task) => learned[task.id]);
+    const progress = getProgress();
+    const done = DATA.tasks.filter((task) => progress[task.id]);
     if (!done.length) {
       const empty = document.createElement('p');
       empty.className = 'learned-empty';
@@ -966,18 +1134,37 @@
       list.appendChild(empty);
       return;
     }
-    done.forEach((task) => {
-      const info = learned[task.id];
-      const row = document.createElement('div');
-      row.className = 'learned-item cat-' + task.category;
-      row.innerHTML = '<span class="task-ic">' + icon(task.icon) + '</span><div><strong></strong><div class="meta"></div></div>'
-        + '<span class="stars">' + icon('star', 'star') + '<b></b></span>';
-      row.querySelector('.stars b').textContent = '× ' + info.count;
-      row.querySelector('strong').textContent = taskText(task, 'label');
-      row.querySelector('.meta').textContent = t.learnedMeta(info.count, formatDate(info.lastDate));
-      list.appendChild(row);
+    // Three groups: "Seekh liya" (with badge), "Yaad aa raha hai", "Seekh rahe hain".
+    // Every task opens with a tap.
+    [['learned', 'award'], ['getting', 'star'], ['learning', 'book-open']].forEach(([stage, ic]) => {
+      const tasks = done.filter((task) => Journey.stage(progress[task.id]) === stage);
+      if (!tasks.length) return;
+      const group = document.createElement('section');
+      group.className = 'learned-group';
+      const h = document.createElement('h2');
+      setIconText(h, ic, stageName(stage));
+      group.appendChild(h);
+      const rows = document.createElement('div');
+      rows.className = 'task-list';
+      tasks.forEach((task) => {
+        const info = progress[task.id];
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'task-btn learned-item cat-' + task.category;
+        b.innerHTML = '<span class="task-ic">' + icon(task.icon) + '</span><span class="task-label"><strong></strong><span class="meta"></span></span>'
+          + (stage === 'learned' ? '<span class="stage-tag stage-learned">' + icon('star', 'star') + '<b></b></span>' : '')
+          + icon('chevron-right', 'chev');
+        b.querySelector('strong').textContent = taskText(task, 'label');
+        const n = info.completions.length;
+        b.querySelector('.meta').textContent = n ? t.learnedMeta(n, formatDate(info.lastCompleted)) : '';
+        if (stage === 'learned') b.querySelector('.stage-tag b').textContent = t.learnedBadge;
+        b.addEventListener('click', () => startTask(task.id));
+        rows.appendChild(b);
+      });
+      group.appendChild(rows);
+      list.appendChild(group);
     });
-    say(t.learnedCheer(done.length));
+    say(t.learnedCheer(completedCount() || done.length));
   }
 
   function showSettings() {
@@ -1122,6 +1309,13 @@
     $('step-back').addEventListener('click', prevStep);
 
     $('more-yes').addEventListener('click', () => goHome(true));
+    $('resume-yes').addEventListener('click', resumeTask);
+    $('resume-no').addEventListener('click', startFresh);
+    $('season-go').addEventListener('click', () => startTask('life_certificate'));
+    $('all-btn').addEventListener('click', showAll);
+    $('checklist-done').addEventListener('click', checklistDone);
+    $('checklist-full').addEventListener('click', showFullSteps);
+    $('step-fullsteps').addEventListener('click', showFullSteps);
     $('more-no').addEventListener('click', noMore);
 
     $('family-btn').addEventListener('click', callFamily);

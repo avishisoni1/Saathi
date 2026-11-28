@@ -107,6 +107,25 @@
 
     <!-- ============ Home: the mic is the hero ============ -->
     <section class="screen" id="screen-home" hidden>
+      <!-- (1) Unfinished task -->
+      <div class="home-card resume-card" id="resume-card" hidden>
+        <p class="home-card-text readable" id="resume-text"></p>
+        <div class="btn-row">
+          <button class="btn btn-done" id="resume-yes" type="button"><svg class="icon" aria-hidden="true"><use href="icons/sprite.svg#rotate-ccw"></use></svg> <span data-t="resumeYes"></span></button>
+          <button class="btn btn-soft" id="resume-no" type="button"><svg class="icon" aria-hidden="true"><use href="icons/sprite.svg#x"></use></svg> <span data-t="resumeNo"></span></button>
+        </div>
+      </div>
+      <!-- Seasonal: November, if family setup says the user gets a pension -->
+      <div class="home-card season-card" id="season-card" hidden>
+        <p class="home-card-text readable" data-t="seasonText"></p>
+        <button class="btn btn-soft" id="season-go" type="button"><svg class="icon" aria-hidden="true"><use href="icons/sprite.svg#file-check"></use></svg> <span data-t="seasonBtn"></span></button>
+      </div>
+      <!-- (2) Tasks pinned by the family -->
+      <section class="home-list" id="pinned-sec" hidden>
+        <h2 class="section-title" data-t="pinnedTitle"></h2>
+        <div class="task-list" id="pinned-list"></div>
+      </section>
+
       <div class="home-hero">
         <div class="say-slot say-hero"></div>
         <div class="mic-slot mic-hero"></div>
@@ -114,10 +133,40 @@
         <p class="hint readable" data-t="homeHint"></p>
         <p class="learned-pill" id="learned-pill" hidden></p>
       </div>
-      <section class="home-cats" aria-labelledby="cats-title">
+      <!-- (4) Opened in the last 14 days, not learned yet -->
+      <section class="home-list" id="recent-sec" hidden>
+        <h2 class="section-title" data-t="recentTitle"></h2>
+        <div class="task-list" id="recent-list"></div>
+      </section>
+      <!-- (5) All tasks: a button, or the full grid for new users -->
+      <div class="all-btn-wrap" id="all-btn-wrap" hidden>
+        <button class="btn btn-soft" id="all-btn" type="button"><svg class="icon" aria-hidden="true"><use href="icons/sprite.svg#book-open"></use></svg> <span data-t="allTasks"></span></button>
+      </div>
+      <section class="home-cats" id="home-cats" aria-labelledby="cats-title">
         <h2 class="section-title" id="cats-title" data-t="orPick"></h2>
         <div class="cat-grid" id="home-categories"></div>
       </section>
+    </section>
+
+    <!-- ============ All tasks (category grid) ============ -->
+    <section class="screen" id="screen-all" hidden>
+      <button class="link-back" type="button" data-go="home"><svg class="icon" aria-hidden="true"><use href="icons/sprite.svg#arrow-left"></use></svg> <span data-t="back"></span></button>
+      <h1 class="page-title"><svg class="icon" aria-hidden="true"><use href="icons/sprite.svg#book-open"></use></svg> <span data-t="allTitle"></span></h1>
+      <div class="say-slot"></div>
+      <div class="cat-grid" id="all-categories"></div>
+      <div class="mic-slot mic-compact"></div>
+    </section>
+
+    <!-- ============ Learned task: all short hints on one screen ============ -->
+    <section class="screen narrow" id="screen-checklist" hidden>
+      <h1 class="page-title" id="checklist-title"></h1>
+      <div class="say-slot"></div>
+      <ol class="checklist" id="checklist-list"></ol>
+      <div class="btn-row">
+        <button class="btn btn-done" id="checklist-done" type="button"><svg class="icon" aria-hidden="true"><use href="icons/sprite.svg#check"></use></svg> <span data-t="checklistDone"></span></button>
+        <button class="btn btn-soft" id="checklist-full" type="button"><svg class="icon" aria-hidden="true"><use href="icons/sprite.svg#list-ordered"></use></svg> <span data-t="modeFull"></span></button>
+      </div>
+      <div class="mic-slot mic-compact"></div>
     </section>
 
     <!-- ============ Category: its tasks ============ -->
@@ -203,6 +252,7 @@
       <div class="say-slot"></div>
       <p class="instruction readable" id="step-text"></p>
       <p class="heard step-heard" id="step-heard" hidden></p>
+      <button class="quiet show-full" id="step-fullsteps" type="button" hidden><svg class="icon" aria-hidden="true"><use href="icons/sprite.svg#list-ordered"></use></svg> <span data-t="showFull"></span></button>
 
       <!-- Official website for this step (only on steps that use one) -->
       <a class="btn btn-site" id="step-link" target="_blank" rel="noopener" hidden></a>
@@ -254,6 +304,7 @@
     <section class="screen narrow center" id="screen-done" hidden>
       <div class="dialog-icon trophy" id="done-trophy" aria-hidden="true"><svg class="icon"><use href="icons/sprite.svg#trophy"></use></svg></div>
       <div class="say-slot"></div>
+      <p class="learned-badge readable" id="done-learned" hidden></p>
       <p class="done-count readable" id="done-count"></p>
       <div class="btn-row">
         <button class="btn btn-done" id="more-yes" type="button">
@@ -340,6 +391,7 @@
   <script src="i18n.js"></script>
   <script src="voice.js"></script>
   <script src="matcher.js"></script>
+  <script src="journey.js"></script>
   <script src="float.js"></script>
   <script src="joy.js"></script>
   <script src="app.js"></script>

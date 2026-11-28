@@ -863,3 +863,21 @@ input::placeholder { color: var(--ink-2); opacity: 1; }
   #screen-step .say .avatar { width: 32px; height: 32px; }
   #screen-step .say-text { padding: 4px 10px; }
 }
+
+/* ===== Learning journey: Home cards, lists, stages, checklist ===== */
+.home-card { max-width: 820px; margin: 0 auto 24px; padding: 20px 22px; border-radius: var(--radius); background: var(--surface); box-shadow: 0 6px 18px rgba(30, 42, 74, 0.08); }
+.resume-card { border-left: 8px solid var(--accent); }
+.season-card { border-left: 8px solid #5243c2; }
+.home-card-text { margin: 0 0 16px; font-size: 26px; font-weight: 700; }
+.home-list { max-width: 820px; margin: 0 auto 28px; }
+.all-btn-wrap { display: flex; justify-content: center; margin: 0 0 24px; }
+.stage-tag { flex: none; padding: 4px 12px; border-radius: 999px; background: var(--bg); font-size: 20px; font-weight: 600; color: var(--ink-2); }
+.stage-learned { background: #fff3d6; color: #7a4a00; }
+.stage-getting { background: #e2f1e7; color: #1d7337; }
+.learned-group { margin: 0 0 28px; }
+.learned-group h2 { display: flex; align-items: center; gap: 10px; margin: 0 0 14px; font-size: 26px; }
+.learned-badge { display: inline-flex; align-items: center; gap: 10px; margin: 0 0 14px; padding: 8px 20px; border-radius: 999px; background: #fff3d6; color: #7a4a00; font-size: 24px; font-weight: 700; }
+.learned-badge .icon { fill: #f5a623; color: #c56a00; }
+.checklist { margin: 0 0 24px; padding-left: 40px; font-size: 28px; font-weight: 600; }
+.checklist li { padding: 8px 0; border-bottom: 1px solid var(--line); cursor: pointer; }
+.show-full { margin: 0 0 16px; border: 1px solid var(--line); background: var(--surface); }

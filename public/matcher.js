@@ -242,7 +242,8 @@
     return null;
   }
 
-  const SHORT = f(['chhota', 'chota', 'chhota hint', 'hint', 'short', 'thoda', 'छोटा', 'हिंट', 'थोड़ा']);
+  const SHORT = f(['chhota', 'chota', 'chhota hint', 'hint', 'short', 'thoda', 'yaad', 'sirf', 'remind', 'reminder', 'just remind',
+    'छोटा', 'हिंट', 'थोड़ा', 'याद', 'सिर्फ']);
   const FULL = f(['poore', 'pure', 'poora', 'pura', 'poore steps', 'full', 'saare', 'sare', 'sab', 'all', 'पूरे', 'पूरा', 'सारे', 'सब']);
 
   // Returns 'short' | 'full' | null
