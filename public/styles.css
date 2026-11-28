@@ -926,3 +926,75 @@ input::placeholder { color: var(--ink-2); opacity: 1; }
   .step-quit .quit-long { display: none; }
   .step-quit .quit-short { display: inline; }
 }
+
+/* ===== Laptop sizes: calm and comfortable, like a large-print website =====
+   Most laptops use 125-150% Windows display scaling, which already makes
+   everything bigger. Phones (600px and below) and tablets are not changed.
+   Text stays 20px or more; A+ / A++ still make everything bigger. */
+@media (min-width: 861px) {
+  body { font-size: 22px; }
+  .main { padding-top: 20px; }
+
+  /* Header */
+  .logo-name { font-size: 26px; }
+  .header-tools { gap: 12px; }
+  .lang-switch, .size-switch { gap: 8px; }
+  .btn-112, .menu-btn, .lang-switch button, .size-switch button { min-height: 48px; padding: 4px 14px; font-size: 20px; }
+  .size-switch button { min-width: 48px; padding: 4px 10px; }
+  .size-switch .sz-1 { font-size: 18px; }
+  .size-switch .sz-2 { font-size: 20px; }
+  .size-switch .sz-3 { font-size: 22px; }
+
+  /* Home: greeting, avatar and mic */
+  .home-hero { margin-bottom: 32px; }
+  .say-hero .say { gap: 8px; margin-bottom: 14px; }
+  .say-hero .avatar { width: 68px; height: 68px; }
+  .say-hero .say-text { font-size: 27px; }
+  .mic { width: 124px; height: 124px; }
+  .mic-icon { width: 52px; height: 52px; }
+  .hero-caption { margin: 12px 0 2px; font-size: 22px; }
+  .learned-pill { margin-top: 12px; font-size: 20px; }
+
+  /* What Saathi says, titles, buttons */
+  .say-text { font-size: 23px; }
+  .center .say-text { font-size: 26px; }
+  .page-title { font-size: 32px; margin-bottom: 16px; }
+  .btn { min-height: 60px; padding: 10px 24px; font-size: 22px; }
+  .btn .icon { width: 26px; height: 26px; }
+  .btn-wide { min-height: 72px; font-size: 26px; }
+  .btn-wide .icon { width: 30px; height: 30px; }
+  .btn-device { min-height: 120px; }
+  .quiet { font-size: 21px; }
+  .quiet .icon { width: 24px; height: 24px; }
+  .dialog-icon { width: 80px; height: 80px; }
+  .dialog-icon .icon { width: 42px; height: 42px; }
+  .dialog-icon.trophy { width: 104px; height: 104px; }
+  .dialog-icon.trophy .icon { width: 56px; height: 56px; }
+
+  /* Categories and task rows */
+  .cat-tile { min-height: 120px; gap: 8px; padding: 14px 10px; }
+  .cat-ic { width: 56px; height: 56px; }
+  .cat-tile .icon { width: 34px; height: 34px; }
+  .cat-name { font-size: 21px; }
+  .task-btn { min-height: 68px; font-size: 22px; gap: 14px; }
+  .task-ic { width: 48px; height: 48px; }
+  .task-btn .task-ic .icon { width: 28px; height: 28px; }
+
+  /* Small mic on other screens */
+  .mic-compact .mic { width: 64px; height: 64px; }
+  .mic-compact .mic-icon { width: 28px; height: 28px; }
+
+  /* Step */
+  .step-progress { font-size: 26px; }
+  .instruction { font-size: 36px; margin-bottom: 24px; }
+}
+
+/* Short laptop screens: keep the first tasks in view without scrolling */
+@media (min-width: 861px) and (max-height: 720px) {
+  .main { padding-top: 12px; }
+  .say-hero .avatar { width: 56px; height: 56px; }
+  .say-hero .say-text { font-size: 25px; }
+  .mic { width: 104px; height: 104px; }
+  .mic-icon { width: 44px; height: 44px; }
+  .home-hero { margin-bottom: 24px; }
+}
