@@ -48,15 +48,19 @@
   // Pick the best voice for the text we are about to say:
   //   हिन्दी (Devanagari) -> Hindi voice, else Indian English, else default
   //   English             -> Indian English voice, else any English, else default
-  //   Hinglish (Roman)    -> Indian English voice first, because it reads Roman
+  //   Hinglish (Roman)    -> normally spoken as the Hindi version (app.js);
+  //                          only without a Hindi voice: Indian English, which reads Roman
   //                          letters naturally; else Hindi voice, else default
-  function pickVoice() {
+  // `lang` overrides the app language for one line (Hinglish lines are
+  // spoken in Hindi with the Hindi voice).
+  function pickVoice(lang) {
+    const want = lang || settings.lang;
     if (!voices.length) loadVoices();
     const byLang = (prefix) => voices.find((v) => v.lang && v.lang.replace('_', '-').toLowerCase().startsWith(prefix));
     const hindi = byLang('hi-in') || byLang('hi');
     const indianEnglish = byLang('en-in');
-    if (settings.lang === 'hi') return hindi || indianEnglish || null;
-    if (settings.lang === 'en') return indianEnglish || byLang('en') || null;
+    if (want === 'hi') return hindi || indianEnglish || null;
+    if (want === 'en') return indianEnglish || byLang('en') || null;
     return indianEnglish || hindi || null;
   }
 
@@ -84,9 +88,9 @@
       };
 
       const u = new SpeechSynthesisUtterance(text);
-      const voice = pickVoice();
+      const voice = pickVoice(opts.lang);
       if (voice) { u.voice = voice; u.lang = voice.lang; }
-      else u.lang = settings.lang === 'hi' ? 'hi-IN' : 'en-IN';
+      else u.lang = (opts.lang || settings.lang) === 'hi' ? 'hi-IN' : 'en-IN';
       u.rate = settings.rate;
       u.pitch = 1;
       u.onend = () => finish({ spoken: true });
@@ -234,6 +238,11 @@
     listen,
     stopListening,
     isListening,
+    // Is a Hindi voice installed? (Hinglish lines are then spoken in Hindi.)
+    hasHindiVoice: () => {
+      if (!voices.length) loadVoices();
+      return voices.some((v) => v.lang && v.lang.replace('_', '-').toLowerCase().startsWith('hi'));
+    },
     setLang,
     setRate,
   };

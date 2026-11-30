@@ -218,9 +218,29 @@
   // `display` lets the screen show different text than what is spoken
   // (on the step screen the instruction already sits in its own big box).
   // Resolves when speaking is finished.
+  // `text` may be a function that builds the line from the language
+  // files. In Hinglish mode the screen shows Hinglish, but the line is built
+  // again in हिन्दी and spoken with the Hindi voice: an English voice cannot
+  // pronounce Roman-letter Hindi ("ab" became "A flat", "ho gaya" "higya").
+  function inLang(lang, make) {
+    const keep = state.lang;
+    state.lang = lang;
+    try { return make(); } finally { state.lang = keep; }
+  }
+  function lineOf(text) {
+    if (typeof text !== 'function') return { show: text || '', speak: text || '', lang: null };
+    const show = text() || '';
+    if (state.lang === 'hinglish' && hasVoice() && Voice.hasHindiVoice()) {
+      return { show, speak: inLang('hi', text) || show, lang: 'hi' };
+    }
+    return { show, speak: show, lang: null };
+  }
+  let lastLine = null;   // for "tap to hear again"
   function say(text, display, opts) {
     sayGen++;
-    setSay(display === undefined ? text : display);
+    const line = lineOf(text);
+    lastLine = line;
+    setSay(display === undefined ? line.show : display);
     if (!hasVoice()) return Promise.resolve({ spoken: false });
     Voice.stopListening();          // never listen to ourselves
     if (!Voice.canSpeak) return Promise.resolve({ spoken: false });
@@ -229,12 +249,24 @@
     const myGen = sayGen;
     document.body.classList.add('is-speaking');
     document.body.classList.remove('talk-boundary');
-    const highlightFrom = opts && typeof opts.highlightFrom === 'number' ? opts.highlightFrom : -1;
-    return Voice.speak(text, {
+    // Word highlight: the step text is the last part of what is spoken.
+    // Same language: exact position. Spoken in Hindi while Hinglish is shown:
+    // the matching position by share of the sentence.
+    let from = -1;
+    let len = 0;
+    if (opts && typeof opts.stepText === 'function') {
+      const spokenStep = line.lang ? inLang(line.lang, opts.stepText) : opts.stepText();
+      from = line.speak.length - spokenStep.length;
+      len = spokenStep.length;
+    }
+    return Voice.speak(line.speak, {
+      lang: line.lang,
       onBoundary: (charIndex) => {
         if (myGen !== sayGen) return;
         mouthPulse();
-        if (highlightFrom >= 0) highlightWord(charIndex - highlightFrom);
+        if (from < 0 || charIndex < from) return;
+        if (line.lang) highlightWord(-1, (charIndex - from) / Math.max(1, len));
+        else highlightWord(charIndex - from);
       },
     }).then((res) => {
       if (myGen === sayGen) {
@@ -297,25 +329,42 @@
       pos += part.length;
     });
   }
-  function highlightWord(pos) {
+  function highlightWord(pos, share) {
     const box = $('step-text');
     const old = box.querySelector('.w.speaking');
     if (old) old.classList.remove('speaking');
-    if (pos < 0 || state.screen !== 'step') return;
+    if (state.screen !== 'step') return;
     const words = box.querySelectorAll('.w');
+    if (typeof share === 'number') {
+      const w = words[Math.min(words.length - 1, Math.floor(share * words.length))];
+      if (w) w.classList.add('speaking');
+      return;
+    }
+    if (pos < 0) return;
     for (const w of words) {
       if (pos >= Number(w.dataset.start) && pos < Number(w.dataset.end) + 1) { w.classList.add('speaking'); return; }
     }
   }
 
   // Read something aloud again without changing the screen (tap to hear).
-  function speakAgain(text) {
+  function speakAgain(text, lang) {
     if (!text || !hasVoice() || !Voice.canSpeak) return;
     Voice.stopListening();
     sayGen++;
     const myGen = sayGen;
     document.body.classList.add('is-speaking');
-    Voice.speak(text).then(() => { if (myGen === sayGen) document.body.classList.remove('is-speaking'); });
+    Voice.speak(text, { lang: lang || null }).then(() => { if (myGen === sayGen) document.body.classList.remove('is-speaking'); });
+  }
+  // Tapped text: Saathi's last message or the step are read in the voice's
+  // language; other text as it is shown.
+  function speakTapped(el) {
+    if (el.id === 'say-text' && lastLine) return speakAgain(lastLine.speak, lastLine.lang);
+    if (el.id === 'step-text' && state.task && state.device) {
+      const variant = state.mode === 'short' && state.variant === 'normal' ? 'short' : state.variant;
+      const line = lineOf(() => stepText(state.task, state.device, state.stepIndex, variant));
+      return speakAgain(line.speak, line.lang);
+    }
+    return speakAgain(el.textContent.trim());
   }
 
   // "Awaaz nahi aa rahi? Phone ki awaaz badhaiye." - shown the first time only.
@@ -437,7 +486,7 @@
     state.expect = 'request';
     updateLearnedPill();
     renderHomeLists();
-    const text = line || greeting();
+    const text = () => (typeof line === 'function' ? line() : line) || greeting();
     return listenAfter ? ask(text) : say(text);
   }
 
@@ -502,7 +551,7 @@
     showScreen('all', showAll);
     fillCategories($('all-categories'), openCategory);
     state.expect = 'request';
-    return ask(t_orPick());
+    return ask(t_orPick);
   }
   const t_orPick = () => T().orPick;
 
@@ -550,7 +599,7 @@
     });
     state.choices = cat.taskIds.slice();               // voice can still name any task inside
     state.expect = 'choice';
-    return ask(T().category(categoryName(cat)));
+    return ask(() => T().category(categoryName(cat)));
   }
 
   // Group: the short list of small tasks for one app ("Zoom mein kya karna hai?")
@@ -567,7 +616,7 @@
     });
     state.choices = group.taskIds.slice();
     state.expect = 'choice';
-    return ask(T().groupAsk(groupText(group, 'name')));
+    return ask(() => T().groupAsk(groupText(group, 'name')));
   }
 
   // Step 4 - Confirm what we understood (always before guiding)
@@ -577,11 +626,11 @@
     showScreen('confirm', () => askConfirm(taskId));
     setDialogIcon('confirm-icon', task);
     state.expect = 'confirm';
-    return ask(T().confirm(taskText(task, 'name')));
+    return ask(() => T().confirm(taskText(task, 'name')));
   }
 
   function confirmNo() {
-    return goHome(true, T().sayAgain);
+    return goHome(true, () => T().sayAgain);
   }
 
   // Ambiguous request: offer the top 2-3 tasks
@@ -594,7 +643,7 @@
     $('choose-categories').innerHTML = '';
     state.choices = taskIds.slice();
     state.expect = 'choice';
-    return ask(orList(taskIds.map((id) => taskText(TASKS[id], 'label'))) + '?');
+    return ask(() => orList(taskIds.map((id) => taskText(TASKS[id], 'label'))) + '?');
   }
 
   // Not in the list: Saathi does not guess a nearby task. It says so plainly
@@ -624,7 +673,7 @@
     state.noMatchSetting = !!isSetting;
     state.choices = [];
     state.expect = 'nomatch';
-    return ask(isSetting ? t.noMatch + ' ' + t.noMatchSetting : t.noMatch);
+    return ask(() => isSetting ? T().noMatch + ' ' + T().noMatchSetting : T().noMatch);
   }
 
   // "Saathi ko yeh seekhna hai": every request Saathi did not know is kept
@@ -676,7 +725,7 @@
     if (pick === 'settings') return startTask('settings_search');
     const r = Matcher.matchRequest(texts);
     if (r.type !== 'none') return handleRequest(texts);
-    return say(T().nmAgain);
+    return say(() => T().nmAgain);
   }
 
   // Step 5 - start a task (from confirm, a category tap or a choice tap)
@@ -698,7 +747,7 @@
     showScreen('mode', askMode);
     setDialogIcon('mode-icon', state.task);
     state.expect = 'mode';
-    return ask(T().learnedBefore);
+    return ask(() => T().learnedBefore);
   }
 
   function setMode(mode) {
@@ -716,7 +765,7 @@
     showScreen('device', chooseDevice);
     setDialogIcon('device-icon', state.task);
     state.expect = 'device';
-    return ask(T().device);
+    return ask(() => T().device);
   }
 
   // Step 6 - guide, one step at a time
@@ -730,8 +779,8 @@
     const introText = taskText(state.task, 'intro');      // e.g. fraud_call: "Ghabraiye mat..."
     // Money tasks: the OTP warning is spoken at the start (on screen it is
     // only in the yellow banner, never repeated in the speech bubble).
-    const spokenOnly = state.task.isMoney ? T().otp : '';
-    return renderStep(introText, 'normal', spokenOnly);
+    const spokenOnly = state.task.isMoney ? () => T().otp : '';
+    return renderStep(introText ? () => taskText(state.task, 'intro') : '', 'normal', spokenOnly);
   }
 
   function currentSteps() {
@@ -783,15 +832,20 @@
     updateFloatButton();
 
     // Safety lines are spoken; on screen they live only in the yellow banner.
-    const safety = [];
-    if (spokenOnly) safety.push(spokenOnly);
-    if (step.paymentStep) safety.push(t.otp, t.payCheck);
-    const spoken = [prefix].concat(safety, text).filter(Boolean).join(' ');
+    // (Built in a function so Hinglish can be spoken in Hindi.)
+    const part = (x) => (typeof x === 'function' ? x() : x) || '';
+    const textNow = () => stepText(task, state.device, state.stepIndex, useShort ? 'short' : state.variant);
+    const spoken = () => {
+      const tt = T();
+      const safety = [];
+      if (part(spokenOnly)) safety.push(part(spokenOnly));
+      if (step.paymentStep) safety.push(tt.otp, tt.payCheck);
+      return [part(prefix)].concat(safety, textNow()).filter(Boolean).join(' ');
+    };
 
     state.expect = 'step';
     // No timer and no auto-advance: we just listen for a command.
-    // The step text is the last part of what is spoken: highlight its words.
-    return ask(spoken, prefix || '', { highlightFrom: spoken.length - text.length });
+    return ask(spoken, part(prefix), { stepText: textNow });
   }
 
   // "Ho gaya" pressed twice quickly (button, Enter, voice or the floating card)
@@ -808,14 +862,14 @@
     avatarNod();
     // A small celebration for every step done.
     if (window.Joy) { Joy.chime('step'); Joy.burst($('step-done')); }
-    const praise = T().praise[Math.floor(Math.random() * T().praise.length)];
-    return renderStep(praise + ' ' + T().nextStep, 'normal');
+    const k = Math.floor(Math.random() * T().praise.length);   // same praise in every language
+    return renderStep(() => T().praise[k] + ' ' + T().nextStep, 'normal');
   }
 
   function prevStep() {
-    if (state.stepIndex === 0) return renderStep(T().firstStep, state.variant);
+    if (state.stepIndex === 0) return renderStep(() => T().firstStep, state.variant);
     state.stepIndex -= 1;
-    return renderStep(T().prevStep, 'normal');
+    return renderStep(() => T().prevStep, 'normal');
   }
 
   // Repeat the same step in the same calm wording.
@@ -831,8 +885,8 @@
     if (state.startStage === 'learned' && state.run.confused === 1) {
       updateRecord(state.task.id, (r) => Journey.confused(r, Date.now()));   // no message about it
     }
-    const prefix = state.confused[i] >= 3 ? T().stuck : T().simpler;
-    return renderStep(prefix, 'simple');
+    const stuck = state.confused[i] >= 3;
+    return renderStep(() => (stuck ? T().stuck : T().simpler), 'simple');
   }
 
   // Learned task, "Sirf yaad dilao": all short hints together on one screen.
@@ -850,7 +904,7 @@
       list.appendChild(li);
     });
     state.expect = 'step';
-    return ask(t.checklistSay(taskText(task, 'label')));
+    return ask(() => T().checklistSay(taskText(task, 'label')));
   }
   function checklistDone() {
     state.mode = 'short';
@@ -873,7 +927,7 @@
     $('fraud-text').value = '';
     $('fraud-result').hidden = true;
     state.expect = 'fraud';
-    return ask(T().fraudAsk);
+    return ask(() => T().fraudAsk);
   }
   function analyzeFraud(text) {
     const t = T();
@@ -891,11 +945,14 @@
     $('fraud-advice').textContent = signs.length ? t.fraudAdvice : t.fraudNoAdvice;
     $('fraud-result').hidden = false;
     $('fraud-result').scrollIntoView({ block: 'nearest' });
-    const spoken = [head].concat(signs.map((id) => t.fraudSigns[id]), signs.length ? t.fraudAdvice : t.fraudNoAdvice).join(' ');
+    const spoken = () => {
+      const tt = T();
+      return [signs.length ? tt.fraudYes : tt.fraudNo].concat(signs.map((id) => tt.fraudSigns[id]), signs.length ? tt.fraudAdvice : tt.fraudNoAdvice).join(' ');
+    };
     return say(spoken, '');
   }
   function fraudFamily() {
-    if (!settings.familyNumber) return say(T().noFamily);
+    if (!settings.familyNumber) return say(() => T().noFamily);
     const url = `https://wa.me/${settings.familyNumber}?text=${encodeURIComponent(T().fraudFamilyMsg)}`;
     window.open(url, '_blank', 'noopener');
   }
@@ -920,14 +977,14 @@
       installPrompt = null;
       return;
     }
-    return say(T().installSteps);
+    return say(() => T().installSteps);
   }
 
   // "Ruko": stop talking and listening until the user is ready.
   function pauseStep() {
     if (hasVoice()) { Voice.stopListening(); Voice.stopSpeaking(); }
     state.expect = 'step';
-    return say(state.tapOnly ? T().pauseTap : T().pause);
+    return say(() => state.tapOnly ? T().pauseTap : T().pause);
   }
 
   // Emergency: skip every question and show one huge "Call 112" button.
@@ -935,7 +992,7 @@
     resetTask();
     showScreen('emergency', showEmergency);
     state.expect = null;               // no listening here: the only action is the call
-    return say(T().emSay);
+    return say(() => T().emSay);
   }
 
   // Step 7 - done
@@ -988,10 +1045,10 @@
   // Open the always-on-top mini window (needs a tap, browsers require it).
   async function openFloat() {
     const kind = await FloatGuide.open(floatHandlers(), onFloatClosed, floatOptions());
-    if (!kind) return say(T().floatUnsupported);
+    if (!kind) return say(() => T().floatUnsupported);
     updateFloatButton();
     pushFloat();
-    return say(kind === 'doc' ? T().floatOnDoc : T().floatOnVideo);
+    return say(() => kind === 'doc' ? T().floatOnDoc : T().floatOnVideo);
   }
 
   function onFloatClosed() {
@@ -1035,11 +1092,13 @@
     $('done-learned').hidden = !state.justLearned;
     if (state.justLearned) setIconText($('done-learned'), 'star', t.learnedBadge + ': ' + label);
     if (window.Joy) setTimeout(() => Joy.burst($('done-trophy'), true), 150);
-    return ask(state.justLearned ? t.learnedCelebrate(label) + ' ' + t.done : t.done);
+    const task = state.task;
+    const learnedNow = state.justLearned;
+    return ask(() => (learnedNow && task ? T().learnedCelebrate(taskText(task, 'label')) + ' ' + T().done : T().done));
   }
 
   function noMore() {
-    return goHome(false, T().bye);
+    return goHome(false, () => T().bye);
   }
 
   function resetTask() {
@@ -1074,7 +1133,7 @@
     if (state.mic !== 'granted' && !state.micWarned) {
       state.micWarned = true;
       const myGen = sayGen + 1;
-      return say(T().micWarn).then(() => { if (myGen === sayGen) startListening(true); });
+      return say(() => T().micWarn).then(() => { if (myGen === sayGen) startListening(true); });
     }
     startListening(true);
   }
@@ -1174,7 +1233,7 @@
       setMicState('idle');
       return;
     }
-    return say(T().nothingHeard);
+    return say(() => T().nothingHeard);
   }
 
   function handleHeard(alternatives, expect) {
@@ -1193,7 +1252,7 @@
     // Noise / unclear: too short, or the browser is not confident.
     const confidence = Math.max(0, ...alternatives.map((a) => a.confidence || 0));
     if (best.replace(/\s/g, '').length < 2 || (confidence > 0 && confidence < MIN_CONFIDENCE)) {
-      return say(t.noisy);
+      return say(() => T().noisy);
     }
 
     switch (expect) {
@@ -1212,7 +1271,7 @@
         if (picked) return askConfirm(picked);
         const r = Matcher.matchRequest(texts);
         if (r.type !== 'none') return handleRequest(texts);
-        return say(t.chooseAgain);
+        return say(() => T().chooseAgain);
       }
 
       case 'nomatch':
@@ -1222,40 +1281,40 @@
         const yn = Matcher.detectYesNo(texts);
         if (yn === 'yes') return startTask(state.task.id);
         if (yn === 'no') return confirmNo();
-        return say(t.yesNoAgain);
+        return say(() => T().yesNoAgain);
       }
 
       case 'mode': {
         const mode = Matcher.detectMode(texts);
         if (mode) return setMode(mode);
         if (Matcher.detectCommand(texts) === 'quit') return quitTask();
-        return say(t.modeAgain);
+        return say(() => T().modeAgain);
       }
 
       case 'device': {
         const device = Matcher.detectDevice(texts);
         if (device) return beginSteps(device);
         if (Matcher.detectCommand(texts) === 'quit') return quitTask();
-        return say(t.deviceAgain);
+        return say(() => T().deviceAgain);
       }
 
       case 'step': {
         const cmd = Matcher.detectCommand(texts);
         if (cmd) return runStepCommand(cmd);
-        return say(t.unknownCmd);
+        return say(() => T().unknownCmd);
       }
 
       case 'leave': {
         const yn = Matcher.detectYesNo(texts);
         if (yn) return answerLeave(yn === 'yes');
-        return say(t.yesNoAgain);
+        return say(() => T().yesNoAgain);
       }
 
       case 'more': {
         const yn = Matcher.detectYesNo(texts);
         if (yn === 'yes') return goHome(true);
         if (yn === 'no') return noMore();
-        return say(t.yesNoAgain);
+        return say(() => T().yesNoAgain);
       }
 
       default:
@@ -1273,7 +1332,7 @@
     hiddenAt = 0;
     if (state.screen !== 'step' || !state.task) return;
     window.scrollTo(0, 0);
-    ask(T().welcomeBack, T().welcomeBack);
+    ask(() => T().welcomeBack, T().welcomeBack);
   });
 
   // "Sab steps ek saath dekhein": every step as a numbered list, the current
@@ -1293,7 +1352,7 @@
       list.appendChild(li);
     });
     state.expect = 'step';
-    return say(t.allStepsSay(state.stepIndex + 1));
+    return say(() => T().allStepsSay(state.stepIndex + 1));
   }
 
   // One step command, from the mic (tapped or automatic).
@@ -1334,7 +1393,7 @@
     setMicState('idle');
     if (offlineTold) { setSay(T().offline); return; }
     offlineTold = true;
-    return say(T().offline);
+    return say(() => T().offline);
   }
   window.addEventListener('online', () => { offlineTold = false; });
 
@@ -1366,7 +1425,7 @@
     t.micBlockedSteps.forEach((s) => { const li = document.createElement('li'); li.textContent = s; list.appendChild(li); });
     const inBar = !!$('mic-panel').closest('.mic-bar');
     const all = t.micBlockedTitle + ' ' + t.micBlockedSteps.map((s, i) => (i + 1) + '. ' + s).join(' ');
-    return say(t.micBlockedTitle + ' ' + t.micBlockedSteps.join(' '), inBar ? all : t.micBlockedSay);
+    return say(() => T().micBlockedTitle + ' ' + T().micBlockedSteps.join(' '), inBar ? all : t.micBlockedSay);
   }
 
   // No mic (denied, missing, or browser without speech recognition):
@@ -1376,7 +1435,7 @@
     $('mic').hidden = true;
     $('mic-status').hidden = true;
     $('taponly').hidden = false;
-    if (speakIt) say(T().tapOnly);
+    if (speakIt) say(() => T().tapOnly);
   }
 
   // =====================================================================
@@ -1483,7 +1542,7 @@
   }
   function startFresh() {
     clearResume();
-    return goHome(true, T().sayAgain);
+    return goHome(true, () => T().sayAgain);
   }
 
   function formatDate(iso) {
@@ -1541,7 +1600,7 @@
       group.appendChild(rows);
       list.appendChild(group);
     });
-    say(t.learnedCheer(completedCount() || done.length));
+    say(() => T().learnedCheer(completedCount() || done.length));
   }
 
   function showSettings() {
@@ -1583,7 +1642,7 @@
         label.querySelector('span').textContent = taskText(task, 'label');
         label.querySelector('input').addEventListener('change', (e) => {
           const count = box.querySelectorAll('input[name="pin"]:checked').length;
-          if (count > MAX_PINS) { e.target.checked = false; $('settings-msg').textContent = T().pinMax; say(T().pinMax, T().pinMax); }
+          if (count > MAX_PINS) { e.target.checked = false; $('settings-msg').textContent = T().pinMax; say(() => T().pinMax, T().pinMax); }
         });
         box.appendChild(label);
       });
@@ -1619,12 +1678,12 @@
     save(KEY_SETTINGS, settings);
     applyVoiceSettings();
     $('settings-msg').textContent = T().saved;
-    say(T().saved, '');
+    say(() => T().saved, '');
   }
 
   // "Ghar walon ko bulao": open WhatsApp with a ready message to family.
   function callFamily() {
-    if (!settings.familyNumber) return say(T().noFamily);
+    if (!settings.familyNumber) return say(() => T().noFamily);
     state.run.familyCalled = true;
     const message = T().familyMsg(taskText(state.task, 'label'), state.stepIndex + 1);
     const url = `https://wa.me/${settings.familyNumber}?text=${encodeURIComponent(message)}`;
@@ -1650,7 +1709,7 @@
   // chhodna chahte hain?"); before the steps it just goes Home. The place is
   // kept, so Home offers "Wahin se shuru karein?" next time.
   function quitTask() {
-    return guardLeave(() => goHome(false, T().leftTask))();
+    return guardLeave(() => goHome(false, () => T().leftTask))();
   }
 
   // Leaving a task midway: "Kya aap yeh kaam chhodna chahte hain?"
@@ -1664,7 +1723,7 @@
       closeMenu();
       $('leave-dialog').hidden = false;
       state.expect = 'leave';
-      ask(T().leaveQ, '');
+      ask(() => T().leaveQ, '');
     };
   }
   function answerLeave(yes) {
@@ -1707,7 +1766,7 @@
     document.addEventListener('click', (e) => {
       const el = e.target.closest('#say-text, .readable');
       if (!el || e.target.closest('button, a')) return;
-      speakAgain(el.textContent.trim());
+      speakTapped(el);
     });
     $('btn-112').addEventListener('click', showEmergency);
     $('mic').addEventListener('click', micTapped);
